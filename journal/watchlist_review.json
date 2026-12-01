@@ -1,23 +1,23 @@
 {
- "asof_utc": "2026-11-30T21:22:21+00:00",
+ "asof_utc": "2026-12-01T21:21:53+00:00",
  "summary": [
   {
    "cohort": "bottleneck:2026-10-20",
    "sleeve": "bottleneck",
    "locked_on": "2026-10-20",
    "ref_date": "2026-10-19",
-   "asof": "2026-11-30",
-   "days": 29,
+   "asof": "2026-12-01",
+   "days": 30,
    "picks": 8,
    "watching": 26,
-   "picks_avg": -0.11330375,
-   "near_miss_avg": -0.0750523076923077,
+   "picks_avg": -0.09395875,
+   "near_miss_avg": -0.05065384615384615,
    "failed_gate_avg": null,
-   "watch_avg": -0.0750523076923077,
-   "spy": -0.045428462858122076,
+   "watch_avg": -0.05065384615384615,
+   "spy": -0.0359174002755851,
    "watch_beating_picks": 18,
-   "best_symbol": "MSI",
-   "best_return": 0.19144,
+   "best_symbol": "UI",
+   "best_return": 0.22104,
    "measure": "close",
    "current": false
   },
@@ -26,18 +26,18 @@
    "sleeve": "momentum",
    "locked_on": "2026-10-21",
    "ref_date": "2026-10-20",
-   "asof": "2026-11-30",
-   "days": 28,
+   "asof": "2026-12-01",
+   "days": 29,
    "picks": 20,
    "watching": 757,
-   "picks_avg": -0.14683549999999998,
-   "near_miss_avg": 0.006122758620689652,
-   "failed_gate_avg": -0.007242762557077627,
-   "watch_avg": -0.0016105284015852054,
-   "spy": -0.04861844514911173,
-   "watch_beating_picks": 671,
+   "picks_avg": -0.14592449999999998,
+   "near_miss_avg": 0.005321253918495298,
+   "failed_gate_avg": 0.004221232876712328,
+   "watch_avg": 0.0046847820343461,
+   "spy": -0.039139166586971585,
+   "watch_beating_picks": 687,
    "best_symbol": "INSM",
-   "best_return": 0.78269,
+   "best_return": 0.78624,
    "measure": "close",
    "current": false
   },
@@ -46,18 +46,18 @@
    "sleeve": "overnight_drift",
    "locked_on": "2026-10-21",
    "ref_date": "2026-10-20",
-   "asof": "2026-11-30",
-   "days": 28,
+   "asof": "2026-12-01",
+   "days": 29,
    "picks": 20,
    "watching": 40,
-   "picks_avg": 0.088594,
-   "near_miss_avg": 0.07710875,
+   "picks_avg": 0.11981149999999999,
+   "near_miss_avg": 0.09660650000000001,
    "failed_gate_avg": null,
-   "watch_avg": 0.07710875,
-   "spy": 0.04236738156856812,
-   "watch_beating_picks": 17,
+   "watch_avg": 0.09660650000000001,
+   "spy": 0.04606518409531968,
+   "watch_beating_picks": 16,
    "best_symbol": "FLEX",
-   "best_return": 0.30973,
+   "best_return": 0.34704,
    "measure": "overnight",
    "current": false
   },
@@ -66,18 +66,18 @@
    "sleeve": "overnight_drift",
    "locked_on": "2026-11-04",
    "ref_date": "2026-11-03",
-   "asof": "2026-11-30",
-   "days": 18,
+   "asof": "2026-12-01",
+   "days": 19,
    "picks": 20,
    "watching": 40,
-   "picks_avg": 0.063461,
-   "near_miss_avg": 0.05520575000000001,
+   "picks_avg": 0.07844899999999999,
+   "near_miss_avg": 0.06787725,
    "failed_gate_avg": null,
-   "watch_avg": 0.05520575000000001,
-   "spy": 0.05566497994919506,
+   "watch_avg": 0.06787725,
+   "spy": 0.05940995576030006,
    "watch_beating_picks": 16,
    "best_symbol": "BE",
-   "best_return": 0.18784,
+   "best_return": 0.30297,
    "measure": "overnight",
    "current": true
   },
@@ -86,18 +86,18 @@
    "sleeve": "quality_screen",
    "locked_on": "2026-10-20",
    "ref_date": "2026-10-19",
-   "asof": "2026-11-30",
-   "days": 29,
+   "asof": "2026-12-01",
+   "days": 30,
    "picks": 25,
    "watching": 111,
-   "picks_avg": -0.05082080000000001,
-   "near_miss_avg": 0.02198972972972973,
+   "picks_avg": -0.0407872,
+   "near_miss_avg": 0.024494684684684683,
    "failed_gate_avg": null,
-   "watch_avg": 0.02198972972972973,
-   "spy": -0.045428462858122076,
-   "watch_beating_picks": 81,
-   "best_symbol": "IDXX",
-   "best_return": 0.27606,
+   "watch_avg": 0.024494684684684683,
+   "spy": -0.0359174002755851,
+   "watch_beating_picks": 80,
+   "best_symbol": "CMG",
+   "best_return": 0.28442,
    "measure": "close",
    "current": false
   }
@@ -115,8 +115,8 @@
    "ret_12m": 7.4109,
    "close": 228.44,
    "passes": true,
-   "return": 0.0721,
-   "vs_picks": 0.00864
+   "return": 0.06418,
+   "vs_picks": -0.01427
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -131,7 +131,7 @@
    "close": 1126.52002,
    "passes": true,
    "return": -0.06451,
-   "vs_picks": -0.12797
+   "vs_picks": -0.14296
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -145,8 +145,8 @@
    "ret_12m": 2.82567,
    "close": 855.09998,
    "passes": true,
-   "return": 0.04155,
-   "vs_picks": -0.02191
+   "return": 0.06704,
+   "vs_picks": -0.01141
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -160,8 +160,8 @@
    "ret_12m": 2.37448,
    "close": 680.15997,
    "passes": true,
-   "return": 0.15113,
-   "vs_picks": 0.08767
+   "return": 0.19002,
+   "vs_picks": 0.11157
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -175,8 +175,8 @@
    "ret_12m": 2.30099,
    "close": 194.23,
    "passes": true,
-   "return": 0.18582,
-   "vs_picks": 0.12236
+   "return": 0.18251,
+   "vs_picks": 0.10406
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -190,8 +190,8 @@
    "ret_12m": 1.54741,
    "close": 408.39999,
    "passes": true,
-   "return": 0.14185,
-   "vs_picks": 0.07839
+   "return": 0.16055,
+   "vs_picks": 0.0821
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -205,8 +205,8 @@
    "ret_12m": 1.46304,
    "close": 210.59,
    "passes": true,
-   "return": 0.13167,
-   "vs_picks": 0.06821
+   "return": 0.13316,
+   "vs_picks": 0.05471
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -220,8 +220,8 @@
    "ret_12m": 1.38375,
    "close": 606.38,
    "passes": true,
-   "return": 0.19715,
-   "vs_picks": 0.13369
+   "return": 0.237,
+   "vs_picks": 0.15855
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -235,8 +235,8 @@
    "ret_12m": 1.33468,
    "close": 387.64999,
    "passes": true,
-   "return": -0.02537,
-   "vs_picks": -0.08883
+   "return": 0.00146,
+   "vs_picks": -0.07699
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -250,8 +250,8 @@
    "ret_12m": 1.31674,
    "close": 347.35001,
    "passes": true,
-   "return": 0.16834,
-   "vs_picks": 0.10488
+   "return": 0.20654,
+   "vs_picks": 0.12809
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -265,8 +265,8 @@
    "ret_12m": 1.26856,
    "close": 113.36,
    "passes": true,
-   "return": 0.03673,
-   "vs_picks": -0.02673
+   "return": 0.05897,
+   "vs_picks": -0.01948
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -280,8 +280,8 @@
    "ret_12m": 1.22912,
    "close": 427.34,
    "passes": true,
-   "return": -0.00938,
-   "vs_picks": -0.07284
+   "return": 0.01426,
+   "vs_picks": -0.06419
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -295,8 +295,8 @@
    "ret_12m": 1.21366,
    "close": 53.1,
    "passes": true,
-   "return": 0.06944,
-   "vs_picks": 0.00598
+   "return": 0.0807,
+   "vs_picks": 0.00225
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -310,8 +310,8 @@
    "ret_12m": 1.16937,
    "close": 47.77,
    "passes": true,
-   "return": 0.01598,
-   "vs_picks": -0.04748
+   "return": 0.03391,
+   "vs_picks": -0.04454
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -325,8 +325,8 @@
    "ret_12m": 1.07233,
    "close": 189.67999,
    "passes": true,
-   "return": 0.09907,
-   "vs_picks": 0.03561
+   "return": 0.07965,
+   "vs_picks": 0.0012
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -340,8 +340,8 @@
    "ret_12m": 1.05665,
    "close": 271.94,
    "passes": true,
-   "return": 0.01454,
-   "vs_picks": -0.04892
+   "return": 0.02683,
+   "vs_picks": -0.05162
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -355,8 +355,8 @@
    "ret_12m": 1.04639,
    "close": 41.91,
    "passes": true,
-   "return": -0.04523,
-   "vs_picks": -0.10869
+   "return": -0.05784,
+   "vs_picks": -0.13629
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -370,8 +370,8 @@
    "ret_12m": 1.00184,
    "close": 48.54,
    "passes": true,
-   "return": 0.09305,
-   "vs_picks": 0.02959
+   "return": 0.11928,
+   "vs_picks": 0.04083
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -385,8 +385,8 @@
    "ret_12m": 0.99883,
    "close": 45.63,
    "passes": true,
-   "return": -0.05879,
-   "vs_picks": -0.12225
+   "return": -0.04163,
+   "vs_picks": -0.12008
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -400,8 +400,8 @@
    "ret_12m": 0.97756,
    "close": 312.48999,
    "passes": true,
-   "return": 0.05408,
-   "vs_picks": -0.00938
+   "return": 0.0769,
+   "vs_picks": -0.00155
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -415,8 +415,8 @@
    "ret_12m": 0.97728,
    "close": 24.0,
    "passes": true,
-   "return": 0.01111,
-   "vs_picks": -0.05235
+   "return": 0.03057,
+   "vs_picks": -0.04788
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -430,8 +430,8 @@
    "ret_12m": 0.97471,
    "close": 298.56,
    "passes": true,
-   "return": 0.04026,
-   "vs_picks": -0.0232
+   "return": 0.06071,
+   "vs_picks": -0.01774
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -445,8 +445,8 @@
    "ret_12m": 0.95407,
    "close": 351.87,
    "passes": true,
-   "return": 0.06437,
-   "vs_picks": 0.00091
+   "return": 0.07024,
+   "vs_picks": -0.00821
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -460,8 +460,8 @@
    "ret_12m": 0.9536,
    "close": 388.63,
    "passes": true,
-   "return": -0.06278,
-   "vs_picks": -0.12624
+   "return": -0.05724,
+   "vs_picks": -0.13569
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -475,8 +475,8 @@
    "ret_12m": 0.94058,
    "close": 55.52,
    "passes": true,
-   "return": -0.02165,
-   "vs_picks": -0.08511
+   "return": -0.02858,
+   "vs_picks": -0.10703
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -490,8 +490,8 @@
    "ret_12m": 0.9282,
    "close": 238.21001,
    "passes": true,
-   "return": 0.01301,
-   "vs_picks": -0.05045
+   "return": 0.03229,
+   "vs_picks": -0.04616
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -505,8 +505,8 @@
    "ret_12m": 0.91452,
    "close": 163.06,
    "passes": true,
-   "return": 0.15416,
-   "vs_picks": 0.0907
+   "return": 0.19439,
+   "vs_picks": 0.11594
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -520,8 +520,8 @@
    "ret_12m": 0.90783,
    "close": 67.48,
    "passes": true,
-   "return": 0.04708,
-   "vs_picks": -0.01638
+   "return": 0.05022,
+   "vs_picks": -0.02823
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -535,8 +535,8 @@
    "ret_12m": 0.891,
    "close": 18.92,
    "passes": true,
-   "return": 0.03004,
-   "vs_picks": -0.03342
+   "return": 0.0331,
+   "vs_picks": -0.04535
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -550,8 +550,8 @@
    "ret_12m": 0.88935,
    "close": 483.89999,
    "passes": true,
-   "return": 0.10458,
-   "vs_picks": 0.04112
+   "return": 0.13399,
+   "vs_picks": 0.05554
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -565,8 +565,8 @@
    "ret_12m": 0.88132,
    "close": 175.0,
    "passes": true,
-   "return": -0.00419,
-   "vs_picks": -0.06765
+   "return": -0.00534,
+   "vs_picks": -0.08379
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -580,8 +580,8 @@
    "ret_12m": 0.86993,
    "close": 72.31,
    "passes": true,
-   "return": 0.02038,
-   "vs_picks": -0.04308
+   "return": 0.01977,
+   "vs_picks": -0.05868
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -595,8 +595,8 @@
    "ret_12m": 0.84426,
    "close": 273.53,
    "passes": true,
-   "return": 0.09668,
-   "vs_picks": 0.03322
+   "return": 0.10803,
+   "vs_picks": 0.02958
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -610,8 +610,8 @@
    "ret_12m": 0.83764,
    "close": 171.97,
    "passes": true,
-   "return": 0.13049,
-   "vs_picks": 0.06703
+   "return": 0.16517,
+   "vs_picks": 0.08672
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -625,8 +625,8 @@
    "ret_12m": 0.82207,
    "close": 180.33,
    "passes": true,
-   "return": 0.11626,
-   "vs_picks": 0.0528
+   "return": 0.12615,
+   "vs_picks": 0.0477
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -640,8 +640,8 @@
    "ret_12m": 0.8154,
    "close": 419.79001,
    "passes": true,
-   "return": 0.02519,
-   "vs_picks": -0.03827
+   "return": 0.04164,
+   "vs_picks": -0.03681
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -655,8 +655,8 @@
    "ret_12m": 0.8118,
    "close": 66.43,
    "passes": true,
-   "return": 0.01229,
-   "vs_picks": -0.05117
+   "return": 0.03659,
+   "vs_picks": -0.04186
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -670,8 +670,8 @@
    "ret_12m": 0.80308,
    "close": 66.4,
    "passes": true,
-   "return": -0.01037,
-   "vs_picks": -0.07383
+   "return": -0.01236,
+   "vs_picks": -0.09081
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -685,8 +685,8 @@
    "ret_12m": 0.8029,
    "close": 36.04,
    "passes": true,
-   "return": 0.08903,
-   "vs_picks": 0.02557
+   "return": 0.09123,
+   "vs_picks": 0.01278
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -700,8 +700,8 @@
    "ret_12m": 0.8024,
    "close": 244.67999,
    "passes": true,
-   "return": 0.03936,
-   "vs_picks": -0.0241
+   "return": 0.01783,
+   "vs_picks": -0.06062
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -715,8 +715,8 @@
    "ret_12m": 0.75107,
    "close": 163.48,
    "passes": true,
-   "return": 0.09468,
-   "vs_picks": 0.03122
+   "return": 0.10543,
+   "vs_picks": 0.02698
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -730,8 +730,8 @@
    "ret_12m": 0.73717,
    "close": 25.78,
    "passes": true,
-   "return": 0.01265,
-   "vs_picks": -0.05081
+   "return": 0.01549,
+   "vs_picks": -0.06296
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -745,8 +745,8 @@
    "ret_12m": 0.73266,
    "close": 154.39999,
    "passes": true,
-   "return": 0.06191,
-   "vs_picks": -0.00155
+   "return": 0.06098,
+   "vs_picks": -0.01747
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -760,8 +760,8 @@
    "ret_12m": 0.73201,
    "close": 144.67,
    "passes": true,
-   "return": 0.03544,
-   "vs_picks": -0.02802
+   "return": 0.04032,
+   "vs_picks": -0.03813
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -775,8 +775,8 @@
    "ret_12m": 0.69356,
    "close": 204.31,
    "passes": true,
-   "return": 0.08165,
-   "vs_picks": 0.01819
+   "return": 0.081,
+   "vs_picks": 0.00255
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -790,8 +790,8 @@
    "ret_12m": 0.68945,
    "close": 25.85,
    "passes": true,
-   "return": -0.0247,
-   "vs_picks": -0.08816
+   "return": -0.02102,
+   "vs_picks": -0.09947
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -805,8 +805,8 @@
    "ret_12m": 0.67626,
    "close": 144.39999,
    "passes": true,
-   "return": 0.01391,
-   "vs_picks": -0.04955
+   "return": 0.03236,
+   "vs_picks": -0.04609
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -820,8 +820,8 @@
    "ret_12m": 0.6733,
    "close": 152.75999,
    "passes": true,
-   "return": 0.07867,
-   "vs_picks": 0.01521
+   "return": 0.09691,
+   "vs_picks": 0.01846
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -835,8 +835,8 @@
    "ret_12m": 0.66763,
    "close": 305.10999,
    "passes": true,
-   "return": 0.14042,
-   "vs_picks": 0.07696
+   "return": 0.16392,
+   "vs_picks": 0.08547
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -850,8 +850,8 @@
    "ret_12m": 0.6475,
    "close": 381.92001,
    "passes": true,
-   "return": 0.09185,
-   "vs_picks": 0.02839
+   "return": 0.11688,
+   "vs_picks": 0.03843
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -865,8 +865,8 @@
    "ret_12m": 0.64471,
    "close": 190.78,
    "passes": true,
-   "return": 0.12134,
-   "vs_picks": 0.05788
+   "return": 0.12697,
+   "vs_picks": 0.04852
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -880,8 +880,8 @@
    "ret_12m": 0.64368,
    "close": 1409.38,
    "passes": true,
-   "return": 0.02721,
-   "vs_picks": -0.03625
+   "return": 0.03282,
+   "vs_picks": -0.04563
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -895,8 +895,8 @@
    "ret_12m": 0.61932,
    "close": 214.00999,
    "passes": true,
-   "return": 0.18784,
-   "vs_picks": 0.12438
+   "return": 0.30297,
+   "vs_picks": 0.22452
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -910,8 +910,8 @@
    "ret_12m": 0.6193,
    "close": 66.74,
    "passes": true,
-   "return": 0.05617,
-   "vs_picks": -0.00729
+   "return": 0.08044,
+   "vs_picks": 0.00199
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -925,8 +925,8 @@
    "ret_12m": 0.6136,
    "close": 248.92999,
    "passes": true,
-   "return": 0.01511,
-   "vs_picks": -0.04835
+   "return": 0.01772,
+   "vs_picks": -0.06073
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -940,8 +940,8 @@
    "ret_12m": 0.6112,
    "close": 416.38,
    "passes": true,
-   "return": 0.0484,
-   "vs_picks": -0.01506
+   "return": 0.04758,
+   "vs_picks": -0.03087
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -955,8 +955,8 @@
    "ret_12m": 0.61117,
    "close": 104.62,
    "passes": true,
-   "return": 0.05866,
-   "vs_picks": -0.0048
+   "return": 0.04578,
+   "vs_picks": -0.03267
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -970,8 +970,8 @@
    "ret_12m": 0.60793,
    "close": 60.42,
    "passes": true,
-   "return": 0.12246,
-   "vs_picks": 0.059
+   "return": 0.13632,
+   "vs_picks": 0.05787
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -985,8 +985,8 @@
    "ret_12m": 0.59674,
    "close": 177.46001,
    "passes": true,
-   "return": -0.0087,
-   "vs_picks": -0.07216
+   "return": 0.00965,
+   "vs_picks": -0.0688
   },
   {
    "cohort": "overnight_drift:2026-11-04",
@@ -1000,28 +1000,28 @@
    "ret_12m": 0.59641,
    "close": 247.66,
    "passes": true,
-   "return": 0.09796,
-   "vs_picks": 0.0345
+   "return": 0.11417,
+   "vs_picks": 0.03572
   }
  ],
  "checks": [
   {
    "cohort": "overnight_drift:2026-11-04",
    "sleeve": "overnight_drift",
-   "asof": "2026-11-30",
-   "days": 18,
+   "asof": "2026-12-01",
+   "days": 19,
    "horizon": 21,
-   "picks_avg": 0.063461,
-   "near_miss_avg": 0.05520575000000001,
-   "gap": 0.00826,
-   "chance": 0.319,
+   "picks_avg": 0.07844899999999999,
+   "near_miss_avg": 0.06787725,
+   "gap": 0.01057,
+   "chance": 0.292,
    "factors": {
-    "score": -0.011
+    "score": 0.007
    },
    "sectors": [],
    "verdict": "too early",
-   "reason": "day 18 of 21: judge this cohort at its re-pick. A random group of the same size did at least as well as the picks 32% of the time, so today's gap is ordinary noise",
-   "explanation": "picks ahead of near misses by 0.83%; score most linked to returns so far: score (rank corr -0.01)",
+   "reason": "day 19 of 21: judge this cohort at its re-pick. A random group of the same size did at least as well as the picks 29% of the time, so today's gap is ordinary noise",
+   "explanation": "picks ahead of near misses by 1.06%; score most linked to returns so far: score (rank corr +0.01)",
    "baseline": "ranks 21-60 not measured; in research/OVERNIGHT.md the strongest tenth beat the weakest by 7.3 bp a night in 82% of 150 months (t = 6.4)"
   }
  ]
