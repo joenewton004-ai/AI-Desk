@@ -8,7 +8,7 @@
   "stocks": 399,
   "est_value": 12588062,
   "avg_days_to_report": 25.9,
-  "recent_buys_vs_spy": 0.0298
+  "recent_buys_vs_spy": 0.0227
  },
  {
   "member": "April McClain Delaney",
@@ -19,7 +19,7 @@
   "stocks": 42,
   "est_value": 8144668,
   "avg_days_to_report": 19.9,
-  "recent_buys_vs_spy": 0.0005
+  "recent_buys_vs_spy": 0.0015
  },
  {
   "member": "Julia Letlow",
@@ -41,18 +41,18 @@
   "stocks": 92,
   "est_value": 1600100,
   "avg_days_to_report": 129.1,
-  "recent_buys_vs_spy": 0.0252
+  "recent_buys_vs_spy": 0.0147
  },
  {
   "member": "David J. Taylor",
   "district": "OH02",
-  "trades": 192,
-  "buys": 108,
-  "sells": 84,
+  "trades": 195,
+  "buys": 109,
+  "sells": 86,
   "stocks": 28,
-  "est_value": 1707596,
-  "avg_days_to_report": 10.2,
-  "recent_buys_vs_spy": 0.058
+  "est_value": 1731598,
+  "avg_days_to_report": 10.1,
+  "recent_buys_vs_spy": 0.0585
  },
  {
   "member": "Harriet Hageman",
@@ -63,7 +63,7 @@
   "stocks": 97,
   "est_value": 1670584,
   "avg_days_to_report": 175.7,
-  "recent_buys_vs_spy": -0.0001
+  "recent_buys_vs_spy": -0.0003
  },
  {
   "member": "Kevin Hern",
@@ -74,7 +74,7 @@
   "stocks": 86,
   "est_value": 7566584,
   "avg_days_to_report": 18.3,
-  "recent_buys_vs_spy": 0.1622
+  "recent_buys_vs_spy": 0.1405
  },
  {
   "member": "Josh Gottheimer",
@@ -85,7 +85,7 @@
   "stocks": 88,
   "est_value": 6538066,
   "avg_days_to_report": 30.1,
-  "recent_buys_vs_spy": -0.0536
+  "recent_buys_vs_spy": 0.0191
  },
  {
   "member": "Maria Elvira Salazar",
@@ -96,7 +96,7 @@
   "stocks": 40,
   "est_value": 1973562,
   "avg_days_to_report": 23.1,
-  "recent_buys_vs_spy": 0.0182
+  "recent_buys_vs_spy": 0.0185
  },
  {
   "member": "Jared Moskowitz",
@@ -107,7 +107,7 @@
   "stocks": 38,
   "est_value": 754041,
   "avg_days_to_report": 37.9,
-  "recent_buys_vs_spy": 0.0798
+  "recent_buys_vs_spy": 0.0672
  },
  {
   "member": "Richard Dean McCormick",
@@ -118,7 +118,7 @@
   "stocks": 27,
   "est_value": 656041,
   "avg_days_to_report": 23.8,
-  "recent_buys_vs_spy": 0.1632
+  "recent_buys_vs_spy": 0.1531
  },
  {
   "member": "Thomas H. Kean",
@@ -129,7 +129,7 @@
   "stocks": 30,
   "est_value": 862036,
   "avg_days_to_report": 30.0,
-  "recent_buys_vs_spy": 0.0118
+  "recent_buys_vs_spy": 0.0175
  },
  {
   "member": "Jonathan Jackson",
@@ -140,7 +140,7 @@
   "stocks": 34,
   "est_value": 1869030,
   "avg_days_to_report": 29.0,
-  "recent_buys_vs_spy": 0.0225
+  "recent_buys_vs_spy": 0.0357
  },
  {
   "member": "Cleo Fields",
@@ -151,7 +151,7 @@
   "stocks": 19,
   "est_value": 2377028,
   "avg_days_to_report": 15.1,
-  "recent_buys_vs_spy": -0.053
+  "recent_buys_vs_spy": -0.0725
  },
  {
   "member": "Tim Moore",
@@ -162,7 +162,7 @@
   "stocks": 14,
   "est_value": 2322026,
   "avg_days_to_report": 14.8,
-  "recent_buys_vs_spy": 0.0554
+  "recent_buys_vs_spy": 0.032
  },
  {
   "member": "Byron Donalds",
@@ -173,7 +173,7 @@
   "stocks": 18,
   "est_value": 400025,
   "avg_days_to_report": 34.5,
-  "recent_buys_vs_spy": -0.0139
+  "recent_buys_vs_spy": -0.0474
  },
  {
   "member": "Dan Newhouse",
@@ -184,7 +184,7 @@
   "stocks": 46,
   "est_value": 392024,
   "avg_days_to_report": 16.1,
-  "recent_buys_vs_spy": 0.0363
+  "recent_buys_vs_spy": 0.0372
  },
  {
   "member": "Michael Rulli",
@@ -195,7 +195,7 @@
   "stocks": 26,
   "est_value": 502023,
   "avg_days_to_report": 172.0,
-  "recent_buys_vs_spy": -0.0332
+  "recent_buys_vs_spy": -0.0284
  },
  {
   "member": "Pete Sessions",
@@ -217,7 +217,7 @@
   "stocks": 19,
   "est_value": 668514,
   "avg_days_to_report": 35.7,
-  "recent_buys_vs_spy": -0.0805
+  "recent_buys_vs_spy": -0.0502
  },
  {
   "member": "Nancy Pelosi",
@@ -228,7 +228,7 @@
   "stocks": 11,
   "est_value": 57975012,
   "avg_days_to_report": 22.9,
-  "recent_buys_vs_spy": -0.1634
+  "recent_buys_vs_spy": -0.0734
  },
  {
   "member": "Lloyd Doggett",
@@ -239,7 +239,7 @@
   "stocks": 6,
   "est_value": 184012,
   "avg_days_to_report": 23.8,
-  "recent_buys_vs_spy": 0.1208
+  "recent_buys_vs_spy": 0.1066
  },
  {
   "member": "Rick Larsen",
@@ -250,7 +250,7 @@
   "stocks": 23,
   "est_value": 184012,
   "avg_days_to_report": 6.3,
-  "recent_buys_vs_spy": 0.0523
+  "recent_buys_vs_spy": 0.053
  },
  {
   "member": "Tim Walberg",
@@ -261,7 +261,7 @@
   "stocks": 13,
   "est_value": 365008,
   "avg_days_to_report": 424.5,
-  "recent_buys_vs_spy": -0.0034
+  "recent_buys_vs_spy": null
  },
  {
   "member": "Dwight Evans",
@@ -283,7 +283,7 @@
   "stocks": 8,
   "est_value": 179007,
   "avg_days_to_report": 22.2,
-  "recent_buys_vs_spy": 0.1894
+  "recent_buys_vs_spy": 0.1547
  },
  {
   "member": "Matthew Robert Van Epps",
@@ -316,7 +316,7 @@
   "stocks": 2,
   "est_value": 96006,
   "avg_days_to_report": 249.9,
-  "recent_buys_vs_spy": 0.0811
+  "recent_buys_vs_spy": 0.0644
  },
  {
   "member": "Kelly Louise Morrison",
@@ -349,7 +349,7 @@
   "stocks": 8,
   "est_value": 88006,
   "avg_days_to_report": 26.4,
-  "recent_buys_vs_spy": -0.2083
+  "recent_buys_vs_spy": -0.1778
  },
  {
   "member": "John McGuire",
@@ -360,7 +360,7 @@
   "stocks": 8,
   "est_value": 88006,
   "avg_days_to_report": 16.6,
-  "recent_buys_vs_spy": 0.0235
+  "recent_buys_vs_spy": 0.0266
  },
  {
   "member": "Lisa McClain",
@@ -371,7 +371,7 @@
   "stocks": 9,
   "est_value": 210506,
   "avg_days_to_report": 20.9,
-  "recent_buys_vs_spy": -0.1134
+  "recent_buys_vs_spy": -0.1203
  },
  {
   "member": "Robert For Onder",
@@ -415,7 +415,7 @@
   "stocks": 2,
   "est_value": 96504,
   "avg_days_to_report": 31.2,
-  "recent_buys_vs_spy": -0.1182
+  "recent_buys_vs_spy": -0.129
  },
  {
   "member": "Virginia Foxx",
@@ -470,7 +470,7 @@
   "stocks": 5,
   "est_value": 56004,
   "avg_days_to_report": 53.7,
-  "recent_buys_vs_spy": -0.0071
+  "recent_buys_vs_spy": 0.0071
  },
  {
   "member": "Mark Alford",
@@ -547,6 +547,6 @@
   "stocks": 1,
   "est_value": 64502,
   "avg_days_to_report": 5.2,
-  "recent_buys_vs_spy": 0.1382
+  "recent_buys_vs_spy": 0.1179
  }
 ]

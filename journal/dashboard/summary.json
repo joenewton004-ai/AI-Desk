@@ -1,28 +1,28 @@
 [
  {
-  "exported_utc": "2026-12-01T21:21:53+00:00",
+  "exported_utc": "2026-12-01T21:43:25+00:00",
   "equity": 79976.59,
-  "signal_date": "2026-11-30",
+  "signal_date": "2026-12-01",
   "plan_status": "submitted",
   "plan_method": "100% rsi_dip(slot=0.1, max_positions=5, max_age_days=3, state_path=data/portfolio/rsi_dip.json, retired_locks=data/portfolio/quality_screen.json,data/portfolio/momentum.json)",
   "orders": 20,
   "buy_usd": 0,
-  "sell_usd": 79144.75,
-  "trades_logged": 767,
-  "trades_filled": 747,
+  "sell_usd": 79719.16,
+  "trades_logged": 807,
+  "trades_filled": 767,
   "notes": 4,
   "open_amendments": 4,
-  "unrealized_pnl": 0.0,
+  "unrealized_pnl": -537.52,
   "realized_pnl": -19465.69,
-  "plan_utc": "2026-11-30T21:44:21+00:00",
-  "review_utc": "2026-12-01T21:21:53+00:00",
+  "plan_utc": "2026-12-01T21:43:22+00:00",
+  "review_utc": "2026-12-01T21:43:25+00:00",
   "prices_utc": "2026-12-01T21:21:04+00:00",
   "prices_kind": "close",
   "live_equity": 79976.59,
   "cash": 774.26,
   "day_pl": -537.52,
   "open_pl": -537.52,
-  "open_pl_gap": 537.52,
-  "open_pl_ok": false
+  "open_pl_gap": 0.0,
+  "open_pl_ok": true
  }
 ]
