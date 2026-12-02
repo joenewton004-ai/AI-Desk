@@ -2,7 +2,7 @@
  {
   "symbol": "APA",
   "name": "APA Corporation",
-  "sleeve": "",
+  "sleeve": "overnight_drift",
   "shares": 85.0,
   "price": 48.02,
   "avg_cost": 48.04,
@@ -17,13 +17,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 47.55
+  "overnight_shares": 85.0,
+  "overnight_cost": 48.04
  },
  {
   "symbol": "ATI",
   "name": "ATI Inc.",
-  "sleeve": "",
+  "sleeve": "overnight_drift",
   "shares": 20.0,
   "price": 197.19,
   "avg_cost": 197.638,
@@ -38,13 +38,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": null
+  "overnight_shares": 20.0,
+  "overnight_cost": 197.638
  },
  {
   "symbol": "BE",
   "name": "Bloom Energy Corporation",
-  "sleeve": "",
+  "sleeve": "overnight_drift",
   "shares": 18.0,
   "price": 223.4,
   "avg_cost": 227.096111,
@@ -59,13 +59,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 228.2429
+  "overnight_shares": 18.0,
+  "overnight_cost": 227.0961
  },
  {
   "symbol": "CRL",
   "name": "Charles River Laboratories International, Inc.",
-  "sleeve": "",
+  "sleeve": "overnight_drift",
   "shares": 11.0,
   "price": 362.55,
   "avg_cost": 363.524545,
@@ -80,13 +80,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 345.55
+  "overnight_shares": 11.0,
+  "overnight_cost": 363.5245
  },
  {
   "symbol": "DELL",
   "name": "Dell Technologies Inc.",
-  "sleeve": "",
+  "sleeve": "overnight_drift",
   "shares": 11.0,
   "price": 355.3,
   "avg_cost": 359.05,
@@ -101,13 +101,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 352.4918
+  "overnight_shares": 11.0,
+  "overnight_cost": 359.05
  },
  {
   "symbol": "ENTG",
   "name": "Entegris, Inc.",
-  "sleeve": "",
+  "sleeve": "overnight_drift",
   "shares": 26.0,
   "price": 153.67,
   "avg_cost": 154.95,
@@ -122,13 +122,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 155.23
+  "overnight_shares": 26.0,
+  "overnight_cost": 154.95
  },
  {
   "symbol": "GKOS",
   "name": "Glaukos Corporation",
-  "sleeve": "",
+  "sleeve": "overnight_drift",
   "shares": 15.0,
   "price": 265.41,
   "avg_cost": 267.146,
@@ -143,13 +143,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 265.9433
+  "overnight_shares": 15.0,
+  "overnight_cost": 267.146
  },
  {
   "symbol": "HPE",
   "name": "Hewlett Packard Enterprise Company",
-  "sleeve": "momentum",
+  "sleeve": "momentum + overnight_drift",
   "shares": 89.0,
   "price": 45.71,
   "avg_cost": 46.041685,
@@ -164,13 +164,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 46.86
+  "overnight_shares": 89.0,
+  "overnight_cost": 46.0417
  },
  {
   "symbol": "KYMR",
   "name": "Kymera Therapeutics, Inc.",
-  "sleeve": "",
+  "sleeve": "overnight_drift",
   "shares": 22.0,
   "price": 178.23,
   "avg_cost": 178.5,
@@ -185,13 +185,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 173.8465
+  "overnight_shares": 22.0,
+  "overnight_cost": 178.5
  },
  {
   "symbol": "MPC",
   "name": "Marathon Petroleum Corporation",
-  "sleeve": "",
+  "sleeve": "overnight_drift",
   "shares": 10.0,
   "price": 378.74,
   "avg_cost": 378.792,
@@ -206,13 +206,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 380.28
+  "overnight_shares": 10.0,
+  "overnight_cost": 378.792
  },
  {
   "symbol": "MRNA",
   "name": "Moderna, Inc.",
-  "sleeve": "momentum",
+  "sleeve": "momentum + overnight_drift",
   "shares": 16.0,
   "price": 252.35,
   "avg_cost": 252.478125,
@@ -227,13 +227,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 239.0
+  "overnight_shares": 16.0,
+  "overnight_cost": 252.4781
  },
  {
   "symbol": "MU",
   "name": "Micron Technology, Inc.",
-  "sleeve": "",
+  "sleeve": "overnight_drift",
   "shares": 5.0,
   "price": 717.1221,
   "avg_cost": 724.9,
@@ -248,13 +248,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 731.52
+  "overnight_shares": 5.0,
+  "overnight_cost": 724.9
  },
  {
   "symbol": "OKTA",
   "name": "Okta, Inc.",
-  "sleeve": "momentum",
+  "sleeve": "momentum + overnight_drift",
   "shares": 19.0,
   "price": 209.9,
   "avg_cost": 210.84,
@@ -269,13 +269,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 204.97
+  "overnight_shares": 19.0,
+  "overnight_cost": 210.84
  },
  {
   "symbol": "ROIV",
   "name": "Roivant Sciences Ltd.",
-  "sleeve": "",
+  "sleeve": "overnight_drift",
   "shares": 88.0,
   "price": 46.67,
   "avg_cost": 46.671136,
@@ -290,13 +290,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 45.2226
+  "overnight_shares": 88.0,
+  "overnight_cost": 46.6711
  },
  {
   "symbol": "RVMD",
   "name": "Revolution Medicines, Inc.",
-  "sleeve": "",
+  "sleeve": "overnight_drift",
   "shares": 22.0,
   "price": 184.0,
   "avg_cost": 184.33,
@@ -311,13 +311,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 178.557
+  "overnight_shares": 22.0,
+  "overnight_cost": 184.33
  },
  {
   "symbol": "SN",
   "name": "SharkNinja, Inc.",
-  "sleeve": "",
+  "sleeve": "overnight_drift",
   "shares": 15.0,
   "price": 256.05,
   "avg_cost": 255.62,
@@ -332,13 +332,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 239.18
+  "overnight_shares": 15.0,
+  "overnight_cost": 255.62
  },
  {
   "symbol": "SNDK",
   "name": "Sandisk Corporation",
-  "sleeve": "",
+  "sleeve": "overnight_drift",
   "shares": 45.0,
   "price": 88.87,
   "avg_cost": 90.727777,
@@ -353,13 +353,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 93.76
+  "overnight_shares": 45.0,
+  "overnight_cost": 90.7278
  },
  {
   "symbol": "STX",
   "name": "Seagate Technology Holdings plc",
-  "sleeve": "",
+  "sleeve": "overnight_drift",
   "shares": 6.0,
   "price": 576.69,
   "avg_cost": 580.78,
@@ -374,13 +374,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": null
+  "overnight_shares": 6.0,
+  "overnight_cost": 580.78
  },
  {
   "symbol": "TGT",
   "name": "Target Corporation",
-  "sleeve": "",
+  "sleeve": "overnight_drift",
   "shares": 23.0,
   "price": 176.3266,
   "avg_cost": 176.503044,
@@ -395,13 +395,13 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 171.62
+  "overnight_shares": 23.0,
+  "overnight_cost": 176.503
  },
  {
   "symbol": "VLO",
   "name": "Valero Energy Corporation",
-  "sleeve": "",
+  "sleeve": "overnight_drift",
   "shares": 11.0,
   "price": 356.72,
   "avg_cost": 357.602727,
@@ -416,7 +416,7 @@
   "pe_note": "an index fund - no single P/E",
   "as_of": "2026-12-02T21:21:29+00:00",
   "why": "",
-  "overnight_shares": null,
-  "overnight_cost": 351.2627
+  "overnight_shares": 11.0,
+  "overnight_cost": 357.6027
  }
 ]
