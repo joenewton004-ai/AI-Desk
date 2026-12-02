@@ -1,17 +1,17 @@
 [
  {
-  "cohort": "overnight_drift:2026-11-04",
+  "cohort": "overnight_drift:2026-12-02",
   "sleeve": "overnight_drift",
-  "asof": "2026-12-01",
-  "days": 19,
+  "asof": "2026-12-02",
+  "days": 1,
   "horizon": 21,
-  "picks": 0.07844899999999999,
-  "near_misses": 0.06787725,
-  "gap": 0.01057,
-  "chance": 0.292,
+  "picks": -0.008981578947368419,
+  "near_misses": -0.0053755,
+  "gap": -0.00361,
+  "chance": 0.759,
   "verdict": "too early",
-  "reason": "day 19 of 21: judge this cohort at its re-pick. A random group of the same size did at least as well as the picks 29% of the time, so today's gap is ordinary noise",
-  "explanation": "picks ahead of near misses by 1.06%; score most linked to returns so far: score (rank corr +0.01)",
+  "reason": "day 1 of 21: judge this cohort at its re-pick. A random group of the same size did at least as well as the picks 76% of the time, so today's gap is ordinary noise",
+  "explanation": "picks behind near misses by 0.36%; score most linked to returns so far: score (rank corr -0.16)",
   "baseline": "ranks 21-60 not measured; in research/OVERNIGHT.md the strongest tenth beat the weakest by 7.3 bp a night in 82% of 150 months (t = 6.4)",
   "top_factor": "score"
  }
