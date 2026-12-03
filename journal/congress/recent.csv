@@ -456,20 +456,6 @@ FIS,ST,JT,sale,2025-11-19,15001,50000.0,20033576,Josh Gottheimer,NJ05,2025-12-29
 HD,ST,JT,sale,2025-11-19,1001,15000.0,20033576,Josh Gottheimer,NJ05,2025-12-29,house
 HUBS,ST,JT,sale,2025-11-19,1001,15000.0,20033576,Josh Gottheimer,NJ05,2025-12-29,house
 KKR,ST,JT,sale,2025-11-19,1001,15000.0,20033576,Josh Gottheimer,NJ05,2025-12-29,house
-AMZN,ST,self,purchase,2025-10-24,1001,15000.0,20033360,Marjorie Taylor Greene,GA14,2025-10-28,house
-AMGN,ST,self,purchase,2025-10-24,1001,15000.0,20033360,Marjorie Taylor Greene,GA14,2025-10-28,house
-BRK.B,ST,self,purchase,2025-10-24,1001,15000.0,20033360,Marjorie Taylor Greene,GA14,2025-10-28,house
-BX,ST,self,purchase,2025-10-24,1001,15000.0,20033360,Marjorie Taylor Greene,GA14,2025-10-28,house
-CAH,ST,self,purchase,2025-10-24,1001,15000.0,20033360,Marjorie Taylor Greene,GA14,2025-10-28,house
-CVX,ST,self,purchase,2025-10-24,1001,15000.0,20033360,Marjorie Taylor Greene,GA14,2025-10-28,house
-HD,ST,self,purchase,2025-10-24,1001,15000.0,20033360,Marjorie Taylor Greene,GA14,2025-10-28,house
-IBIT,ST,self,purchase,2025-10-24,1001,15000.0,20033360,Marjorie Taylor Greene,GA14,2025-10-28,house
-KMI,ST,self,purchase,2025-10-24,1001,15000.0,20033360,Marjorie Taylor Greene,GA14,2025-10-28,house
-MELI,ST,self,purchase,2025-10-24,1001,15000.0,20033360,Marjorie Taylor Greene,GA14,2025-10-28,house
-MSFT,ST,self,purchase,2025-10-24,1001,15000.0,20033360,Marjorie Taylor Greene,GA14,2025-10-28,house
-NFLX,ST,self,purchase,2025-10-24,1001,15000.0,20033360,Marjorie Taylor Greene,GA14,2025-10-28,house
-OXY,ST,self,purchase,2025-10-24,1001,15000.0,20033360,Marjorie Taylor Greene,GA14,2025-10-28,house
-PANW,ST,self,purchase,2025-10-24,1001,15000.0,20033360,Marjorie Taylor Greene,GA14,2025-10-28,house
 PG,ST,self,purchase,2025-11-06,15001,50000.0,20033428,Marjorie Taylor Greene,GA14,2025-11-07,house
 ADP,ST,self,purchase,2025-11-12,15001,50000.0,20033462,Marjorie Taylor Greene,GA14,2025-11-13,house
 PAYX,ST,self,purchase,2025-11-12,15001,50000.0,20033462,Marjorie Taylor Greene,GA14,2025-11-13,house
@@ -1091,11 +1077,6 @@ O,ST,self,purchase,2025-11-05,1001,15000.0,20033610,Richard Dean Dr McCormick,GA
 UNH,ST,self,purchase,2025-11-05,1001,15000.0,20033610,Richard Dean Dr McCormick,GA06,2025-12-09,house
 V,ST,self,purchase,2025-11-05,1001,15000.0,20033610,Richard Dean Dr McCormick,GA06,2025-12-09,house
 WMT,ST,self,purchase,2025-11-05,1001,15000.0,20033610,Richard Dean Dr McCormick,GA06,2025-12-09,house
-,HN,self,purchase,2025-10-27,1001,15000.0,20032187,Max Miller,OH07,2025-10-28,house
-,HN,self,purchase,2025-09-17,1001,15000.0,20032187,Max Miller,OH07,2025-10-28,house
-,HN,self,purchase,2025-09-23,1001,15000.0,20032187,Max Miller,OH07,2025-10-28,house
-GLAS,HN,self,purchase,2025-10-15,1001,15000.0,20032187,Max Miller,OH07,2025-10-28,house
-GLAS,HN,self,purchase,2025-10-15,459,,20032187,Max Miller,OH07,2025-10-28,house
 GNPX,ST,self,purchase,2025-10-29,15001,50000.0,20033413,Tim Moore,NC14,2025-11-12,house
 HY,ST,self,sale,2025-10-24,100001,250000.0,20033413,Tim Moore,NC14,2025-11-12,house
 HY,ST,self,purchase,2025-10-08,50001,100000.0,20033413,Tim Moore,NC14,2025-11-12,house
