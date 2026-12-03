@@ -1,7 +1,7 @@
 [
  {
-  "exported_utc": "2026-12-03T20:08:21+00:00",
-  "equity": 80116.59,
+  "exported_utc": "2026-12-03T21:21:45+00:00",
+  "equity": 80655.37,
   "signal_date": "2026-12-02",
   "plan_status": "submitted",
   "plan_method": "100% rsi_dip(slot=0.1, max_positions=5, max_age_days=3, state_path=data/portfolio/rsi_dip.json, retired_locks=data/portfolio/quality_screen.json,data/portfolio/momentum.json)",
@@ -15,14 +15,14 @@
   "unrealized_pnl": 0.0,
   "realized_pnl": -19859.9,
   "plan_utc": "2026-12-02T21:41:04+00:00",
-  "review_utc": "2026-12-03T20:08:21+00:00",
-  "prices_utc": "2026-12-03T20:08:21+00:00",
-  "prices_kind": "intraday",
-  "live_equity": 80116.59,
-  "cash": 80116.59,
-  "day_pl": 0,
-  "open_pl": 0,
-  "open_pl_gap": 0.0,
-  "open_pl_ok": true
+  "review_utc": "2026-12-03T21:21:45+00:00",
+  "prices_utc": "2026-12-03T21:20:58+00:00",
+  "prices_kind": "close",
+  "live_equity": 80655.37,
+  "cash": 795.6,
+  "day_pl": 540.83,
+  "open_pl": 540.83,
+  "open_pl_gap": -540.83,
+  "open_pl_ok": false
  }
 ]

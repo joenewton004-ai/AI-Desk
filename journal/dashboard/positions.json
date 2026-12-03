@@ -13,8 +13,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": 0.01945,
+  "day": 0.01945
  },
  {
   "symbol": "ATI",
@@ -30,8 +30,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": -0.00114,
+  "day": -0.00114
  },
  {
   "symbol": "BE",
@@ -47,8 +47,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": 0.00784,
+  "day": 0.00784
  },
  {
   "symbol": "CRL",
@@ -64,8 +64,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": 0.00212,
+  "day": 0.00212
  },
  {
   "symbol": "DELL",
@@ -81,8 +81,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": 0.01104,
+  "day": 0.01104
  },
  {
   "symbol": "ENTG",
@@ -98,8 +98,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": 0.01233,
+  "day": 0.01233
  },
  {
   "symbol": "GKOS",
@@ -115,8 +115,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": 0.0025,
+  "day": 0.0025
  },
  {
   "symbol": "HPE",
@@ -149,8 +149,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": -0.00205,
+  "day": -0.00205
  },
  {
   "symbol": "MPC",
@@ -166,8 +166,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": -0.00365,
+  "day": -0.00365
  },
  {
   "symbol": "MRNA",
@@ -183,8 +183,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": -0.00294,
+  "day": -0.00294
  },
  {
   "symbol": "MU",
@@ -200,8 +200,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": 0.01658,
+  "day": 0.01658
  },
  {
   "symbol": "OKTA",
@@ -217,8 +217,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": 0.00039,
+  "day": 0.00039
  },
  {
   "symbol": "ROIV",
@@ -234,8 +234,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": 0.00042,
+  "day": 0.00042
  },
  {
   "symbol": "RVMD",
@@ -251,8 +251,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": 0.00366,
+  "day": 0.00366
  },
  {
   "symbol": "SN",
@@ -268,8 +268,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": 0.00267,
+  "day": 0.00267
  },
  {
   "symbol": "SNDK",
@@ -285,8 +285,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": 0.04559,
+  "day": 0.04559
  },
  {
   "symbol": "STX",
@@ -302,8 +302,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": 0.00372,
+  "day": 0.00372
  },
  {
   "symbol": "TGT",
@@ -319,8 +319,8 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": -0.00014,
+  "day": -0.00014
  },
  {
   "symbol": "VLO",
@@ -336,7 +336,7 @@
   "why": "",
   "rationale": "",
   "notes": "",
-  "return": null,
-  "day": null
+  "return": 0.0157,
+  "day": 0.0157
  }
 ]
