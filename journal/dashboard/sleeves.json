@@ -3,11 +3,11 @@
   "sleeve": "overnight_drift",
   "allocation": 0.95,
   "planned_weight": 0.0,
-  "open_positions": 20,
-  "invested": 79148.09,
-  "unrealized_pnl": -406.08,
-  "realized_pnl": -19141.74,
-  "closed_trades": 349,
+  "open_positions": 0,
+  "invested": 0.0,
+  "unrealized_pnl": 0.0,
+  "realized_pnl": -18953.8,
+  "closed_trades": 369,
   "win_rate": 0.358
  },
  {
