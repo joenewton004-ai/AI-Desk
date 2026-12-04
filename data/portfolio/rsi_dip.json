@@ -1,5 +1,11 @@
 {
- "positions": {},
+ "positions": {
+  "MSFT": {
+   "signal_date": "2026-12-04",
+   "rsi_14": 27.15,
+   "signal_close": 450.0
+  }
+ },
  "closed": [
   {
    "symbol": "PLTR",
@@ -8,5 +14,5 @@
    "why": "closed above its 5-day average (169.20 > 166.33)"
   }
  ],
- "updated": "2026-12-03"
+ "updated": "2026-12-04"
 }
