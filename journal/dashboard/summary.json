@@ -1,6 +1,6 @@
 [
  {
-  "exported_utc": "2026-12-04T20:08:49+00:00",
+  "exported_utc": "2026-12-04T21:21:27+00:00",
   "equity": 78861.04,
   "signal_date": "2026-12-03",
   "plan_status": "submitted",
@@ -15,9 +15,9 @@
   "unrealized_pnl": 0.0,
   "realized_pnl": -21113.8,
   "plan_utc": "2026-12-03T21:39:15+00:00",
-  "review_utc": "2026-12-04T20:08:49+00:00",
-  "prices_utc": "2026-12-04T20:08:48+00:00",
-  "prices_kind": "intraday",
+  "review_utc": "2026-12-04T21:21:27+00:00",
+  "prices_utc": "2026-12-04T21:20:43+00:00",
+  "prices_kind": "close",
   "live_equity": 78861.04,
   "cash": 78861.04,
   "day_pl": 0,
