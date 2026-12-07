@@ -1,12 +1,12 @@
 {
- "created_utc": "2026-12-04T21:41:52+00:00",
- "signal_date": "2026-12-04",
- "equity": 78861.04,
+ "created_utc": "2026-12-07T21:39:07+00:00",
+ "signal_date": "2026-12-07",
+ "equity": 78931.5,
  "status": "submitted",
  "method": "100% rsi_dip(slot=0.1, max_positions=5, max_age_days=3, state_path=data/portfolio/rsi_dip.json, retired_locks=data/portfolio/quality_screen.json,data/portfolio/momentum.json)",
  "notes": [
-  "signals from the close of 2026-12-04; equity $78,861",
-  "rsi_dip: 0 held, selling none, buying MSFT (scan rsi_dip_2026-12-04.csv; 1 signals in the top 100)"
+  "signals from the close of 2026-12-07; equity $78,932",
+  "rsi_dip: 1 held, selling none, buying none (scan rsi_dip_2026-12-07.csv; 0 signals in the top 100)"
  ],
  "rows": [
   {
@@ -16,22 +16,21 @@
    "target_by_sleeve": {
     "rsi_dip": 0.1
    },
-   "held_qty": 0.0,
-   "side": "buy",
-   "qty": 17.5246,
-   "notional": 7886.07,
-   "price": 450.0,
-   "reason": "open: +0 -> +17.5246 shares (target +10.0%)",
+   "held_qty": 17.5246,
+   "side": null,
+   "qty": 0.0,
+   "notional": 0.0,
+   "price": null,
+   "reason": "",
    "blocked": "",
    "exit_reason": null,
    "rationale": {
     "rsi_dip": {
-     "rsi_14": 27.1512,
-     "close": 450.0,
-     "sma_5": 471.262,
-     "sma_200": 445.5569,
-     "source_file": "rsi_dip_2026-12-04.csv",
-     "why": "above its 200-day average with RSI(14) below 30"
+     "rsi_14": 32.5734,
+     "close": 458.57,
+     "sma_5": 465.536,
+     "sma_200": 445.8755,
+     "source_file": "rsi_dip_2026-12-07.csv"
     }
    }
   }
