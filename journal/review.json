@@ -1,6 +1,6 @@
 {
- "asof_utc": "2026-12-04T14:42:17+00:00",
- "equity": 78861.04,
+ "asof_utc": "2026-12-07T14:42:12+00:00",
+ "equity": 78911.17,
  "by_sleeve": {
   "bottleneck": {
    "open_positions": 0,
@@ -48,16 +48,40 @@
    "avg_closed_return": -0.0275
   },
   "rsi_dip": {
-   "open_positions": 0,
-   "invested": 0.0,
-   "unrealized_pnl": 0.0,
+   "open_positions": 1,
+   "invested": 7977.85,
+   "unrealized_pnl": 51.84,
    "realized_pnl": 463.96,
    "closed_trades": 1,
    "win_rate": 1.0,
    "avg_closed_return": 0.0546
   }
  },
- "open": [],
+ "open": [
+  {
+   "trade_id": "8025fea3",
+   "symbol": "MSFT",
+   "sleeve": "rsi_dip",
+   "qty": 17.5246,
+   "entry_price": 455.237047,
+   "entry_utc": "2026-12-07T14:37:06.015667415Z",
+   "entry_rationale": {
+    "rsi_dip": {
+     "rsi_14": 27.1512,
+     "close": 450.0,
+     "sma_5": 471.262,
+     "sma_200": 445.5569,
+     "source_file": "rsi_dip_2026-12-04.csv",
+     "why": "above its 200-day average with RSI(14) below 30"
+    }
+   },
+   "handed_over_from": null,
+   "price": 458.195,
+   "unrealized_pnl": 51.83694314379956,
+   "return": 0.006497610463587655,
+   "held_days": 0
+  }
+ ],
  "closed": [
   {
    "trade_id": "ca73717b",
@@ -6757,6 +6781,6 @@
    "mean": -0.0109
   }
  ],
- "trades_logged": 887,
+ "trades_logged": 888,
  "notes": 4
 }

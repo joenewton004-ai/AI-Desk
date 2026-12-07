@@ -1,1 +1,23 @@
-[]
+[
+ {
+  "symbol": "MSFT",
+  "name": "Microsoft Corporation",
+  "sleeve": "rsi_dip",
+  "shares": 17.5246,
+  "price": 458.67,
+  "avg_cost": 455.237047,
+  "market_value": 8038.008282,
+  "cost_basis": 7977.847154,
+  "unrealized_pl": 60.161128,
+  "unrealized_pct": 0.00754,
+  "day_pl": 60.161128,
+  "day_pct": 0.00754,
+  "last_close": 450.0,
+  "pe": null,
+  "pe_note": "an index fund - no single P/E",
+  "as_of": "2026-12-07T14:43:13+00:00",
+  "why": "",
+  "overnight_shares": null,
+  "overnight_cost": null
+ }
+]
