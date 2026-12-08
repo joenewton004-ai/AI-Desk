@@ -1,22 +1,22 @@
 {
- "utc": "2026-12-08T15:08:03+00:00",
+ "utc": "2026-12-08T17:07:46+00:00",
  "market_open": true,
- "equity": 79106.03,
+ "equity": 79124.26,
  "cash": 70881.56,
  "last_equity": 78917.815822,
  "holdings": {
   "MSFT": {
    "qty": 17.5246,
-   "price": 469.31,
+   "price": 470.35,
    "sleeve": "rsi_dip",
    "avg_cost": 455.237046,
    "last_close": 458.57,
-   "market_value": 8224.470026,
+   "market_value": 8242.69561,
    "cost_basis": 7977.847136,
-   "unrealized_pl": 246.62289,
-   "unrealized_pct": 0.03091,
-   "day_pl": 188.214204,
-   "day_pct": 0.02342
+   "unrealized_pl": 264.848474,
+   "unrealized_pct": 0.0332,
+   "day_pl": 206.439788,
+   "day_pct": 0.02569
   }
  }
 }
