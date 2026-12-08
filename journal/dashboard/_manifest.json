@@ -20,6 +20,7 @@
   "scorecard",
   "skill_desk",
   "sleeve_guide",
+  "sleeve_perf",
   "sleeves",
   "summary",
   "trades",
@@ -28,7 +29,5 @@
   "watch_summary",
   "watchlist"
  ],
- "empty": [
-  "sleeve_perf"
- ]
+ "empty": []
 }

@@ -3,17 +3,17 @@
   "symbol": "MSFT",
   "sleeve": "rsi_dip",
   "target": 0.1,
-  "target_usd": 7886.1,
-  "held_qty": 0.0,
-  "order": "buy 17.5246",
-  "order_usd": 7886.07,
-  "reason": "open: +0 -> +17.5246 shares (target +10.0%)",
+  "target_usd": 7893.15,
+  "held_qty": 17.5246,
+  "order": "",
+  "order_usd": 0.0,
+  "reason": "",
   "blocked": "",
   "exit_reason": "",
   "why": "",
-  "rationale": "rsi_dip: rsi_14=27.15, close=450, sma_5=471.3, sma_200=445.6, source_file=rsi_dip_2026-12-04.csv, why=above its 200-day average with RSI(14) below 30",
+  "rationale": "rsi_dip: rsi_14=32.57, close=458.6, sma_5=465.5, sma_200=445.9, source_file=rsi_dip_2026-12-07.csv",
   "notes": "",
-  "return": 0.00761,
-  "day": 0.00761
+  "return": 0.0366,
+  "day": 0.02907
  }
 ]
