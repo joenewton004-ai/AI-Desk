@@ -1,6 +1,6 @@
 {
- "asof_utc": "2026-12-08T14:41:40+00:00",
- "equity": 79126.36,
+ "asof_utc": "2026-12-09T14:41:41+00:00",
+ "equity": 79110.93,
  "by_sleeve": {
   "bottleneck": {
    "open_positions": 0,
@@ -48,40 +48,16 @@
    "avg_closed_return": -0.0275
   },
   "rsi_dip": {
-   "open_positions": 1,
-   "invested": 7977.85,
-   "unrealized_pnl": 266.95,
-   "realized_pnl": 463.96,
-   "closed_trades": 1,
+   "open_positions": 0,
+   "invested": 0.0,
+   "unrealized_pnl": 0.0,
+   "realized_pnl": 715.48,
+   "closed_trades": 2,
    "win_rate": 1.0,
-   "avg_closed_return": 0.0546
+   "avg_closed_return": 0.0431
   }
  },
- "open": [
-  {
-   "trade_id": "8025fea3",
-   "symbol": "MSFT",
-   "sleeve": "rsi_dip",
-   "qty": 17.5246,
-   "entry_price": 455.237047,
-   "entry_utc": "2026-12-07T14:37:06.015667415Z",
-   "entry_rationale": {
-    "rsi_dip": {
-     "rsi_14": 27.1512,
-     "close": 450.0,
-     "sma_5": 471.262,
-     "sma_200": 445.5569,
-     "source_file": "rsi_dip_2026-12-04.csv",
-     "why": "above its 200-day average with RSI(14) below 30"
-    }
-   },
-   "handed_over_from": null,
-   "price": 470.47,
-   "unrealized_pnl": 266.95140814380017,
-   "return": 0.03346158468513227,
-   "held_days": 1
-  }
- ],
+ "open": [],
  "closed": [
   {
    "trade_id": "ca73717b",
@@ -6742,6 +6718,21 @@
    "pnl": 16.270004999999514,
    "return": 0.0042155404932724405,
    "held_days": 0
+  },
+  {
+   "trade_id": "8025fea3",
+   "symbol": "MSFT",
+   "sleeve": "rsi_dip",
+   "entry_price": 455.237047,
+   "entry_utc": "2026-12-07T14:37:06.015667415Z",
+   "qty": 17.5246,
+   "exit_trade_id": "1cf5d9be",
+   "exit_price": 469.589326,
+   "exit_utc": "2026-12-09T14:32:34.904598337Z",
+   "exit_reason": "closed above its 5-day average (476.88 > 465.82)",
+   "pnl": 251.51794856340018,
+   "return": 0.03152704529339423,
+   "held_days": 1
   }
  ],
  "exit_reasons": [
@@ -6749,6 +6740,11 @@
    "exit_reason": "closed above its 5-day average (169.20 > 166.33)",
    "count": 1,
    "mean": 0.0546
+  },
+  {
+   "exit_reason": "closed above its 5-day average (476.88 > 465.82)",
+   "count": 1,
+   "mean": 0.0315
   },
   {
    "exit_reason": "desk rearranged",
@@ -6781,6 +6777,6 @@
    "mean": -0.0109
   }
  ],
- "trades_logged": 888,
+ "trades_logged": 889,
  "notes": 4
 }

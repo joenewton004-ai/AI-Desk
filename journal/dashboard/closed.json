@@ -6214,5 +6214,19 @@
   "return": 0.0042,
   "exit_reason": "overnight: held from the close to the next open",
   "notes": ""
+ },
+ {
+  "symbol": "MSFT",
+  "sleeve": "rsi_dip",
+  "entry_date": "2026-12-07",
+  "exit_date": "2026-12-09",
+  "held_days": 1,
+  "qty": 17.5246,
+  "entry_price": 455.237047,
+  "exit_price": 469.589326,
+  "pnl": 251.52,
+  "return": 0.0315,
+  "exit_reason": "closed above its 5-day average (476.88 > 465.82)",
+  "notes": ""
  }
 ]
