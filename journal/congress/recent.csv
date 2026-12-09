@@ -1140,14 +1140,7 @@ TXN,ST,DC,sale,2025-10-10,1001,15000.0,20033421,Jared Moskowitz,FL23,2025-11-22,
 ,CS,self,purchase,2025-12-30,5000001,25000000.0,20033700,Jefferson Shreve,IN06,2025-12-31,house
 ,VA,self,purchase,2025-12-29,5000001,25000000.0,20033700,Jefferson Shreve,IN06,2025-12-31,house
 NWL,ST,self,purchase,2025-10-27,15001,50000.0,20033488,Peter Allen Stauber,MN08,2025-11-21,house
-,GS,self,purchase,2025-10-02,15001,50000.0,20033394,Thomas Suozzi,NY03,2025-11-03,house
-,GS,self,purchase,2025-10-02,15001,50000.0,20033394,Thomas Suozzi,NY03,2025-11-03,house
-,GS,self,purchase,2025-10-02,15001,50000.0,20033394,Thomas Suozzi,NY03,2025-11-03,house
 ,GS,self,purchase,2025-11-10,15001,50000.0,20033565,Thomas Suozzi,NY03,2025-12-01,house
-AAPL,ST,self,sale,2025-10-30,1001,15000.0,20033395,David J. Taylor,OH02,2025-11-03,house
-AAPL,ST,self,sale,2025-10-30,1001,15000.0,20033395,David J. Taylor,OH02,2025-11-03,house
-T,ST,self,purchase,2025-10-30,1001,15000.0,20033395,David J. Taylor,OH02,2025-11-03,house
-T,ST,self,purchase,2025-10-30,1001,15000.0,20033395,David J. Taylor,OH02,2025-11-03,house
 GOOGL,ST,self,sale,2025-11-03,1001,15000.0,20033495,David J. Taylor,OH02,2025-11-18,house
 GOOGL,ST,self,sale,2025-11-03,1001,15000.0,20033495,David J. Taylor,OH02,2025-11-18,house
 AEP,ST,self,sale,2025-11-03,1001,15000.0,20033495,David J. Taylor,OH02,2025-11-18,house
@@ -5258,3 +5251,29 @@ TBLA,ST,self,sale,2026-11-16,1001,15000.0,20037942,Daniel Goldman,NY10,2026-12-0
 CVX,ST,SP,sale,2026-11-02,15001,50000.0,20037987,Carol Devine Miller,WV01,2026-12-07,house
 EOG,ST,SP,sale,2026-11-02,1001,15000.0,20037987,Carol Devine Miller,WV01,2026-12-07,house
 SPGI,ST,SP,purchase,2026-11-02,15001,50000.0,20037987,Carol Devine Miller,WV01,2026-12-07,house
+,GS,self,purchase,2026-11-25,250001,500000.0,20037975,Steve Cohen,TN09,2026-12-08,house
+AMZN,ST,SP,purchase,2026-11-20,1001,15000.0,20037974,John J Mr McGuire,VA05,2026-12-08,house
+AVGO,ST,SP,purchase,2026-11-12,1001,15000.0,20037974,John J Mr McGuire,VA05,2026-12-08,house
+MU,ST,SP,purchase,2026-11-12,1001,15000.0,20037974,John J Mr McGuire,VA05,2026-12-08,house
+MSFT,ST,SP,purchase,2026-11-20,1001,15000.0,20037974,John J Mr McGuire,VA05,2026-12-08,house
+NVDA,ST,SP,sale,2026-11-12,1001,15000.0,20037974,John J Mr McGuire,VA05,2026-12-08,house
+MMM,ST,self,purchase,2026-11-05,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+MMM,ST,self,purchase,2026-11-05,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+AMZN,ST,self,purchase,2026-11-05,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+AMZN,ST,self,purchase,2026-11-05,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+AAPL,ST,self,purchase,2026-11-05,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+AAPL,ST,self,purchase,2026-11-05,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+BEP,ST,self,purchase,2026-11-30,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+GLW,ST,self,sale,2026-11-30,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+GEHC,ST,self,purchase,2026-11-05,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+GEHC,ST,self,purchase,2026-11-05,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+MRVL,ST,self,purchase,2026-11-11,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+META,ST,self,purchase,2026-11-05,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+META,ST,self,purchase,2026-11-30,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+MSFT,ST,self,purchase,2026-11-05,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+NVDA,ST,self,purchase,2026-11-10,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+NVDA,ST,self,purchase,2026-11-10,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+NVDA,ST,self,purchase,2026-11-30,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+PFE,ST,self,purchase,2026-11-05,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+PFE,ST,self,purchase,2026-11-05,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
+GWW,ST,self,purchase,2026-11-05,1001,15000.0,20037940,Maria Elvira Salazar,FL27,2026-12-08,house
