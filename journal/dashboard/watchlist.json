@@ -10,8 +10,8 @@
   "status": "picked",
   "reason": "held",
   "score": 8.18129,
-  "return": -0.02628,
-  "vs_picks": 0.02255,
+  "return": -0.0403,
+  "vs_picks": 0.01701,
   "details": "12 months +818% \u00b7 price $239"
  },
  {
@@ -25,8 +25,8 @@
   "status": "picked",
   "reason": "held",
   "score": 2.36331,
-  "return": -0.15842,
-  "vs_picks": -0.10959,
+  "return": -0.1777,
+  "vs_picks": -0.12039,
   "details": "12 months +236% \u00b7 price $94"
  },
  {
@@ -40,8 +40,8 @@
   "status": "picked",
   "reason": "held",
   "score": 2.09714,
-  "return": -0.10748,
-  "vs_picks": -0.05865,
+  "return": -0.1223,
+  "vs_picks": -0.06499,
   "details": "12 months +210% \u00b7 price $732"
  },
  {
@@ -55,8 +55,8 @@
   "status": "picked",
   "reason": "held",
   "score": 1.67516,
-  "return": -0.12009,
-  "vs_picks": -0.07126,
+  "return": -0.13508,
+  "vs_picks": -0.07777,
   "details": "12 months +168% \u00b7 price $353"
  },
  {
@@ -70,8 +70,8 @@
   "status": "picked",
   "reason": "held",
   "score": 1.56791,
-  "return": 0.05668,
-  "vs_picks": 0.10551,
+  "return": 0.07231,
+  "vs_picks": 0.12962,
   "details": "12 months +157% \u00b7 price $206"
  },
  {
@@ -85,8 +85,8 @@
   "status": "picked",
   "reason": "held",
   "score": 1.55996,
-  "return": -0.00164,
-  "vs_picks": 0.04719,
+  "return": -0.00821,
+  "vs_picks": 0.0491,
   "details": "12 months +156% \u00b7 price $174"
  },
  {
@@ -100,8 +100,8 @@
   "status": "picked",
   "reason": "held",
   "score": 1.49666,
-  "return": 0.00729,
-  "vs_picks": 0.05612,
+  "return": 0.04696,
+  "vs_picks": 0.10427,
   "details": "12 months +150% \u00b7 price $265"
  },
  {
@@ -115,8 +115,8 @@
   "status": "picked",
   "reason": "held",
   "score": 1.46408,
-  "return": -0.01502,
-  "vs_picks": 0.03381,
+  "return": -0.00501,
+  "vs_picks": 0.0523,
   "details": "12 months +146% \u00b7 price $240"
  },
  {
@@ -130,8 +130,8 @@
   "status": "picked",
   "reason": "held",
   "score": 1.29295,
-  "return": -0.01176,
-  "vs_picks": 0.03707,
+  "return": -0.0196,
+  "vs_picks": 0.03771,
   "details": "12 months +129% \u00b7 price $178"
  },
  {
@@ -145,8 +145,8 @@
   "status": "picked",
   "reason": "held",
   "score": 1.17245,
-  "return": -0.0942,
-  "vs_picks": -0.04537,
+  "return": -0.10789,
+  "vs_picks": -0.05058,
   "details": "12 months +117% \u00b7 price $47"
  },
  {
@@ -160,8 +160,8 @@
   "status": "picked",
   "reason": "held",
   "score": 1.17155,
-  "return": -0.00331,
-  "vs_picks": 0.04552,
+  "return": -0.00897,
+  "vs_picks": 0.04834,
   "details": "12 months +117% \u00b7 price $45"
  },
  {
@@ -175,8 +175,8 @@
   "status": "picked",
   "reason": "held",
   "score": 1.15819,
-  "return": -0.14165,
-  "vs_picks": -0.09282,
+  "return": -0.16482,
+  "vs_picks": -0.10751,
   "details": "12 months +116% \u00b7 price $594"
  },
  {
@@ -190,8 +190,8 @@
   "status": "picked",
   "reason": "held",
   "score": 1.08001,
-  "return": -0.11974,
-  "vs_picks": -0.07091,
+  "return": -0.13917,
+  "vs_picks": -0.08186,
   "details": "12 months +108% \u00b7 price $227"
  },
  {
@@ -205,8 +205,8 @@
   "status": "picked",
   "reason": "held",
   "score": 1.02498,
-  "return": -0.01996,
-  "vs_picks": 0.02887,
+  "return": -0.02718,
+  "vs_picks": 0.03013,
   "details": "12 months +102% \u00b7 price $351"
  },
  {
@@ -220,8 +220,8 @@
   "status": "picked",
   "reason": "held",
   "score": 1.01791,
-  "return": -0.12472,
-  "vs_picks": -0.07589,
+  "return": -0.15026,
+  "vs_picks": -0.09295,
   "details": "12 months +102% \u00b7 price $155"
  },
  {
@@ -235,8 +235,8 @@
   "status": "picked",
   "reason": "held",
   "score": 0.98906,
-  "return": -0.02587,
-  "vs_picks": 0.02296,
+  "return": -0.03649,
+  "vs_picks": 0.02082,
   "details": "12 months +99% \u00b7 price $380"
  },
  {
@@ -250,8 +250,8 @@
   "status": "picked",
   "reason": "held",
   "score": 0.96081,
-  "return": 0.00133,
-  "vs_picks": 0.05016,
+  "return": -1e-05,
+  "vs_picks": 0.0573,
   "details": "12 months +96% \u00b7 price $48"
  },
  {
@@ -265,8 +265,8 @@
   "status": "picked",
   "reason": "held",
   "score": 0.95582,
-  "return": -0.00424,
-  "vs_picks": 0.04459,
+  "return": -0.03769,
+  "vs_picks": 0.01962,
   "details": "12 months +96% \u00b7 price $171"
  },
  {
@@ -280,8 +280,8 @@
   "status": "picked",
   "reason": "held",
   "score": 0.93556,
-  "return": -0.06061,
-  "vs_picks": -0.01178,
+  "return": -0.06705,
+  "vs_picks": -0.00974,
   "details": "12 months +94% \u00b7 price $345"
  },
  {
@@ -295,8 +295,8 @@
   "status": "picked",
   "reason": "held",
   "score": 0.92847,
-  "return": -0.00696,
-  "vs_picks": 0.04187,
+  "return": -0.01764,
+  "vs_picks": 0.03967,
   "details": "12 months +93% \u00b7 price $194"
  },
  {
@@ -310,8 +310,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.90859,
-  "return": -0.07937,
-  "vs_picks": -0.03054,
+  "return": -0.09774,
+  "vs_picks": -0.04043,
   "details": "12 months +91% \u00b7 price $43"
  },
  {
@@ -325,8 +325,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.87933,
-  "return": -0.0045,
-  "vs_picks": 0.04433,
+  "return": -0.01191,
+  "vs_picks": 0.0454,
   "details": "12 months +88% \u00b7 price $251"
  },
  {
@@ -340,8 +340,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.87188,
-  "return": 0.00465,
-  "vs_picks": 0.05348,
+  "return": -0.00133,
+  "vs_picks": 0.05598,
   "details": "12 months +87% \u00b7 price $19"
  },
  {
@@ -355,8 +355,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.83264,
-  "return": -0.0146,
-  "vs_picks": 0.03423,
+  "return": -0.01224,
+  "vs_picks": 0.04507,
   "details": "12 months +83% \u00b7 price $40"
  },
  {
@@ -370,8 +370,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.83023,
-  "return": 0.03802,
-  "vs_picks": 0.08685,
+  "return": 0.03698,
+  "vs_picks": 0.09429,
   "details": "12 months +83% \u00b7 price $233"
  },
  {
@@ -385,8 +385,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.79342,
-  "return": 0.10152,
-  "vs_picks": 0.15035,
+  "return": 0.12295,
+  "vs_picks": 0.18025,
   "details": "12 months +79% \u00b7 price $146"
  },
  {
@@ -400,8 +400,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.79207,
-  "return": -0.02015,
-  "vs_picks": 0.02868,
+  "return": -0.03141,
+  "vs_picks": 0.0259,
   "details": "12 months +79% \u00b7 price $92"
  },
  {
@@ -415,8 +415,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.79133,
-  "return": -0.05057,
-  "vs_picks": -0.00174,
+  "return": -0.07533,
+  "vs_picks": -0.01802,
   "details": "12 months +79% \u00b7 price $295"
  },
  {
@@ -430,8 +430,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.78481,
-  "return": -0.15315,
-  "vs_picks": -0.10432,
+  "return": -0.16362,
+  "vs_picks": -0.10631,
   "details": "12 months +78% \u00b7 price $580"
  },
  {
@@ -445,8 +445,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.77415,
-  "return": 0.01272,
-  "vs_picks": 0.06155,
+  "return": 0.00213,
+  "vs_picks": 0.05944,
   "details": "12 months +77% \u00b7 price $70"
  },
  {
@@ -460,8 +460,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.76792,
-  "return": 0.017,
-  "vs_picks": 0.06583,
+  "return": 0.01682,
+  "vs_picks": 0.07413,
   "details": "12 months +77% \u00b7 price $57"
  },
  {
@@ -475,8 +475,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.74675,
-  "return": -0.00064,
-  "vs_picks": 0.04819,
+  "return": -0.00412,
+  "vs_picks": 0.05319,
   "details": "12 months +75% \u00b7 price $301"
  },
  {
@@ -490,8 +490,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.73494,
-  "return": 0.08417,
-  "vs_picks": 0.133,
+  "return": 0.06791,
+  "vs_picks": 0.12522,
   "details": "12 months +73% \u00b7 price $122"
  },
  {
@@ -505,8 +505,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.7339,
-  "return": -0.01894,
-  "vs_picks": 0.02989,
+  "return": -0.01723,
+  "vs_picks": 0.04008,
   "details": "12 months +73% \u00b7 price $13"
  },
  {
@@ -520,8 +520,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.7218,
-  "return": -0.13839,
-  "vs_picks": -0.08956,
+  "return": -0.15122,
+  "vs_picks": -0.09391,
   "details": "12 months +72% \u00b7 price $154"
  },
  {
@@ -535,8 +535,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.70529,
-  "return": 0.00234,
-  "vs_picks": 0.05117,
+  "return": -0.01141,
+  "vs_picks": 0.0459,
   "details": "12 months +71% \u00b7 price $269"
  },
  {
@@ -550,8 +550,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.69263,
-  "return": 0.03885,
-  "vs_picks": 0.08768,
+  "return": 0.04912,
+  "vs_picks": 0.10643,
   "details": "12 months +69% \u00b7 price $411"
  },
  {
@@ -565,8 +565,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.66076,
-  "return": 0.03304,
-  "vs_picks": 0.08187,
+  "return": 0.05195,
+  "vs_picks": 0.10926,
   "details": "12 months +66% \u00b7 price $332"
  },
  {
@@ -580,8 +580,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.63593,
-  "return": -0.07729,
-  "vs_picks": -0.02846,
+  "return": -0.07883,
+  "vs_picks": -0.02152,
   "details": "12 months +64% \u00b7 price $180"
  },
  {
@@ -595,8 +595,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.62692,
-  "return": -0.02145,
-  "vs_picks": 0.02738,
+  "return": -0.0336,
+  "vs_picks": 0.02371,
   "details": "12 months +63% \u00b7 price $35"
  },
  {
@@ -610,8 +610,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.62647,
-  "return": 0.0102,
-  "vs_picks": 0.05903,
+  "return": -0.00255,
+  "vs_picks": 0.05476,
   "details": "12 months +63% \u00b7 price $112"
  },
  {
@@ -625,8 +625,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.62394,
-  "return": -0.00466,
-  "vs_picks": 0.04417,
+  "return": -0.001,
+  "vs_picks": 0.05631,
   "details": "12 months +62% \u00b7 price $140"
  },
  {
@@ -640,8 +640,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.62252,
-  "return": 0.0098,
-  "vs_picks": 0.05863,
+  "return": 0.00588,
+  "vs_picks": 0.06319,
   "details": "12 months +62% \u00b7 price $64"
  },
  {
@@ -655,8 +655,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.61995,
-  "return": -0.00106,
-  "vs_picks": 0.04777,
+  "return": -0.0085,
+  "vs_picks": 0.04881,
   "details": "12 months +62% \u00b7 price $60"
  },
  {
@@ -670,8 +670,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.61853,
-  "return": -0.18271,
-  "vs_picks": -0.13388,
+  "return": -0.18582,
+  "vs_picks": -0.12851,
   "details": "12 months +62% \u00b7 price $266"
  },
  {
@@ -686,7 +686,7 @@
   "reason": "outside the top 20",
   "score": 0.59394,
   "return": -0.00084,
-  "vs_picks": 0.04799,
+  "vs_picks": 0.05647,
   "details": "12 months +59% \u00b7 price $22"
  },
  {
@@ -700,8 +700,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.58501,
-  "return": -0.02546,
-  "vs_picks": 0.02337,
+  "return": -0.0375,
+  "vs_picks": 0.01981,
   "details": "12 months +59% \u00b7 price $208"
  },
  {
@@ -715,8 +715,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.58051,
-  "return": -0.00164,
-  "vs_picks": 0.04719,
+  "return": -0.0005,
+  "vs_picks": 0.05681,
   "details": "12 months +58% \u00b7 price $63"
  },
  {
@@ -730,8 +730,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.5774,
-  "return": -0.00171,
-  "vs_picks": 0.04712,
+  "return": -0.01003,
+  "vs_picks": 0.04728,
   "details": "12 months +58% \u00b7 price $185"
  },
  {
@@ -745,8 +745,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.56733,
-  "return": -0.0401,
-  "vs_picks": 0.00873,
+  "return": -0.04977,
+  "vs_picks": 0.00754,
   "details": "12 months +57% \u00b7 price $237"
  },
  {
@@ -760,8 +760,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.56039,
-  "return": 0.01385,
-  "vs_picks": 0.06268,
+  "return": 0.01376,
+  "vs_picks": 0.07107,
   "details": "12 months +56% \u00b7 price $120"
  },
  {
@@ -775,8 +775,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.56016,
-  "return": -0.00168,
-  "vs_picks": 0.04715,
+  "return": -0.00907,
+  "vs_picks": 0.04824,
   "details": "12 months +56% \u00b7 price $25"
  },
  {
@@ -790,8 +790,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.55059,
-  "return": -0.00224,
-  "vs_picks": 0.04659,
+  "return": -0.00459,
+  "vs_picks": 0.05272,
   "details": "12 months +55% \u00b7 price $320"
  },
  {
@@ -805,8 +805,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.54879,
-  "return": 0.00051,
-  "vs_picks": 0.04934,
+  "return": -0.01052,
+  "vs_picks": 0.04679,
   "details": "12 months +55% \u00b7 price $427"
  },
  {
@@ -820,8 +820,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.54642,
-  "return": -0.09395,
-  "vs_picks": -0.04512,
+  "return": -0.11335,
+  "vs_picks": -0.05604,
   "details": "12 months +55% \u00b7 price $1,426"
  },
  {
@@ -835,8 +835,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.54191,
-  "return": -0.11307,
-  "vs_picks": -0.06424,
+  "return": -0.14058,
+  "vs_picks": -0.08328,
   "details": "12 months +54% \u00b7 price $63"
  },
  {
@@ -850,8 +850,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.52918,
-  "return": 0.0065,
-  "vs_picks": 0.05533,
+  "return": -0.00328,
+  "vs_picks": 0.05403,
   "details": "12 months +53% \u00b7 price $1,440"
  },
  {
@@ -865,8 +865,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.5266,
-  "return": 0.00821,
-  "vs_picks": 0.05704,
+  "return": 0.00471,
+  "vs_picks": 0.06202,
   "details": "12 months +53% \u00b7 price $67"
  },
  {
@@ -880,8 +880,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.52343,
-  "return": 0.00507,
-  "vs_picks": 0.0539,
+  "return": -0.00019,
+  "vs_picks": 0.05712,
   "details": "12 months +52% \u00b7 price $293"
  },
  {
@@ -895,8 +895,8 @@
   "status": "near miss",
   "reason": "outside the top 20",
   "score": 0.52206,
-  "return": 0.00388,
-  "vs_picks": 0.05271,
+  "return": -0.00174,
+  "vs_picks": 0.05557,
   "details": "12 months +52% \u00b7 price $711"
  },
  {
@@ -910,8 +910,8 @@
   "status": "failed a gate",
   "reason": "sector cap: already 6 hardware/electronics picks (SIC 36)",
   "score": 1.13166,
-  "return": -0.10717,
-  "vs_picks": -0.05834,
+  "return": -0.12399,
+  "vs_picks": -0.06668,
   "details": "12 months +113% \u00b7 price $464"
  },
  {
@@ -925,8 +925,8 @@
   "status": "failed a gate",
   "reason": "sector cap: already 6 hardware/electronics picks (SIC 35)",
   "score": 1.09104,
-  "return": 0.08437,
-  "vs_picks": 0.1332,
+  "return": 0.06458,
+  "vs_picks": 0.12189,
   "details": "12 months +109% \u00b7 price $398"
  },
  {
@@ -940,8 +940,8 @@
   "status": "failed a gate",
   "reason": "sector cap: already 6 hardware/electronics picks (SIC 35)",
   "score": 1.06851,
-  "return": -0.12688,
-  "vs_picks": -0.07805,
+  "return": -0.14779,
+  "vs_picks": -0.09048,
   "details": "12 months +107% \u00b7 price $337"
  }
 ]
