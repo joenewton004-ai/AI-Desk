@@ -3,7 +3,7 @@
   "sleeve": "quality_screen",
   "benchmark": "RSP",
   "days": 6,
-  "return": -0.01681,
+  "return": -0.01682,
   "benchmark_return": 0.00727,
   "excess": -0.02409
  },
@@ -18,10 +18,10 @@
  {
   "sleeve": "momentum",
   "benchmark": "SPY",
-  "days": 20,
-  "return": -0.12409,
-  "benchmark_return": -0.02142,
-  "excess": -0.10267
+  "days": 16,
+  "return": -0.19366,
+  "benchmark_return": -0.01491,
+  "excess": -0.17875
  },
  {
   "sleeve": "index_momentum",
