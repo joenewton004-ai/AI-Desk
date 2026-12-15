@@ -13,7 +13,7 @@
   "why": "",
   "rationale": "rsi_dip: rsi_14=28.96, close=196.9, sma_5=206.1, sma_200=195.7, source_file=rsi_dip_2026-12-14.csv, why=above its 200-day average with RSI(14) below 30",
   "notes": "",
-  "return": -0.0149,
-  "day": -0.0149
+  "return": -0.01848,
+  "day": -0.01848
  }
 ]
