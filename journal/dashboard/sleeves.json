@@ -14,9 +14,9 @@
   "sleeve": "rsi_dip",
   "allocation": 0.05,
   "planned_weight": 0.1,
-  "open_positions": 0,
-  "invested": 0.0,
-  "unrealized_pnl": 0.0,
+  "open_positions": 1,
+  "invested": 7864.34,
+  "unrealized_pnl": -5.1,
   "realized_pnl": 715.48,
   "closed_trades": 2,
   "win_rate": 1.0

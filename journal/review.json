@@ -1,6 +1,6 @@
 {
- "asof_utc": "2026-12-14T14:41:38+00:00",
- "equity": 79110.75,
+ "asof_utc": "2026-12-15T14:41:50+00:00",
+ "equity": 79096.2,
  "by_sleeve": {
   "bottleneck": {
    "open_positions": 0,
@@ -48,16 +48,40 @@
    "avg_closed_return": -0.0275
   },
   "rsi_dip": {
-   "open_positions": 0,
-   "invested": 0.0,
-   "unrealized_pnl": 0.0,
+   "open_positions": 1,
+   "invested": 7864.34,
+   "unrealized_pnl": -14.54,
    "realized_pnl": 715.48,
    "closed_trades": 2,
    "win_rate": 1.0,
    "avg_closed_return": 0.0431
   }
  },
- "open": [],
+ "open": [
+  {
+   "trade_id": "fe888e90",
+   "symbol": "CVX",
+   "sleeve": "rsi_dip",
+   "qty": 40.1822,
+   "entry_price": 195.716924,
+   "entry_utc": "2026-12-15T14:35:42.856972862Z",
+   "entry_rationale": {
+    "rsi_dip": {
+     "rsi_14": 28.9606,
+     "close": 196.88,
+     "sma_5": 206.05,
+     "sma_200": 195.6608,
+     "source_file": "rsi_dip_2026-12-14.csv",
+     "why": "above its 200-day average with RSI(14) below 30"
+    }
+   },
+   "handed_over_from": null,
+   "price": 195.355,
+   "unrealized_pnl": -14.542902552800648,
+   "return": -0.0018492217872789762,
+   "held_days": 0
+  }
+ ],
  "closed": [
   {
    "trade_id": "ca73717b",
@@ -6777,6 +6801,6 @@
    "mean": -0.0109
   }
  ],
- "trades_logged": 889,
+ "trades_logged": 890,
  "notes": 4
 }
