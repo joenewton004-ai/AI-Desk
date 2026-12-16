@@ -3,17 +3,17 @@
   "symbol": "CVX",
   "sleeve": "rsi_dip",
   "target": 0.1,
-  "target_usd": 7911.08,
-  "held_qty": 0.0,
-  "order": "buy 40.1822",
-  "order_usd": 7911.07,
-  "reason": "open: +0 -> +40.1822 shares (target +10.0%)",
+  "target_usd": 7894.53,
+  "held_qty": 40.1822,
+  "order": "",
+  "order_usd": 0.0,
+  "reason": "",
   "blocked": "",
   "exit_reason": "",
   "why": "",
-  "rationale": "rsi_dip: rsi_14=28.96, close=196.9, sma_5=206.1, sma_200=195.7, source_file=rsi_dip_2026-12-14.csv, why=above its 200-day average with RSI(14) below 30",
+  "rationale": "rsi_dip: rsi_14=24.84, close=191.4, sma_5=201.8, sma_200=195.7, source_file=rsi_dip_2026-12-15.csv",
   "notes": "",
-  "return": -0.02195,
-  "day": -0.02195
+  "return": -0.02012,
+  "day": 0.00188
  }
 ]

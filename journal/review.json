@@ -1,6 +1,6 @@
 {
- "asof_utc": "2026-12-15T14:41:50+00:00",
- "equity": 79096.2,
+ "asof_utc": "2026-12-16T14:41:38+00:00",
+ "equity": 78960.58,
  "by_sleeve": {
   "bottleneck": {
    "open_positions": 0,
@@ -50,7 +50,7 @@
   "rsi_dip": {
    "open_positions": 1,
    "invested": 7864.34,
-   "unrealized_pnl": -14.54,
+   "unrealized_pnl": -150.16,
    "realized_pnl": 715.48,
    "closed_trades": 2,
    "win_rate": 1.0,
@@ -76,10 +76,10 @@
     }
    },
    "handed_over_from": null,
-   "price": 195.355,
-   "unrealized_pnl": -14.542902552800648,
-   "return": -0.0018492217872789762,
-   "held_days": 0
+   "price": 191.98,
+   "unrealized_pnl": -150.15782755280065,
+   "return": -0.019093514876618478,
+   "held_days": 1
   }
  ],
  "closed": [
