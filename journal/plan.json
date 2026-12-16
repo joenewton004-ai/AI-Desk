@@ -1,12 +1,12 @@
 {
- "created_utc": "2026-12-15T21:35:09+00:00",
- "signal_date": "2026-12-15",
- "equity": 78945.32,
+ "created_utc": "2026-12-16T21:34:23+00:00",
+ "signal_date": "2026-12-16",
+ "equity": 78993.93,
  "status": "submitted",
  "method": "100% rsi_dip(slot=0.1, max_positions=5, max_age_days=3, state_path=data/portfolio/rsi_dip.json, retired_locks=data/portfolio/quality_screen.json,data/portfolio/momentum.json)",
  "notes": [
-  "signals from the close of 2026-12-15; equity $78,945",
-  "rsi_dip: 1 held, selling none, buying none (scan rsi_dip_2026-12-15.csv; 0 signals in the top 100)"
+  "signals from the close of 2026-12-16; equity $78,994",
+  "rsi_dip: 1 held, selling none, buying none (scan rsi_dip_2026-12-16.csv; 0 signals in the top 100)"
  ],
  "rows": [
   {
@@ -26,11 +26,11 @@
    "exit_reason": null,
    "rationale": {
     "rsi_dip": {
-     "rsi_14": 24.8444,
-     "close": 191.42,
-     "sma_5": 201.844,
-     "sma_200": 195.6943,
-     "source_file": "rsi_dip_2026-12-15.csv"
+     "rsi_14": 27.6632,
+     "close": 192.81,
+     "sma_5": 197.932,
+     "sma_200": 195.7388,
+     "source_file": "rsi_dip_2026-12-16.csv"
     }
    }
   }
