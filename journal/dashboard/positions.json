@@ -13,7 +13,7 @@
   "why": "",
   "rationale": "rsi_dip: rsi_14=24.84, close=191.4, sma_5=201.8, sma_200=195.7, source_file=rsi_dip_2026-12-15.csv",
   "notes": "",
-  "return": -0.02012,
-  "day": 0.00188
+  "return": -0.02517,
+  "day": -0.00329
  }
 ]
