@@ -1,22 +1,22 @@
 {
- "utc": "2026-12-16T17:11:16+00:00",
+ "utc": "2026-12-16T20:11:10+00:00",
  "market_open": true,
- "equity": 78948.12,
+ "equity": 78973.44,
  "cash": 71246.4,
  "last_equity": 78938.076724,
  "holdings": {
   "CVX": {
    "qty": 40.1822,
-   "price": 191.67,
+   "price": 192.3,
    "sleeve": "rsi_dip",
    "avg_cost": 195.716924,
    "last_close": 191.42,
-   "market_value": 7701.722274,
+   "market_value": 7727.03706,
    "cost_basis": 7864.336584,
-   "unrealized_pl": -162.61431,
-   "unrealized_pct": -0.02068,
-   "day_pl": 10.04555,
-   "day_pct": 0.00131
+   "unrealized_pl": -137.299524,
+   "unrealized_pct": -0.01746,
+   "day_pl": 35.360336,
+   "day_pct": 0.0046
   }
  }
 }
