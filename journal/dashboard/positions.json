@@ -3,7 +3,7 @@
   "symbol": "CVX",
   "sleeve": "rsi_dip",
   "target": 0.1,
-  "target_usd": 7894.53,
+  "target_usd": 7899.39,
   "held_qty": 40.1822,
   "order": "",
   "order_usd": 0.0,
@@ -11,9 +11,9 @@
   "blocked": "",
   "exit_reason": "",
   "why": "",
-  "rationale": "rsi_dip: rsi_14=24.84, close=191.4, sma_5=201.8, sma_200=195.7, source_file=rsi_dip_2026-12-15.csv",
+  "rationale": "rsi_dip: rsi_14=27.66, close=192.8, sma_5=197.9, sma_200=195.7, source_file=rsi_dip_2026-12-16.csv",
   "notes": "",
-  "return": -0.01485,
-  "day": 0.00726
+  "return": -0.00198,
+  "day": 0.01307
  }
 ]
