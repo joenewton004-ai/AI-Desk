@@ -1,11 +1,5 @@
 {
- "positions": {
-  "CVX": {
-   "signal_date": "2026-12-14",
-   "rsi_14": 28.96,
-   "signal_close": 196.88
-  }
- },
+ "positions": {},
  "closed": [
   {
    "symbol": "PLTR",
@@ -18,7 +12,13 @@
    "signal_date": "2026-12-04",
    "exit_signal_date": "2026-12-08",
    "why": "closed above its 5-day average (476.88 > 465.82)"
+  },
+  {
+   "symbol": "CVX",
+   "signal_date": "2026-12-14",
+   "exit_signal_date": "2026-12-17",
+   "why": "closed above its 5-day average (196.74 > 195.26)"
   }
  ],
- "updated": "2026-12-16"
+ "updated": "2026-12-17"
 }

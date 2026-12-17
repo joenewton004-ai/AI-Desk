@@ -1,14 +1,14 @@
 [
  {
-  "latest_filing": "2026-12-14",
-  "trades_30d": 314,
-  "buys_30d": 114,
-  "sells_30d": 200,
-  "members_30d": 22,
+  "latest_filing": "2026-12-16",
+  "trades_30d": 397,
+  "buys_30d": 157,
+  "sells_30d": 240,
+  "members_30d": 26,
   "most_bought_90d": "MSFT",
-  "most_bought_buyers": 6,
+  "most_bought_buyers": 7,
   "median_days_to_report": 25.0,
-  "refreshed_utc": "2026-12-16T21:33:25+00:00",
-  "new_filings": 3
+  "refreshed_utc": "2026-12-17T21:33:31+00:00",
+  "new_filings": 6
  }
 ]

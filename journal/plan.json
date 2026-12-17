@@ -1,38 +1,28 @@
 {
- "created_utc": "2026-12-16T21:34:23+00:00",
- "signal_date": "2026-12-16",
- "equity": 78993.93,
+ "created_utc": "2026-12-17T21:34:13+00:00",
+ "signal_date": "2026-12-17",
+ "equity": 79182.79,
  "status": "submitted",
  "method": "100% rsi_dip(slot=0.1, max_positions=5, max_age_days=3, state_path=data/portfolio/rsi_dip.json, retired_locks=data/portfolio/quality_screen.json,data/portfolio/momentum.json)",
  "notes": [
-  "signals from the close of 2026-12-16; equity $78,994",
-  "rsi_dip: 1 held, selling none, buying none (scan rsi_dip_2026-12-16.csv; 0 signals in the top 100)"
+  "signals from the close of 2026-12-17; equity $79,183",
+  "rsi_dip: 0 held, selling CVX, buying none (scan rsi_dip_2026-12-17.csv; 0 signals in the top 100)"
  ],
  "rows": [
   {
    "symbol": "CVX",
-   "sleeve": "rsi_dip",
-   "target": 0.1,
-   "target_by_sleeve": {
-    "rsi_dip": 0.1
-   },
+   "sleeve": null,
+   "target": 0.0,
+   "target_by_sleeve": {},
    "held_qty": 40.1822,
-   "side": null,
-   "qty": 0.0,
-   "notional": 0.0,
-   "price": null,
-   "reason": "",
+   "side": "sell",
+   "qty": 40.1822,
+   "notional": 7905.45,
+   "price": 196.74,
+   "reason": "close: +40.1822 -> +0 shares (target +0.0%)",
    "blocked": "",
-   "exit_reason": null,
-   "rationale": {
-    "rsi_dip": {
-     "rsi_14": 27.6632,
-     "close": 192.81,
-     "sma_5": 197.932,
-     "sma_200": 195.7388,
-     "source_file": "rsi_dip_2026-12-16.csv"
-    }
-   }
+   "exit_reason": "closed above its 5-day average (196.74 > 195.26)",
+   "rationale": {}
   }
  ]
 }
