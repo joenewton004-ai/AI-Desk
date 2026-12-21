@@ -1,187 +1,187 @@
 {
- "picked_on": "2026-12-18",
- "ref_date": "2026-12-17",
+ "picked_on": "2026-12-21",
+ "ref_date": "2026-12-18",
  "picks": [
   "MRNA",
   "MU",
   "SNDK",
   "DELL",
-  "PANW",
-  "LSCC",
-  "AMD",
   "BE",
+  "PANW",
+  "AMD",
+  "LSCC",
   "OKTA",
-  "RVMD",
-  "GKOS",
-  "LITE",
   "FTNT",
+  "GKOS",
+  "RVMD",
+  "SN",
   "VLO",
-  "MPC",
   "CRWD",
+  "NTSK",
+  "MPC",
+  "P",
   "ATI",
-  "KYMR",
-  "PSX",
   "NET"
  ],
  "rows": [
   {
    "symbol": "MRNA",
    "name": "Moderna, Inc.",
-   "score": 7.098026363144893,
-   "ret_12m": 7.098026363144893,
-   "close": 242.0500030517578,
+   "score": 6.891182979373566,
+   "ret_12m": 6.891182979373566,
+   "close": 240.75999450683594,
    "sic2": 28
   },
   {
    "symbol": "MU",
    "name": "Micron Technology, Inc.",
-   "score": 2.7021485776277343,
-   "ret_12m": 2.7021485776277343,
-   "close": 859.8099975585938,
+   "score": 2.5796639578966536,
+   "ret_12m": 2.5796639578966536,
+   "close": 806.3699951171875,
    "sic2": 36
   },
   {
    "symbol": "SNDK",
    "name": "Sandisk Corporation",
-   "score": 2.690220407163488,
-   "ret_12m": 2.690220407163488,
-   "close": 96.55000305175781,
+   "score": 2.570855248369011,
+   "ret_12m": 2.570855248369011,
+   "close": 92.31999969482422,
    "sic2": 35
   },
   {
    "symbol": "DELL",
    "name": "Dell Technologies Inc.",
-   "score": 1.642604177486874,
-   "ret_12m": 1.642604177486874,
-   "close": 349.760009765625,
+   "score": 1.799168428746901,
+   "ret_12m": 1.799168428746901,
+   "close": 354.25,
    "sic2": 35
-  },
-  {
-   "symbol": "PANW",
-   "name": "Palo Alto Networks, Inc.",
-   "score": 1.4907263849253698,
-   "ret_12m": 1.4907263849253698,
-   "close": 465.989990234375,
-   "sic2": 35
-  },
-  {
-   "symbol": "LSCC",
-   "name": "Lattice Semiconductor Corporation",
-   "score": 1.434362424300021,
-   "ret_12m": 1.434362424300021,
-   "close": 181.36000061035156,
-   "sic2": null
-  },
-  {
-   "symbol": "AMD",
-   "name": "Advanced Micro Devices, Inc.",
-   "score": 1.4247262853926839,
-   "ret_12m": 1.4247262853926839,
-   "close": 507.17999267578125,
-   "sic2": 36
   },
   {
    "symbol": "BE",
    "name": "Bloom Energy Corporation",
-   "score": 1.4222121360057782,
-   "ret_12m": 1.4222121360057782,
-   "close": 212.2100067138672,
+   "score": 1.7656228626891388,
+   "ret_12m": 1.7656228626891388,
+   "close": 212.8699951171875,
+   "sic2": null
+  },
+  {
+   "symbol": "PANW",
+   "name": "Palo Alto Networks, Inc.",
+   "score": 1.6572721637568164,
+   "ret_12m": 1.6572721637568164,
+   "close": 487.45001220703125,
+   "sic2": 35
+  },
+  {
+   "symbol": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "score": 1.588662991648449,
+   "ret_12m": 1.588662991648449,
+   "close": 512.8400268554688,
+   "sic2": 36
+  },
+  {
+   "symbol": "LSCC",
+   "name": "Lattice Semiconductor Corporation",
+   "score": 1.5757026825188767,
+   "ret_12m": 1.5757026825188767,
+   "close": 185.08999633789062,
    "sic2": null
   },
   {
    "symbol": "OKTA",
    "name": "Okta, Inc.",
-   "score": 1.3487141282007835,
-   "ret_12m": 1.3487141282007835,
-   "close": 212.77000427246094,
+   "score": 1.532006441065989,
+   "ret_12m": 1.532006441065989,
+   "close": 223.8800048828125,
    "sic2": 73
-  },
-  {
-   "symbol": "RVMD",
-   "name": "Revolution Medicines, Inc.",
-   "score": 1.3403817687762198,
-   "ret_12m": 1.3403817687762198,
-   "close": 181.52000427246094,
-   "sic2": 28
-  },
-  {
-   "symbol": "GKOS",
-   "name": "Glaukos Corporation",
-   "score": 1.304852384698799,
-   "ret_12m": 1.304852384698799,
-   "close": 262.20001220703125,
-   "sic2": null
-  },
-  {
-   "symbol": "LITE",
-   "name": "Lumentum Holdings Inc.",
-   "score": 1.2123042745943065,
-   "ret_12m": 1.2123042745943065,
-   "close": 699.4199829101562,
-   "sic2": 36
   },
   {
    "symbol": "FTNT",
    "name": "Fortinet, Inc.",
-   "score": 1.1763064516904933,
-   "ret_12m": 1.1763064516904933,
-   "close": 179.47999572753906,
+   "score": 1.3912826139087002,
+   "ret_12m": 1.3912826139087002,
+   "close": 189.82000732421875,
    "sic2": null
+  },
+  {
+   "symbol": "GKOS",
+   "name": "Glaukos Corporation",
+   "score": 1.376712389194953,
+   "ret_12m": 1.376712389194953,
+   "close": 267.19000244140625,
+   "sic2": null
+  },
+  {
+   "symbol": "RVMD",
+   "name": "Revolution Medicines, Inc.",
+   "score": 1.2860307213874087,
+   "ret_12m": 1.2860307213874087,
+   "close": 175.42999267578125,
+   "sic2": 28
+  },
+  {
+   "symbol": "SN",
+   "name": "SharkNinja, Inc.",
+   "score": 1.240106340050668,
+   "ret_12m": 1.240106340050668,
+   "close": 253.02000427246094,
+   "sic2": 36
   },
   {
    "symbol": "VLO",
    "name": "Valero Energy Corporation",
-   "score": 1.1737082063242754,
-   "ret_12m": 1.1737082063242754,
-   "close": 347.489990234375,
-   "sic2": 29
-  },
-  {
-   "symbol": "MPC",
-   "name": "Marathon Petroleum Corporation",
-   "score": 1.0255321220467128,
-   "ret_12m": 1.0255321220467128,
-   "close": 353.0,
+   "score": 1.234214336459174,
+   "ret_12m": 1.234214336459174,
+   "close": 357.3599853515625,
    "sic2": 29
   },
   {
    "symbol": "CRWD",
    "name": "CrowdStrike Holdings, Inc.",
-   "score": 0.9740855767789796,
-   "ret_12m": 0.9740855767789796,
-   "close": 241.10000610351562,
+   "score": 1.1713119046281837,
+   "ret_12m": 1.1713119046281837,
+   "close": 255.13999938964844,
    "sic2": 73
+  },
+  {
+   "symbol": "NTSK",
+   "name": "Netskope, Inc.",
+   "score": 1.1237838332717485,
+   "ret_12m": 1.1237838332717485,
+   "close": 39.290000915527344,
+   "sic2": null
+  },
+  {
+   "symbol": "MPC",
+   "name": "Marathon Petroleum Corporation",
+   "score": 1.0917025950391346,
+   "ret_12m": 1.0917025950391346,
+   "close": 359.80999755859375,
+   "sic2": 29
+  },
+  {
+   "symbol": "P",
+   "name": "Everpure, Inc.",
+   "score": 1.0153800403672277,
+   "ret_12m": 1.0153800403672277,
+   "close": 133.66000366210938,
+   "sic2": null
   },
   {
    "symbol": "ATI",
    "name": "ATI Inc.",
-   "score": 0.9289526876447627,
-   "ret_12m": 0.9289526876447627,
-   "close": 209.60000610351562,
+   "score": 0.9651497402158973,
+   "ret_12m": 0.9651497402158973,
+   "close": 212.02000427246094,
    "sic2": 33
-  },
-  {
-   "symbol": "KYMR",
-   "name": "Kymera Therapeutics, Inc.",
-   "score": 0.8885852879106315,
-   "ret_12m": 0.8885852879106315,
-   "close": 159.0,
-   "sic2": null
-  },
-  {
-   "symbol": "PSX",
-   "name": "Phillips 66",
-   "score": 0.8800875084243256,
-   "ret_12m": 0.8800875084243256,
-   "close": 241.44000244140625,
-   "sic2": 29
   },
   {
    "symbol": "NET",
    "name": "Cloudflare, Inc.",
-   "score": 0.8531361821247299,
-   "ret_12m": 0.8531361821247299,
-   "close": 366.04998779296875,
+   "score": 0.9580525566184552,
+   "ret_12m": 0.9580525566184552,
+   "close": 374.8299865722656,
    "sic2": null
   }
  ],
@@ -191,12 +191,12 @@
   "active": true,
   "skipped": {
    "STX": "sector cap: already 6 hardware/electronics picks (SIC 35)",
-   "SN": "sector cap: already 6 hardware/electronics picks (SIC 36)",
    "WDC": "sector cap: already 6 hardware/electronics picks (SIC 35)",
+   "LITE": "sector cap: already 6 hardware/electronics picks (SIC 36)",
    "MRVL": "sector cap: already 6 hardware/electronics picks (SIC 36)",
    "HPE": "sector cap: already 6 hardware/electronics picks (SIC 35)"
   },
-  "note": "industry unknown (not capped): LSCC, BE, GKOS, FTNT, KYMR, NET",
+  "note": "industry unknown (not capped): BE, LSCC, FTNT, GKOS, NTSK, P, NET",
   "amendment": "93853ab3"
  }
 }
