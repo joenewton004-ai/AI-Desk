@@ -1,5 +1,20 @@
 [
  {
+  "date": "2026-12-18",
+  "source": "live",
+  "status": "traded",
+  "gap_up": false,
+  "range_high": 137.76,
+  "range_low": 135.3,
+  "entry_time": "11:10",
+  "entry": 137.76,
+  "exit_time": "15:55",
+  "exit": 141.305,
+  "exit_why": "close",
+  "net": 0.025333,
+  "R": 1.441
+ },
+ {
   "date": "2026-12-17",
   "source": "live",
   "status": "traded",
