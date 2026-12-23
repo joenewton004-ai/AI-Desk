@@ -1,5 +1,35 @@
 [
  {
+  "date": "2026-12-22",
+  "symbol": "SHOP",
+  "signal_time": "09:50",
+  "shares": 21,
+  "entry": 175.03,
+  "stop": 172.775,
+  "target": 179.24,
+  "exit_time": "15:55",
+  "exit": 177.0,
+  "exit_why": "flat_by",
+  "pnl": 39.89,
+  "R": 0.914,
+  "equity_after_day": 4559.25
+ },
+ {
+  "date": "2026-12-22",
+  "symbol": "SHEL",
+  "signal_time": "09:50",
+  "shares": 4,
+  "entry": 97.46,
+  "stop": 97.16,
+  "target": 98.09,
+  "exit_time": "15:55",
+  "exit": 97.56,
+  "exit_why": "flat_by",
+  "pnl": 0.24,
+  "R": 0.323,
+  "equity_after_day": 4559.25
+ },
+ {
   "date": "2026-12-21",
   "symbol": "CAT",
   "signal_time": "09:50",
