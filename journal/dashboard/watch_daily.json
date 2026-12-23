@@ -475,5 +475,14 @@
   "gap": -0.02524,
   "chance": 0.852,
   "verdict": "too early"
+ },
+ {
+  "cohort": "overnight_drift:2026-12-02",
+  "sleeve": "overnight_drift",
+  "asof": "2026-12-23",
+  "days": 16,
+  "gap": -0.01829,
+  "chance": 0.79,
+  "verdict": "too early"
  }
 ]
