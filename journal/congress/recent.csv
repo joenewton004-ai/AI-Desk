@@ -1,6 +1,5 @@
 ticker,asset_type,owner,type,date,amount_low,amount_high,doc_id,politician,state_dst,filed,chamber
 ,GS,self,purchase,2025-11-14,50001,100000.0,20033589,Richard W. Allen,GA12,2025-12-09,house
-STT,ST,SP,sale,2025-11-17,15001,50000.0,20033492,Jake Auchincloss,MA04,2025-11-18,house
 ,OT,SP,purchase,2025-10-29,1001,15000.0,20033579,Sheri Biggs,SC03,2025-12-04,house
 ,OT,SP,purchase,2025-10-30,1001,15000.0,20033579,Sheri Biggs,SC03,2025-12-04,house
 ,RS,SP,purchase,2025-11-04,1001,15000.0,20033694,Sheri Biggs,SC03,2025-12-29,house
@@ -21,127 +20,6 @@ K,ST,self,sale,2025-12-11,1001,15000.0,20033574,Rob Bresnahan,PA08,2025-12-19,ho
 ,OT,self,purchase,2025-11-19,1001,15000.0,20033574,Rob Bresnahan,PA08,2025-12-19,house
 ,OT,self,purchase,2025-11-19,50001,100000.0,20033574,Rob Bresnahan,PA08,2025-12-19,house
 PG,ST,SP,sale,2025-12-01,1001,15000.0,20033691,Ed Case,HI01,2025-12-24,house
-AVAV,ST,self,purchase,2025-10-03,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-AJINF,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-BABA,ST,self,purchase,2025-10-14,15001,50000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-BABA,ST,self,purchase,2025-10-17,15001,50000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-BABAF,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-AZSEY,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-GOOGL,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-AMZN,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-DOX,ST,self,sale,2025-10-15,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-APG,ST,self,purchase,2025-10-07,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-APG,ST,self,purchase,2025-10-15,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-AAPL,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-APP,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-APP,ST,self,purchase,2025-10-09,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-ANET,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-AORT,ST,self,sale,2025-10-09,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-AZN,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-AZTA,ST,self,purchase,2025-10-09,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-BCLYF,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-BRK.B,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-BE,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-BSX,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-BMY,ST,self,sale,2025-10-09,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-AVGO,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-,GS,self,sale,2025-10-07,250001,500000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-CCJ,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-CAT,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-CVX,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-,GS,self,sale,2025-10-03,250001,500000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-NET,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-CNS,ST,self,purchase,2025-10-30,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-COIN,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-COIN,ST,self,purchase,2025-10-09,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-COLB,ST,self,purchase,2025-10-03,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-CMCSA,ST,self,sale,2025-10-09,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-CVLT,ST,self,purchase,2025-11-03,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-CVLT,ST,self,purchase,2025-10-03,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-CAG,ST,self,sale,2025-10-09,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-CSGP,ST,self,purchase,2025-10-15,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-COST,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-CRDO,ST,self,purchase,2025-10-30,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-CYTK,ST,self,purchase,2025-10-09,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-DBSDF,ST,self,purchase,2025-10-22,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-ETN,ST,self,purchase,2025-10-15,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-EIX,ST,self,sale,2025-10-09,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-EPAC,ST,self,purchase,2025-10-30,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-RACE,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-FLEX,ST,self,sale,2025-10-07,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-FLEX,ST,self,sale,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-,GS,self,sale,2025-10-16,100001,250000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-FCX,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-GDDY,ST,self,sale,2025-10-16,15001,50000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-GDDY,ST,self,sale,2025-10-15,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-GDDY,ST,self,sale,2025-10-14,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-GDDY,ST,self,sale,2025-10-07,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-HESAF,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-HD,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-IBDSF,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-INSM,ST,self,sale,2025-10-03,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-JPM,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-KKR,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-,GS,self,sale,2025-10-03,15001,50000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-MA,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-MEDP,ST,self,sale,2025-10-09,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-MELI,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-META,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-MSFT,ST,self,purchase,2025-10-09,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-,GS,self,purchase,2025-10-08,250001,500000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-,GS,self,purchase,2025-10-08,250001,500000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-MHVYF,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-MBFJF,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-MDB,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-MS,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-NFLX,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-NFLX,ST,self,sale,2025-10-07,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-,GS,self,purchase,2025-10-08,250001,500000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-NTDOF,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-NVDA,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-NXPI,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-ORCL,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-PLTR,ST,self,purchase,2025-10-09,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-,GS,self,sale,2025-10-07,100001,250000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-PHR,ST,self,purchase,2025-10-09,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-PG,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-PWR,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-RNMBF,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-HOOD,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-,GS,self,sale,2025-10-15,100001,250000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-SAP,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-SBGSF,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-NOW,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-SMEGF,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-SKWD,ST,self,purchase,2025-10-03,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-,,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-SARO,ST,self,purchase,2025-10-14,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-SARO,ST,self,purchase,2025-10-02,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-SARO,ST,self,purchase,2025-10-07,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-STRL,ST,self,sale,2025-10-03,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-STRL,ST,self,sale,2025-10-30,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-SYK,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-SUPN,ST,self,sale,2025-10-09,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-SNPS,ST,self,sale,2025-10-09,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-,,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-TCTZF,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-TSLA,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-BWIN,ST,self,sale,2025-10-03,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-DSGX,ST,self,sale,2025-11-03,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-TDG,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-UBER,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-UFPI,ST,self,sale,2025-10-30,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-UNCFF,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-UNH,ST,self,purchase,2025-10-09,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-VRT,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-WMT,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-,GS,self,purchase,2025-10-08,250001,500000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-WPM,ST,self,purchase,2025-10-17,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-,GS,self,sale,2025-10-15,50001,100000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-WDAY,ST,self,purchase,2025-10-14,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-WDAY,ST,self,purchase,2025-10-15,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-WDAY,ST,self,purchase,2025-10-07,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
-XIACF,ST,self,purchase,2025-10-21,1001,15000.0,20033455,Gilbert Cisneros,CA31,2025-11-18,house
 ABT,ST,self,purchase,2025-11-18,1001,15000.0,20033619,Gilbert Cisneros,CA31,2025-12-15,house
 AMD,ST,self,purchase,2025-11-18,15001,50000.0,20033619,Gilbert Cisneros,CA31,2025-12-15,house
 ARE,ST,self,purchase,2025-11-18,1001,15000.0,20033619,Gilbert Cisneros,CA31,2025-12-15,house
@@ -330,8 +208,6 @@ PWR,ST,DC,sale,2025-11-17,1001,15000.0,20033604,April McClain Delaney,MD06,2025-
 ,GS,JT,purchase,2025-11-19,250001,500000.0,20033587,Suzan K. DelBene,WA01,2025-12-08,house
 ,GS,JT,purchase,2025-11-18,1001,15000.0,20033587,Suzan K. DelBene,WA01,2025-12-08,house
 ,GS,JT,purchase,2025-11-21,15001,50000.0,20033587,Suzan K. DelBene,WA01,2025-12-08,house
-PEP,ST,self,sale,2025-10-28,1001,15000.0,20033490,Scott DesJarlais,TN04,2025-11-18,house
-UPS,ST,self,sale,2025-10-28,15001,50000.0,20033490,Scott DesJarlais,TN04,2025-11-18,house
 GOOG,ST,self,sale,2025-11-24,15001,50000.0,20029105,Debbie Dingell,MI06,2025-12-06,house
 AAPL,ST,self,sale,2025-11-24,50001,100000.0,20029105,Debbie Dingell,MI06,2025-12-06,house
 HON,ST,self,sale,2025-11-24,15001,50000.0,20029105,Debbie Dingell,MI06,2025-12-06,house
@@ -340,25 +216,6 @@ SOLS,ST,self,exchange,2025-10-30,1001,15000.0,20029105,Debbie Dingell,MI06,2025-
 SOLS,ST,self,exchange,2025-10-30,1001,15000.0,20029105,Debbie Dingell,MI06,2025-12-06,house
 SOLS,ST,self,sale,2025-11-24,1001,15000.0,20029105,Debbie Dingell,MI06,2025-12-06,house
 SOLS,ST,self,exchange,2025-10-30,1001,15000.0,20029105,Debbie Dingell,MI06,2025-12-06,house
-BRO,ST,self,purchase,2025-10-09,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-BRO,ST,self,purchase,2025-10-24,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-BRO,ST,SP,purchase,2025-10-09,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-CCL,ST,self,purchase,2025-10-09,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-CCL,ST,SP,purchase,2025-10-09,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-CMG,ST,self,purchase,2025-10-09,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-CMG,ST,SP,purchase,2025-10-09,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-FTNT,ST,SP,purchase,2025-10-09,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-FTNT,ST,self,purchase,2025-10-09,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-HWM,ST,self,sale,2025-10-23,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-HWM,ST,SP,sale,2025-10-23,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-PGR,ST,SP,purchase,2025-10-09,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-PGR,ST,self,purchase,2025-10-09,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-PGR,ST,self,purchase,2025-10-24,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-TTD,ST,self,purchase,2025-10-09,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-,,SP,purchase,2025-10-09,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-TW,ST,SP,purchase,2025-10-09,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-TW,ST,self,purchase,2025-10-09,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
-V,ST,SP,purchase,2025-10-24,1001,15000.0,20033491,Byron Donalds,FL19,2025-11-18,house
 BABAF,ST,self,sale,2025-11-21,1001,15000.0,20033667,Dwight Evans,PA03,2025-12-19,house
 AWK,ST,self,sale,2025-11-21,1001,15000.0,20033667,Dwight Evans,PA03,2025-12-19,house
 APO,ST,self,sale,2025-11-21,1001,15000.0,20033667,Dwight Evans,PA03,2025-12-19,house
@@ -389,8 +246,6 @@ UBER,ST,self,sale,2025-12-11,50001,100000.0,20033616,Cleo Fields,LA06,2025-12-17
 ARLP,ST,self,purchase,2025-11-14,1001,15000.0,20033553,Virginia Foxx,NC05,2025-12-01,house
 ARLP,ST,self,purchase,2025-11-17,1001,15000.0,20033553,Virginia Foxx,NC05,2025-12-01,house
 HTGC,ST,self,purchase,2025-11-19,1001,15000.0,20033553,Virginia Foxx,NC05,2025-12-01,house
-,CT,self,purchase,2025-10-20,100001,250000.0,20033476,Brandon Gill,TX26,2025-11-18,house
-IBIT,ST,self,purchase,2025-10-29,15001,50000.0,20033476,Brandon Gill,TX26,2025-11-18,house
 BHP,ST,JT,sale,2025-11-19,1001,15000.0,20033576,Josh Gottheimer,NJ05,2025-12-29,house
 CSW,ST,JT,purchase,2025-11-17,1001,15000.0,20033576,Josh Gottheimer,NJ05,2025-12-29,house
 DASTY,ST,JT,sale,2025-11-21,1001,15000.0,20033576,Josh Gottheimer,NJ05,2025-12-29,house
@@ -1041,17 +896,6 @@ TXN,ST,DC,sale,2025-10-10,1001,15000.0,20033421,Jared Moskowitz,FL23,2025-11-22,
 ,VA,self,purchase,2025-12-29,5000001,25000000.0,20033700,Jefferson Shreve,IN06,2025-12-31,house
 NWL,ST,self,purchase,2025-10-27,15001,50000.0,20033488,Peter Allen Stauber,MN08,2025-11-21,house
 ,GS,self,purchase,2025-11-10,15001,50000.0,20033565,Thomas Suozzi,NY03,2025-12-01,house
-GOOGL,ST,self,sale,2025-11-03,1001,15000.0,20033495,David J. Taylor,OH02,2025-11-18,house
-GOOGL,ST,self,sale,2025-11-03,1001,15000.0,20033495,David J. Taylor,OH02,2025-11-18,house
-AEP,ST,self,sale,2025-11-03,1001,15000.0,20033495,David J. Taylor,OH02,2025-11-18,house
-AEP,ST,self,sale,2025-11-03,1001,15000.0,20033495,David J. Taylor,OH02,2025-11-18,house
-HD,ST,self,purchase,2025-11-11,1001,15000.0,20033495,David J. Taylor,OH02,2025-11-18,house
-IBP,ST,self,purchase,2025-11-03,1001,15000.0,20033495,David J. Taylor,OH02,2025-11-18,house
-IBP,ST,self,purchase,2025-11-03,1001,15000.0,20033495,David J. Taylor,OH02,2025-11-18,house
-PGR,ST,self,purchase,2025-11-03,1001,15000.0,20033495,David J. Taylor,OH02,2025-11-18,house
-PGR,ST,self,purchase,2025-11-03,1001,15000.0,20033495,David J. Taylor,OH02,2025-11-18,house
-RPM,ST,self,purchase,2025-11-11,1001,15000.0,20033495,David J. Taylor,OH02,2025-11-18,house
-V,ST,self,purchase,2025-11-12,1001,15000.0,20033495,David J. Taylor,OH02,2025-11-18,house
 AMGN,ST,self,sale,2025-12-03,1001,15000.0,20033590,David J. Taylor,OH02,2025-12-05,house
 AMGN,ST,self,sale,2025-12-03,1001,15000.0,20033590,David J. Taylor,OH02,2025-12-05,house
 V,ST,self,purchase,2025-12-03,1001,15000.0,20033590,David J. Taylor,OH02,2025-12-05,house
@@ -8432,3 +8276,4 @@ TRV,ST,self,purchase,2026-11-25,1001,15000.0,20037985,Jared Moskowitz,FL23,2026-
 TRV,ST,DC,purchase,2026-11-20,1001,15000.0,20037985,Jared Moskowitz,FL23,2026-12-21,house
 TRV,ST,DC,purchase,2026-11-20,1001,15000.0,20037985,Jared Moskowitz,FL23,2026-12-21,house
 UNH,ST,self,sale,2026-11-06,1001,15000.0,20037985,Jared Moskowitz,FL23,2026-12-21,house
+NVDA,ST,self,sale,2026-12-11,1001,15000.0,20038106,Dwight Evans,PA03,2026-12-23,house
