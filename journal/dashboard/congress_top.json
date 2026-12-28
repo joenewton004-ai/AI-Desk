@@ -6,18 +6,18 @@
   "sells": 22,
   "bought_est": 1664017,
   "first_buy_filed": "2026-10-01",
-  "since_first_buy": -0.109,
-  "vs_spy": -0.0664
+  "since_first_buy": -0.0966,
+  "vs_spy": -0.0615
  },
  {
   "ticker": "NVDA",
   "buyers": 5,
   "buys": 30,
-  "sells": 39,
+  "sells": 40,
   "bought_est": 289015,
   "first_buy_filed": "2026-10-22",
-  "since_first_buy": -0.3315,
-  "vs_spy": -0.301
+  "since_first_buy": -0.3266,
+  "vs_spy": -0.3038
  },
  {
   "ticker": "AVGO",
@@ -26,8 +26,8 @@
   "sells": 14,
   "bought_est": 136008,
   "first_buy_filed": "2026-11-12",
-  "since_first_buy": 0.1538,
-  "vs_spy": 0.1771
+  "since_first_buy": 0.1502,
+  "vs_spy": 0.1657
  },
  {
   "ticker": "AAPL",
@@ -36,8 +36,8 @@
   "sells": 19,
   "bought_est": 281014,
   "first_buy_filed": "2026-10-01",
-  "since_first_buy": 0.027,
-  "vs_spy": 0.0696
+  "since_first_buy": 0.0367,
+  "vs_spy": 0.0718
  },
  {
   "ticker": "GOOG",
@@ -46,8 +46,8 @@
   "sells": 13,
   "bought_est": 152010,
   "first_buy_filed": "2026-10-01",
-  "since_first_buy": -0.1605,
-  "vs_spy": -0.1179
+  "since_first_buy": -0.1496,
+  "vs_spy": -0.1145
  },
  {
   "ticker": "PG",
@@ -56,8 +56,8 @@
   "sells": 7,
   "bought_est": 112007,
   "first_buy_filed": "2026-11-05",
-  "since_first_buy": 0.0588,
-  "vs_spy": 0.0567
+  "since_first_buy": 0.067,
+  "vs_spy": 0.057
  },
  {
   "ticker": "TSM",
@@ -66,8 +66,8 @@
   "sells": 6,
   "bought_est": 112007,
   "first_buy_filed": "2026-10-12",
-  "since_first_buy": -0.2121,
-  "vs_spy": -0.1592
+  "since_first_buy": -0.216,
+  "vs_spy": -0.1706
  },
  {
   "ticker": "HD",
@@ -76,8 +76,8 @@
   "sells": 15,
   "bought_est": 72004,
   "first_buy_filed": "2026-10-01",
-  "since_first_buy": 0.1794,
-  "vs_spy": 0.222
+  "since_first_buy": 0.1829,
+  "vs_spy": 0.218
  },
  {
   "ticker": "KO",
@@ -86,8 +86,8 @@
   "sells": 7,
   "bought_est": 56004,
   "first_buy_filed": "2026-09-25",
-  "since_first_buy": 0.0795,
-  "vs_spy": 0.1171
+  "since_first_buy": 0.085,
+  "vs_spy": 0.115
  },
  {
   "ticker": "AMZN",
@@ -96,8 +96,8 @@
   "sells": 23,
   "bought_est": 280018,
   "first_buy_filed": "2026-12-08",
-  "since_first_buy": 0.0609,
-  "vs_spy": 0.0443
+  "since_first_buy": 0.0647,
+  "vs_spy": 0.04
  },
  {
   "ticker": "GOOGL",
@@ -106,8 +106,8 @@
   "sells": 26,
   "bought_est": 232513,
   "first_buy_filed": "2026-11-12",
-  "since_first_buy": -0.0207,
-  "vs_spy": 0.0025
+  "since_first_buy": -0.0089,
+  "vs_spy": 0.0066
  },
  {
   "ticker": "PANW",
@@ -116,8 +116,8 @@
   "sells": 10,
   "bought_est": 187506,
   "first_buy_filed": "2026-12-14",
-  "since_first_buy": 0.1296,
-  "vs_spy": 0.0595
+  "since_first_buy": 0.1395,
+  "vs_spy": 0.0609
  },
  {
   "ticker": "META",
@@ -126,8 +126,8 @@
   "sells": 17,
   "bought_est": 168010,
   "first_buy_filed": "2026-10-07",
-  "since_first_buy": 0.0137,
-  "vs_spy": 0.0617
+  "since_first_buy": 0.023,
+  "vs_spy": 0.0634
  },
  {
   "ticker": "PLD",
@@ -136,8 +136,8 @@
   "sells": 2,
   "bought_est": 161506,
   "first_buy_filed": "2026-10-29",
-  "since_first_buy": 0.0378,
-  "vs_spy": 0.0628
+  "since_first_buy": 0.0484,
+  "vs_spy": 0.0657
  },
  {
   "ticker": "AMD",
@@ -146,8 +146,8 @@
   "sells": 4,
   "bought_est": 128008,
   "first_buy_filed": "2026-12-15",
-  "since_first_buy": 0.073,
-  "vs_spy": 0.0146
+  "since_first_buy": 0.0586,
+  "vs_spy": -0.0081
  },
  {
   "ticker": "MU",
@@ -156,8 +156,8 @@
   "sells": 14,
   "bought_est": 128008,
   "first_buy_filed": "2026-11-01",
-  "since_first_buy": -0.075,
-  "vs_spy": -0.0547
+  "since_first_buy": -0.0881,
+  "vs_spy": -0.0755
  },
  {
   "ticker": "TSLA",
@@ -166,8 +166,8 @@
   "sells": 3,
   "bought_est": 112007,
   "first_buy_filed": "2026-11-23",
-  "since_first_buy": 0.0243,
-  "vs_spy": -0.0008
+  "since_first_buy": 0.023,
+  "vs_spy": -0.0102
  },
  {
   "ticker": "ACN",
@@ -176,7 +176,7 @@
   "sells": 11,
   "bought_est": 104006,
   "first_buy_filed": "2026-11-23",
-  "since_first_buy": -0.0363,
+  "since_first_buy": -0.0282,
   "vs_spy": -0.0614
  },
  {
@@ -186,8 +186,8 @@
   "sells": 11,
   "bought_est": 96006,
   "first_buy_filed": "2026-11-05",
-  "since_first_buy": -0.0906,
-  "vs_spy": -0.0927
+  "since_first_buy": -0.1044,
+  "vs_spy": -0.1144
  },
  {
   "ticker": "LLY",
@@ -196,8 +196,8 @@
   "sells": 9,
   "bought_est": 96006,
   "first_buy_filed": "2026-11-10",
-  "since_first_buy": -0.0741,
-  "vs_spy": -0.0438
+  "since_first_buy": -0.0597,
+  "vs_spy": -0.0371
  },
  {
   "ticker": "T",
@@ -206,8 +206,8 @@
   "sells": 4,
   "bought_est": 88006,
   "first_buy_filed": "2026-10-15",
-  "since_first_buy": 0.0316,
-  "vs_spy": 0.0662
+  "since_first_buy": 0.0427,
+  "vs_spy": 0.0697
  },
  {
   "ticker": "BRK-B",
@@ -216,8 +216,8 @@
   "sells": 13,
   "bought_est": 80005,
   "first_buy_filed": "2026-10-14",
-  "since_first_buy": 0.1136,
-  "vs_spy": 0.1589
+  "since_first_buy": 0.1182,
+  "vs_spy": 0.156
  },
  {
   "ticker": "PFE",
@@ -226,8 +226,8 @@
   "sells": 5,
   "bought_est": 80005,
   "first_buy_filed": "2026-11-23",
-  "since_first_buy": -0.0706,
-  "vs_spy": -0.0957
+  "since_first_buy": -0.0615,
+  "vs_spy": -0.0947
  },
  {
   "ticker": "KLAC",
@@ -236,8 +236,8 @@
   "sells": 8,
   "bought_est": 64004,
   "first_buy_filed": "2026-11-23",
-  "since_first_buy": 0.0518,
-  "vs_spy": 0.0267
+  "since_first_buy": 0.037,
+  "vs_spy": 0.0038
  },
  {
   "ticker": "NOW",
@@ -246,8 +246,8 @@
   "sells": 8,
   "bought_est": 64004,
   "first_buy_filed": "2026-11-10",
-  "since_first_buy": -0.2402,
-  "vs_spy": -0.2099
+  "since_first_buy": -0.219,
+  "vs_spy": -0.1964
  },
  {
   "ticker": "VZ",
@@ -256,8 +256,8 @@
   "sells": 14,
   "bought_est": 64004,
   "first_buy_filed": "2026-10-12",
-  "since_first_buy": 0.1684,
-  "vs_spy": 0.2213
+  "since_first_buy": 0.1783,
+  "vs_spy": 0.2237
  },
  {
   "ticker": "ABT",
@@ -266,8 +266,8 @@
   "sells": 3,
   "bought_est": 56004,
   "first_buy_filed": "2026-10-12",
-  "since_first_buy": 0.047,
-  "vs_spy": 0.0999
+  "since_first_buy": 0.0593,
+  "vs_spy": 0.1048
  },
  {
   "ticker": "AXP",
@@ -276,8 +276,8 @@
   "sells": 4,
   "bought_est": 56004,
   "first_buy_filed": "2026-12-18",
-  "since_first_buy": 0.01,
-  "vs_spy": 0.006
+  "since_first_buy": 0.0238,
+  "vs_spy": 0.0118
  },
  {
   "ticker": "MRVL",
@@ -286,8 +286,8 @@
   "sells": 12,
   "bought_est": 56004,
   "first_buy_filed": "2026-11-23",
-  "since_first_buy": 0.2509,
-  "vs_spy": 0.2258
+  "since_first_buy": 0.2207,
+  "vs_spy": 0.1875
  },
  {
   "ticker": "CAT",
@@ -296,8 +296,8 @@
   "sells": 1,
   "bought_est": 48003,
   "first_buy_filed": "2026-10-12",
-  "since_first_buy": -0.2394,
-  "vs_spy": -0.1865
+  "since_first_buy": -0.2363,
+  "vs_spy": -0.1908
  },
  {
   "ticker": "CVX",
@@ -306,8 +306,8 @@
   "sells": 7,
   "bought_est": 48003,
   "first_buy_filed": "2026-10-07",
-  "since_first_buy": -0.0062,
-  "vs_spy": 0.0417
+  "since_first_buy": -0.0004,
+  "vs_spy": 0.0401
  },
  {
   "ticker": "DELL",
@@ -316,8 +316,8 @@
   "sells": 3,
   "bought_est": 48003,
   "first_buy_filed": "2026-12-15",
-  "since_first_buy": 0.118,
-  "vs_spy": 0.0595
+  "since_first_buy": 0.1457,
+  "vs_spy": 0.0789
  },
  {
   "ticker": "ETN",
@@ -326,8 +326,8 @@
   "sells": 8,
   "bought_est": 48003,
   "first_buy_filed": "2026-11-12",
-  "since_first_buy": -0.0484,
-  "vs_spy": -0.0251
+  "since_first_buy": -0.0501,
+  "vs_spy": -0.0346
  },
  {
   "ticker": "ANT",
@@ -336,8 +336,8 @@
   "sells": 0,
   "bought_est": 40002,
   "first_buy_filed": "2026-12-18",
-  "since_first_buy": 0.0297,
-  "vs_spy": 0.0257
+  "since_first_buy": 0.0576,
+  "vs_spy": 0.0456
  },
  {
   "ticker": "COST",
@@ -346,8 +346,8 @@
   "sells": 10,
   "bought_est": 40002,
   "first_buy_filed": "2026-11-23",
-  "since_first_buy": -0.0413,
-  "vs_spy": -0.0665
+  "since_first_buy": -0.0365,
+  "vs_spy": -0.0698
  },
  {
   "ticker": "OKTA",
@@ -356,8 +356,8 @@
   "sells": 3,
   "bought_est": 40002,
   "first_buy_filed": "2026-10-07",
-  "since_first_buy": 0.0493,
-  "vs_spy": 0.0973
+  "since_first_buy": 0.0466,
+  "vs_spy": 0.087
  },
  {
   "ticker": "TXN",
@@ -366,8 +366,8 @@
   "sells": 5,
   "bought_est": 24002,
   "first_buy_filed": "2026-10-30",
-  "since_first_buy": -0.0275,
-  "vs_spy": -0.0072
+  "since_first_buy": -0.0276,
+  "vs_spy": -0.015
  },
  {
   "ticker": "JPM",
@@ -376,7 +376,7 @@
   "sells": 27,
   "bought_est": 136008,
   "first_buy_filed": "2026-12-10",
-  "since_first_buy": 0.0201,
+  "since_first_buy": 0.0284,
   "vs_spy": -0.0246
  },
  {
@@ -386,8 +386,8 @@
   "sells": 3,
   "bought_est": 128506,
   "first_buy_filed": "2026-11-23",
-  "since_first_buy": 0.0284,
-  "vs_spy": 0.0033
+  "since_first_buy": 0.0388,
+  "vs_spy": 0.0056
  },
  {
   "ticker": "BKNG",
@@ -396,8 +396,8 @@
   "sells": 13,
   "bought_est": 128008,
   "first_buy_filed": "2026-12-18",
-  "since_first_buy": -0.0002,
-  "vs_spy": -0.0042
+  "since_first_buy": 0.0116,
+  "vs_spy": -0.0004
  },
  {
   "ticker": "LRCX",
@@ -406,8 +406,8 @@
   "sells": 11,
   "bought_est": 120008,
   "first_buy_filed": "2026-10-29",
-  "since_first_buy": -0.2406,
-  "vs_spy": -0.2157
+  "since_first_buy": -0.25,
+  "vs_spy": -0.2327
  },
  {
   "ticker": "WDC",
@@ -416,8 +416,8 @@
   "sells": 5,
   "bought_est": 104006,
   "first_buy_filed": "2026-12-15",
-  "since_first_buy": 0.0426,
-  "vs_spy": -0.0158
+  "since_first_buy": 0.0344,
+  "vs_spy": -0.0324
  },
  {
   "ticker": "EL",
@@ -426,8 +426,8 @@
   "sells": 1,
   "bought_est": 99002,
   "first_buy_filed": "2026-10-19",
-  "since_first_buy": -0.0078,
-  "vs_spy": 0.034
+  "since_first_buy": -0.0163,
+  "vs_spy": 0.0181
  },
  {
   "ticker": "PEP",
@@ -436,8 +436,8 @@
   "sells": 9,
   "bought_est": 96504,
   "first_buy_filed": "2026-11-23",
-  "since_first_buy": -0.0104,
-  "vs_spy": -0.0355
+  "since_first_buy": 0.0054,
+  "vs_spy": -0.0278
  },
  {
   "ticker": "CEG",
@@ -446,8 +446,8 @@
   "sells": 8,
   "bought_est": 96006,
   "first_buy_filed": "2026-12-18",
-  "since_first_buy": 0.0033,
-  "vs_spy": -0.0007
+  "since_first_buy": -0.0003,
+  "vs_spy": -0.0122
  },
  {
   "ticker": "DDOG",
@@ -456,8 +456,8 @@
   "sells": 2,
   "bought_est": 91002,
   "first_buy_filed": "2026-10-19",
-  "since_first_buy": -0.2388,
-  "vs_spy": -0.1969
+  "since_first_buy": -0.2324,
+  "vs_spy": -0.1981
  },
  {
   "ticker": "CSCO",
@@ -466,8 +466,8 @@
   "sells": 19,
   "bought_est": 88006,
   "first_buy_filed": "2026-11-10",
-  "since_first_buy": 0.301,
-  "vs_spy": 0.3312
+  "since_first_buy": 0.3223,
+  "vs_spy": 0.3448
  },
  {
   "ticker": "NFLX",
@@ -476,8 +476,8 @@
   "sells": 10,
   "bought_est": 88006,
   "first_buy_filed": "2026-10-01",
-  "since_first_buy": -0.0344,
-  "vs_spy": 0.0082
+  "since_first_buy": -0.0219,
+  "vs_spy": 0.0132
  },
  {
   "ticker": "ORCL",
@@ -486,8 +486,8 @@
   "sells": 7,
   "bought_est": 80005,
   "first_buy_filed": "2026-11-23",
-  "since_first_buy": 0.076,
-  "vs_spy": 0.0509
+  "since_first_buy": 0.0963,
+  "vs_spy": 0.063
  },
  {
   "ticker": "ADI",
@@ -496,7 +496,7 @@
   "sells": 7,
   "bought_est": 72004,
   "first_buy_filed": "2026-10-12",
-  "since_first_buy": -0.1228,
-  "vs_spy": -0.0699
+  "since_first_buy": -0.1308,
+  "vs_spy": -0.0854
  }
 ]
