@@ -463,6 +463,21 @@ RESEARCH_METHODS = {
                    "already dear). Hindsight names; causes from news sites.",
         "docs": ["research/SPIKE_CAUSES.md", "research/output/spike_causes.md", "research/spike_catalysts.csv"],
     },
+    "spike_flow": {
+        "description": "Free short-selling, volume and whale-option data vs the big option weeks (same 1,507 name-weeks as "
+                       "spike_causes): FINRA short interest (used 8 trading days after settlement), daily short volume "
+                       "and off-exchange share (days before entry), weekly dark-pool share (once published), SPY volume, "
+                       "and every entry-day trade in the six contracts bought (~10M Alpaca trades: $25k+ premium, sweeps, "
+                       "tick-test side).",
+        "parameters": {"whale": "single-leg premium >= $25,000", "sweep": "ISO condition codes S, b, d",
+                       "pass_rule": "as spike_causes: t >= 2 clustered by week, both halves, ticket profitable in both"},
+        "status": "tested: explanation, not a strategy (research-only)",
+        "summary": "0 of 10 pass. Whale trades/sweeps and short interest don't flag big surprises; whale direction is a "
+                   "coin flip (3.4-3.8% vs 3.6-3.8%). Short-volume tilt closest (+13%/+10% tickets) but t 1.2 and no "
+                   "edge vs average tickets (t 0.6). Market-wide volume surges: fewer surprises (t -2.6). No option "
+                   "quotes or open-interest history (tick test only); hindsight names.",
+        "docs": ["research/SPIKE_FLOW.md", "research/output/spike_flow.md"],
+    },
     "spy_short": {
         "description": "Shorting SPY: short-side swing rules (RSI(2) > 90, 10-day highs, three up days, tweezer top; "
                        "with/without the 200-day filter), long-above/short-below the 200-day, and an SPY hedge on the "

@@ -162,6 +162,12 @@ changes plainly and be honest about whether a strategy has a real edge.
   news per week hand-curated with sources in research/spike_catalysts.csv; daily bars, Bitcoin, VIX/VIX3M, 8-Ks cached in
   data/backtest/spike_causes.pkl): 57% unscheduled news, 14% scheduled (already priced in); 0 of 12 pre-week measures
   pass; Fed/election weeks, VIX > VIX3M and heavy stock volume have fewer surprises. Research-only (`spike_causes`).
+- Short selling, dark pools and whale option trades vs the same weeks, free data (FINRA hosts cdn/api/www.finra.org
+  allowed 2026-12-29; no key needed): `python research/spike_flow.py --download` (FINRA short interest, daily short
+  volume, weekly ATS, ~10M Alpaca entry-day option trades; cached in data/backtest/spike_flow.pkl, ~10 min) then
+  `python research/spike_flow.py` -> `research/SPIKE_FLOW.md`. 0 of 10 pass; whale direction is a coin flip. Short
+  interest is usable only 8 trading days after its settlement date; FINRA daily files only from the next day.
+  Alpaca has no historical option quotes (side = tick test) or open-interest history. Research-only (`spike_flow`).
 - Candle patterns on 10 years of Alpaca minute bars (SPY, NVDA; engulfing, hammer/star, inside bar, opening-range breakout,
   intraday momentum): `python research/candles.py` -> `research/CANDLES.md`. No edge; NVDA's ORB (t 3.2) fails on QQQ + the
   10 largest companies of 2016 (hindsight). Research-only. Minute bars: `python research/alpaca_bars.py SYM ...` (Alpaca SIP

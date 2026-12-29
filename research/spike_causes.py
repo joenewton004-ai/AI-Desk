@@ -335,18 +335,23 @@ def cluster_t(y: np.ndarray, x: np.ndarray, groups: np.ndarray) -> tuple[float, 
     return float(beta[1]), float(beta[1] / math.sqrt(V[1, 1])) if V[1, 1] > 0 else float("nan")
 
 
-def trade_return(w: pd.DataFrame, ticket: str) -> pd.Series:
-    """Return of the ticket each measure would buy, after the $0.02-a-share spread per leg."""
-    if ticket == "strangle":
-        return w.strangle5
+def _up(w: pd.DataFrame, ticket) -> pd.Series:
+    """Direction of a directional ticket: True = buy the call. `ticket` may be a function of the table."""
+    if callable(ticket):
+        return ticket(w).astype(bool)
     if ticket == "dir_flow":
-        up = w.call_share_pct >= HI
-    else:  # dir_mom: bet the 20-day move continues
-        up = w.mom20 > 0
-    return pd.Series(np.where(up, w.call5, w.put5), index=w.index)
+        return w.call_share_pct >= HI
+    return w.mom20 > 0  # dir_mom: bet the 20-day move continues
 
 
-def evaluate_measure(w: pd.DataFrame, col: str, rule, ticket: str) -> dict:
+def trade_return(w: pd.DataFrame, ticket) -> pd.Series:
+    """Return of the ticket each measure would buy, after the $0.02-a-share spread per leg."""
+    if isinstance(ticket, str) and ticket == "strangle":
+        return w.strangle5
+    return pd.Series(np.where(_up(w, ticket), w.call5, w.put5), index=w.index)
+
+
+def evaluate_measure(w: pd.DataFrame, col: str, rule, ticket) -> dict:
     d = w[w[col].notna()].copy()
     flag = rule(d).fillna(False).astype(bool)
     ret = trade_return(d, ticket)
@@ -365,8 +370,8 @@ def evaluate_measure(w: pd.DataFrame, col: str, rule, ticket: str) -> dict:
     out["ret"], out["ret_median"] = r.mean(), r.median()
     out["ret_wo_best"] = r.drop(r.idxmax()).mean() if len(r) > 1 else np.nan
     out["ret_rest"] = ret[~flag].dropna().mean()
-    if ticket != "strangle":  # direction check: big moves the way the measure pointed
-        up = (d.call_share_pct >= HI) if ticket == "dir_flow" else (d.mom20 > 0)
+    if not (isinstance(ticket, str) and ticket == "strangle"):  # direction check: big moves the way it pointed
+        up = _up(d, ticket)
         right = np.where(up, d.z > 2, d.z < -2)
         out["right_way"] = float(pd.Series(right, index=d.index)[flag].mean())
         out["wrong_way"] = float(pd.Series(np.where(up, d.z < -2, d.z > 2), index=d.index)[flag].mean())
