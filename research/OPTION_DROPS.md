@@ -36,9 +36,9 @@ answer a question many option holders face: after an option you own has halved, 
 
 | | Buying for 3 days | Typical (median) | Made money | Vs similar options (t) | Selling for 3 days | Passes? |
 |---|---|---|---|---|---|---|
-| After a 50%+ one-day fall | **-25%** (both halves: -23%, -27%) | -66% | 20% | -9% (-1.7) | -12% (-25%, about 0%) | no, either way |
-| Check: 70%+ below the 5-day high | -19% | -64% | 20% | -1% (-0.3) | -9% | no |
-| After a 50%+ fall, $0.05 a share costs | -34% | -75% | 18% | -10% (-2.1) | -82% | no |
+| After a 50%+ one-day fall | **-25%** (both halves: -23%, -27%) | -66% | 20% | -9% (-1.7) | -3% (-7%, +1%) | no, either way |
+| Check: 70%+ below the 5-day high | -19% | -64% | 20% | -1% (-0.3) | -6% | no |
+| After a 50%+ fall, $0.05 a share costs | -34% | -75% | 18% | -10% (-2.1) | -33% | no |
 | All other option-days | -6% | | | | | |
 
 ## What this shows
@@ -50,13 +50,14 @@ answer a question many option holders face: after an option you own has halved, 
 - **Most of that is simply what cheap options do.** After a 50% fall, the option is further from the stock price,
   with less time left, and options like that lose money anyway.
   - Against similar options, the crashed ones did 9% worse over 3 days, which isn't reliably different (t -1.7).
-  - Over one day they did 6% worse (t -2.9, lower in both halves). That's a small sign they keep slipping, but one day
-    wasn't the test fixed in advance.
+  - Over one day they did 6% worse (t -2.9, lower in both halves), but one day wasn't the test fixed in advance.
+  - Before costs the gaps shrink: 3% worse over a day (t -1.5) and 6% over 3 days (t -1.2). Much of the gap is just
+    costs, which take a bigger slice of a cheap option.
 - **The stock didn't bounce either.** In the 3 days after buying, it moved 0.06% in the option's favour on average.
   On the drop day itself it had moved 3.2% against the option (median).
-- **Selling them lost money too.**
+- **Selling them didn't pay either.** Over 3 days it averaged -3%: -7% in the first half and +1% in the second.
   - Selling won 72% of the time, collecting a typical 42% of the premium.
-  - The 1.5% of cases that rebounded 5x or more wiped out those wins; without them, selling would have averaged +4%.
+  - The 1.5% of cases that rebounded 5x or more wiped out those wins; without them, selling would have averaged +13%.
   - Costs did the rest. After the fall the typical option cost $0.56, and 30% cost under $0.25, so $0.02 a share each
     way is a big slice.
 - **The big rebounds came from the same news shocks as the spike study.**
@@ -100,3 +101,8 @@ fresh at today's price.
 There's no edge either way. After a sharp fall an option usually keeps losing value and expires worthless, but not
 predictably more than similar cheap options. Rare big rebounds then make selling them a losing bet too, after costs.
 Research-only (`option_drops` in the register).
+
+_Corrected 2026-12-29. The first version put selling at -12% over 3 days (-82% at $0.05 costs). A few sales that
+brought in less than a cent a share after costs distorted the average, because each sale's result is divided by its
+premium. A sale now needs at least $0.01 a share of premium. The verdict is unchanged. Before-cost comparisons were
+added at the same time._

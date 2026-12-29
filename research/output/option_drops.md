@@ -10,9 +10,9 @@ Buy at the next day's VWAP + $0.02, sell 3 trading days later at the VWAP - $0.0
 
 | Version | Cases | Buying: average return (t) | Median | Made money | 1st / 2nd half | Excess vs similar options (t) | Excess 1st / 2nd half | Selling: average return, 1st / 2nd half | Buy passes? | Sell passes? |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Sharp decline (50%+ in a day) | 5,276 | -25% (-5.3) | -66% | 20% | -23% / -27% | -9% (-1.7) | -7% / -10% | -12%: -25% / -0% | no | no |
-| Slide check (70%+ below the 5-day high) | 12,694 | -19% (-5.7) | -64% | 20% | -19% / -18% | -1% (-0.3) | -3% / +1% | -9%: -13% / -5% | no | no |
-| Sharp decline, $0.05 a share costs | 5,276 | -34% (-7.7) | -75% | 18% | -33% / -35% | -10% (-2.1) | -9% / -11% | -82%: -89% / -75% | no | no |
+| Sharp decline (50%+ in a day) | 5,276 | -25% (-5.3) | -66% | 20% | -23% / -27% | -9% (-1.7) | -7% / -10% | -3%: -7% / +1% | no | no |
+| Slide check (70%+ below the 5-day high) | 12,694 | -19% (-5.7) | -64% | 20% | -19% / -18% | -1% (-0.3) | -3% / +1% | -6%: -7% / -4% | no | no |
+| Sharp decline, $0.05 a share costs | 5,276 | -34% (-7.7) | -75% | 18% | -33% / -35% | -10% (-2.1) | -9% / -11% | -33%: -45% / -22% | no | no |
 
 Main result: buy (bounce) fails; sell (keeps falling) fails. All option-days in the baseline: buying for 3 days averaged -6%.
 
@@ -20,10 +20,12 @@ Main result: buy (bounce) fails; sell (keeps falling) fails. All option-days in 
 
 | Hold | Buying after a sharp decline | Excess vs similar options (t) | Excess 1st / 2nd half | Selling: average, 1st / 2nd half | All other option-days, buying |
 |---|---|---|---|---|---|
-| 1 day | -20% (median -35%) | -6% (-2.9) | -7% / -5% | -19%: -29% / -9% | -6% |
-| 3 days | -25% (median -66%) | -9% (-1.7) | -7% / -10% | -12%: -25% / -0% | -6% |
-| 5 days | -24% (median -92%) | -3% (-0.3) | -10% / +3% | -2%: +10% / -13% | -8% |
-| to expiry | -19% (median -100%) | +11% (0.7) | +1% / +20% | +1%: +14% / -10% | -13% |
+| 1 day | -20% (median -35%) | -6% (-2.9) | -7% / -5% | -10%: -11% / -8% | -6% |
+| 3 days | -25% (median -66%) | -9% (-1.7) | -7% / -10% | -3%: -7% / +1% | -6% |
+| 5 days | -24% (median -92%) | -3% (-0.3) | -10% / +3% | -3%: +9% / -14% | -8% |
+| to expiry | -19% (median -100%) | +11% (0.7) | +1% / +20% | +1%: +14% / -11% | -13% |
+
+Before costs, vs similar options (costs are a bigger slice of a cheap option, so part of the gap above is costs): 1 day -3.1% (t -1.5); 3 days -6.3% (t -1.2); 5 days +0.5% (t 0.0).
 
 Bought at the last trade of the drop day instead (close + $0.02, same exit): average -21%, median -71%.
 
@@ -31,7 +33,7 @@ Bought at the last trade of the drop day instead (close + $0.02, same exit): ave
 
 - Price after the fall: median $0.56; 30% under $0.25 and 10% under $0.10 (other option-days: median $3.01). $0.02 a share each way is a big slice of a cheap option.
 - Before costs the price fell another 14% on average over 3 days (median -57%); other option-days -3%.
-- Selling for 3 days won 72% of the time (median +42% of the premium) but averaged -12%: the 1.5% of cases that rebounded 5x or more wipe out the many small wins (without them, selling averaged +4%).
+- Selling for 3 days won 72% of the time (median +42% of the premium) but averaged -3%: the 1.5% of cases that rebounded 5x or more wipe out the many small wins (without them, selling averaged +13%).
 - One contract of each (weighting by price, so cheap options count less): buying -5.1%, selling -1.0%.
 
 ## What happened next

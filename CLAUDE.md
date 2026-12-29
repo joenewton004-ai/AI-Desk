@@ -173,6 +173,12 @@ changes plainly and be honest about whether a strategy has a real edge.
   then `python research/option_drops.py` -> `research/OPTION_DROPS.md`. Neither bounce nor continuation passes:
   buying -25% over 3 days (90% expire worthless), -9% vs similar options (t -1.7); selling wins 72% but rare 5x+
   rebounds and costs make it lose too. Splits found from raw vs split-adjusted closes. Research-only (`option_drops`).
+  Same options on 1-minute bars (14.8M, cached in data/backtest/option_1m/; `python research/option_drops_intraday.py
+  --download` ~10 min, then without it -> `research/OPTION_DROPS_INTRADAY.md`): down 50%+ on the day -> buying
+  -10% in the hour, selling -13%; before costs it moves like similar options (t -0.4). Compare intraday events with
+  a POINT-IN-TIME baseline (`clean_base(pit=True)`): dropping whole event days drops the comparison trades that were
+  about to crash (hindsight; it showed a false slide, t -6.3). Sales need >= $0.01 premium after costs
+  (`option_drops.MIN_PREM`). Research-only (`option_drops_intraday`).
 - Candle patterns on 10 years of Alpaca minute bars (SPY, NVDA; engulfing, hammer/star, inside bar, opening-range breakout,
   intraday momentum): `python research/candles.py` -> `research/CANDLES.md`. No edge; NVDA's ORB (t 3.2) fails on QQQ + the
   10 largest companies of 2016 (hindsight). Research-only. Minute bars: `python research/alpaca_bars.py SYM ...` (Alpaca SIP

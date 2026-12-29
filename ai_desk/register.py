@@ -463,6 +463,23 @@ RESEARCH_METHODS = {
                    "already dear). Hindsight names; causes from news sites.",
         "docs": ["research/SPIKE_CAUSES.md", "research/output/spike_causes.md", "research/spike_catalysts.csv"],
     },
+    "option_drops_intraday": {
+        "description": "The same 8,921 weekly options on 1-minute Alpaca bars (~16M): buying (bounce) or selling (keeps "
+                       "falling) the first minute 9:45am-3pm an option is 50%+ below yesterday's closing price (3:30-4pm "
+                       "VWAP); next-minute VWAP +- $0.02, 60-minute hold, vs the same options bought at fixed times on "
+                       "days without a fall (stock, type, moneyness, days left, time of day, half).",
+        "parameters": {"drop": "minute VWAP <= 50% of yesterday's 3:30-4pm VWAP", "filters": "yesterday >= $0.20 "
+                       "(10+ contracts in the last 30 min), 100+ contracts yesterday, 20+ today", "hold_minutes": 60,
+                       "pass_rule": "as option_drops", "baseline": "pre-registered: days without a fall; fixed after the "
+                       "first run: point in time (drops only entries after that day's fall)"},
+        "status": "tested: no edge either way (research-only)",
+        "summary": "14,027 falls: buying -10% in the hour (29% win, 9% regain yesterday's close), selling -13%. Before "
+                   "costs it moves like similar options (-0.2%, t -0.4, point-in-time baseline; the pre-registered "
+                   "baseline dropped whole fall days = hindsight and showed a false -3.8%, t -6.3). After costs ~3% "
+                   "worse only because it's cheap ($0.73 vs $2.68). Selling breaks even at ~1 cent a share. No quotes; "
+                   "hindsight names.",
+        "docs": ["research/OPTION_DROPS_INTRADAY.md", "research/output/option_drops_intraday.md"],
+    },
     "option_drops": {
         "description": "Buying (bounce) or selling (keeps falling) an option after its own price fell 50%+ in a day: "
                        "weekly options picked 4 weeks out (2/5/10% OTM calls and puts) on the 10 spike-study names, "
@@ -473,8 +490,9 @@ RESEARCH_METHODS = {
                        "profitable after costs in both halves"},
         "status": "tested: no edge either way (research-only)",
         "summary": "5,276 falls: buying -25% over 3 days (median -66%; 90% expire worthless, 16% regain the pre-fall "
-                   "price), -9% vs similar options (t -1.7); selling wins 72% but 1.5% of 5x+ rebounds and costs make "
-                   "it -12%. 85% of the fall is the stock's move. Hindsight names, no quotes (flat spread).",
+                   "price), -9% vs similar options (t -1.7; before costs -6%, t -1.2); selling wins 72% but 1.5% of 5x+ "
+                   "rebounds and costs make it -3% (-7%/+1% by half). 85% of the fall is the stock's move. Hindsight "
+                   "names, no quotes (flat spread).",
         "docs": ["research/OPTION_DROPS.md", "research/output/option_drops.md"],
     },
     "spike_flow": {

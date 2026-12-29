@@ -67,6 +67,7 @@ LEFT_EDGES = [5, 8, 12, 16, 1000]
 LEFT_LABELS = ["5-7", "8-11", "12-15", "16+"]
 CELL = ["under", "side", "mny", "left_bin", "half"]
 MIN_CELL = 20
+MIN_PREM = 0.01        # a sale must bring in at least a cent a share after costs (else its return per $ is meaningless)
 CLOSE = pd.Timedelta(hours=16)
 
 
@@ -184,7 +185,7 @@ def option_days(data: dict, earnings: dict) -> pd.DataFrame:
 
 def add_returns(d: pd.DataFrame) -> pd.DataFrame:
     """Buyer: pays VWAP + spread, gets VWAP - spread (or the expiry value). Seller: the mirror, per $ of premium."""
-    for tag, sp in (("", SPREAD), ("_hi", SPREAD_HI)):
+    for tag, sp in (("", SPREAD), ("_hi", SPREAD_HI), ("_gross", 0.0)):     # _gross = before costs
         for h in [*HORIZONS, "x"]:
             px, at = d[f"exit{h}"].to_numpy(float), d[f"atexp{h}"].to_numpy(bool)
             got = np.where(at, px, np.maximum(px - sp, 0.0))
@@ -192,7 +193,7 @@ def add_returns(d: pd.DataFrame) -> pd.DataFrame:
             prem = (d.entry - sp).to_numpy(float)
             cost = np.where(at, px, px + sp)
             with np.errstate(divide="ignore", invalid="ignore"):
-                d[f"sell{h}{tag}"] = np.where(prem > 0, (prem - cost) / prem, np.nan)
+                d[f"sell{h}{tag}"] = np.where(prem >= MIN_PREM, (prem - cost) / prem, np.nan)
     d["buy_close"] = np.maximum(d.exit3 - np.where(d.atexp3, 0, SPREAD), 0) / (d.close_t + SPREAD) - 1
     return d
 
@@ -287,7 +288,7 @@ def _r(x, d=0):
 
 
 def write(d: pd.DataFrame, ev: pd.DataFrame, main: dict, slide: dict, hi: dict, hor: dict, groups: dict,
-          top: pd.DataFrame) -> str:
+          top: pd.DataFrame, gross: dict) -> str:
     L = []
     a = L.append
     buy_ok, sell_ok = passes(main)
@@ -332,6 +333,10 @@ def write(d: pd.DataFrame, ev: pd.DataFrame, main: dict, slide: dict, hi: dict, 
         a(f"| {lab} | {_p(r['buy'])} (median {_p(r['buy_med'])}) | {_p(r['ex'])} ({r['ex_t']:.1f}) | {_p(r['ex_h1'])} / "
           f"{_p(r['ex_h2'])} | {_p(r['sell'])}: {_p(r['sell_h1'])} / {_p(r['sell_h2'])} | {_p(r['base_buy'])} |")
     a("")
+    a("Before costs, vs similar options (costs are a bigger slice of a cheap option, so part of the gap above is "
+      "costs): " + "; ".join(f"{h} day{'s' if h != 1 else ''} {_p(r['ex'], 1)} (t {r['ex_t']:.1f})"
+                             for h, r in gross.items()) + ".")
+    a("")
     a(f"Bought at the last trade of the drop day instead (close + ${SPREAD:.2f}, same exit): average "
       f"{_p(ev.buy_close.mean())}, median {_p(ev.buy_close.median())}.")
     a("")
@@ -351,7 +356,7 @@ def write(d: pd.DataFrame, ev: pd.DataFrame, main: dict, slide: dict, hi: dict, 
       f"averaged {_p(ev.loc[~big, f'sell{HOLD}'].mean())}).")
     paid = (ev.entry + SPREAD).sum()
     got = np.where(ev[f"atexp{HOLD}"], ev[f"exit{HOLD}"], np.maximum(ev[f"exit{HOLD}"] - SPREAD, 0)).sum()
-    prem = (ev.entry - SPREAD).clip(lower=0)
+    prem = (ev.entry - SPREAD).where(ev.entry - SPREAD >= MIN_PREM, 0.0)
     cost = np.where(ev[f"atexp{HOLD}"], ev[f"exit{HOLD}"], ev[f"exit{HOLD}"] + SPREAD)
     a(f"- One contract of each (weighting by price, so cheap options count less): buying {_p(got / paid - 1, 1)}, "
       f"selling {_p(((prem - cost)[prem > 0]).sum() / prem.sum(), 1)}.")
@@ -423,7 +428,8 @@ def main():
               "trading days left": ("left_bin", group_table(ev, d, "left_bin"))}
     top = ev.sort_values("buy3", ascending=False).head(10)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(write(d, ev, main_r, slide_r, hi_r, hor, groups, top))
+    gross = {h: summary(d, "event", h, "_gross") for h in HORIZONS}
+    OUT.write_text(write(d, ev, main_r, slide_r, hi_r, hor, groups, top, gross))
     pd.set_option("display.width", 250)
     for name, r in (("sharp decline", main_r), ("slide", slide_r), ("costs $0.05", hi_r)):
         print(name, {k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items()}, passes(r))

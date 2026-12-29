@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-29T13:08:51+00:00",
+ "generated_utc": "2026-12-29T13:49:34+00:00",
  "live_preset": "desk",
  "live_allocation": {
   "overnight_drift": 0.95,
@@ -803,6 +803,26 @@
    "amendments": []
   },
   {
+   "name": "option_drops_intraday",
+   "in_live_mix": false,
+   "allocation": 0.0,
+   "description": "The same 8,921 weekly options on 1-minute Alpaca bars (~16M): buying (bounce) or selling (keeps falling) the first minute 9:45am-3pm an option is 50%+ below yesterday's closing price (3:30-4pm VWAP); next-minute VWAP +- $0.02, 60-minute hold, vs the same options bought at fixed times on days without a fall (stock, type, moneyness, days left, time of day, half).",
+   "parameters": {
+    "drop": "minute VWAP <= 50% of yesterday's 3:30-4pm VWAP",
+    "filters": "yesterday >= $0.20 (10+ contracts in the last 30 min), 100+ contracts yesterday, 20+ today",
+    "hold_minutes": 60,
+    "pass_rule": "as option_drops",
+    "baseline": "pre-registered: days without a fall; fixed after the first run: point in time (drops only entries after that day's fall)"
+   },
+   "status": "tested: no edge either way (research-only)",
+   "evidence_summary": "14,027 falls: buying -10% in the hour (29% win, 9% regain yesterday's close), selling -13%. Before costs it moves like similar options (-0.2%, t -0.4, point-in-time baseline; the pre-registered baseline dropped whole fall days = hindsight and showed a false -3.8%, t -6.3). After costs ~3% worse only because it's cheap ($0.73 vs $2.68). Selling breaks even at ~1 cent a share. No quotes; hindsight names.",
+   "docs": [
+    "research/OPTION_DROPS_INTRADAY.md",
+    "research/output/option_drops_intraday.md"
+   ],
+   "amendments": []
+  },
+  {
    "name": "option_drops",
    "in_live_mix": false,
    "allocation": 0.0,
@@ -814,7 +834,7 @@
     "pass_rule": "excess t >= 2 (or <= -2), both halves, profitable after costs in both halves"
    },
    "status": "tested: no edge either way (research-only)",
-   "evidence_summary": "5,276 falls: buying -25% over 3 days (median -66%; 90% expire worthless, 16% regain the pre-fall price), -9% vs similar options (t -1.7); selling wins 72% but 1.5% of 5x+ rebounds and costs make it -12%. 85% of the fall is the stock's move. Hindsight names, no quotes (flat spread).",
+   "evidence_summary": "5,276 falls: buying -25% over 3 days (median -66%; 90% expire worthless, 16% regain the pre-fall price), -9% vs similar options (t -1.7; before costs -6%, t -1.2); selling wins 72% but 1.5% of 5x+ rebounds and costs make it -3% (-7%/+1% by half). 85% of the fall is the stock's move. Hindsight names, no quotes (flat spread).",
    "docs": [
     "research/OPTION_DROPS.md",
     "research/output/option_drops.md"
