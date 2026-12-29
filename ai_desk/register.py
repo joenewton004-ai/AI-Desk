@@ -449,6 +449,20 @@ RESEARCH_METHODS = {
                    "Hindsight names in a bull market flatter the calls.",
         "docs": ["research/OPTION_SPIKES.md", "research/output/option_spikes.md"],
     },
+    "spike_causes": {
+        "description": "What caused the 126 stock-weeks with a 10x+ option in option_spikes (news looked up per week, "
+                       "research/spike_catalysts.csv) and whether 12 measures known beforehand (implied vol rank, implied "
+                       "vs realised vol, calm vs recent, skew, option/stock volume surges, call/put rush, trend, VIX "
+                       "level and term structure, earnings, Fed/election weeks) flagged weeks with big surprises.",
+        "parameters": {"big_surprise": "|move| > 2 sd of the near-the-money implied move",
+                       "pass_rule": "t >= 2 (clustered by week), more in both halves, the ticket profitable in both"},
+        "status": "tested: explanation, not a strategy (research-only)",
+        "summary": "57% of the events came from news with no known date, 29% from a known date with an unknown outcome, "
+                   "14% from scheduled events (priced in: earnings implied 9.9% vs 6.4% actual). 0 of 12 measures "
+                   "pass; heavy stock volume, VIX above VIX3M and Fed/election weeks have FEWER surprises (options "
+                   "already dear). Hindsight names; causes from news sites.",
+        "docs": ["research/SPIKE_CAUSES.md", "research/output/spike_causes.md", "research/spike_catalysts.csv"],
+    },
     "spy_short": {
         "description": "Shorting SPY: short-side swing rules (RSI(2) > 90, 10-day highs, three up days, tweezer top; "
                        "with/without the 200-day filter), long-above/short-below the 200-day, and an SPY hedge on the "

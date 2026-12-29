@@ -52,7 +52,7 @@
 | Calls | 61% | 49% |
 
 Weekly stock moves vs the move priced in (2%-out-of-the-money call's implied volatility, 1488 name-weeks):
-beyond 2 standard deviations 7.0% (a bell curve says 4.6%), beyond 3 1.1% (bell curve 0.3%). Earnings weeks: beyond 2 = 6.3%; other weeks 7.0%.
+beyond 2 standard deviations 7.0% (a bell curve says 4.6%), beyond 3 1.1% (bell curve 0.3%). Earnings weeks: beyond 2 = 6.2%; other weeks 7.0%.
 
 ## 5. The 25 biggest winners at expiry
 

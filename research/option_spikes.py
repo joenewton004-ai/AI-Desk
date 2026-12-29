@@ -128,24 +128,40 @@ def option_bars(s, symbols, start, end) -> dict[str, list]:
     return res
 
 
+def filings_8k(cik: int, since: str = "2023-01-01") -> pd.DataFrame:
+    """All 8-K filings since `since`: the submissions file's 'recent' block plus its older pages when 'recent'
+    doesn't reach back that far (Meta's 'recent' starts in July 2024)."""
+    from ai_desk.fundamentals import edgar
+    j = edgar._get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json").json()
+    blocks = [j["filings"]["recent"]]
+    for extra in j["filings"].get("files", []):
+        if extra.get("filingTo", "9999") >= since:
+            blocks.append(edgar._get(f"https://data.sec.gov/submissions/{extra['name']}").json())
+    rows = []
+    for f in blocks:
+        for form, items, acc, fd in zip(f["form"], f["items"], f["acceptanceDateTime"], f["filingDate"]):
+            if form.startswith("8-K") and fd >= since:
+                t = pd.Timestamp(acc).tz_convert("America/New_York").tz_localize(None)
+                rows.append({"form": form, "items": items or "", "accepted": t, "filed": pd.Timestamp(fd)})
+    return pd.DataFrame(rows).drop_duplicates().sort_values("accepted").reset_index(drop=True)
+
+
 def earnings_dates() -> dict[str, list[pd.Timestamp]]:
     """Earnings releases = 8-K item 2.02, by acceptance time in New York (after 4pm counts as the next session)."""
-    from ai_desk.fundamentals import edgar
     out = {}
     for u, cik in CIKS.items():
-        f = edgar._get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json").json()["filings"]["recent"]
-        ts = []
-        for form, items, acc in zip(f["form"], f["items"], f["acceptanceDateTime"]):
-            if form.startswith("8-K") and "2.02" in (items or ""):
-                t = pd.Timestamp(acc).tz_convert("America/New_York")
-                ts.append(t.tz_localize(None))
-        out[u] = sorted(ts)
+        f = filings_8k(cik)
+        out[u] = sorted(f.loc[f["items"].str.contains("2.02", regex=False), "accepted"])
     return out
 
 
 def download():
     if CACHE.exists():
-        return pickle.loads(CACHE.read_bytes())
+        data = pickle.loads(CACHE.read_bytes())
+        if data.get("earnings_v") != 2:            # v2: older SEC pages read too (Meta's before July 2024)
+            data["earnings"], data["earnings_v"] = earnings_dates(), 2
+            CACHE.write_bytes(pickle.dumps(data))
+        return data
     s = _session()
     stocks = stock_bars(s)
     idx = stocks["SPY"].index
@@ -165,7 +181,7 @@ def download():
     with ThreadPoolExecutor(4) as ex:
         for res in ex.map(lambda kv: option_bars(s, kv[1], *kv[0]), by_week.items()):
             bars.update(res)
-    data = {"stocks": stocks, "contracts": contracts, "bars": bars, "earnings": earnings_dates()}
+    data = {"stocks": stocks, "contracts": contracts, "bars": bars, "earnings": earnings_dates(), "earnings_v": 2}
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     CACHE.write_bytes(pickle.dumps(data))
     return data

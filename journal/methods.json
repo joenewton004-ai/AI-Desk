@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-29T09:17:49+00:00",
+ "generated_utc": "2026-12-29T09:50:25+00:00",
  "live_preset": "desk",
  "live_allocation": {
   "overnight_drift": 0.95,
@@ -781,6 +781,24 @@
    "docs": [
     "research/OPTION_SPIKES.md",
     "research/output/option_spikes.md"
+   ],
+   "amendments": []
+  },
+  {
+   "name": "spike_causes",
+   "in_live_mix": false,
+   "allocation": 0.0,
+   "description": "What caused the 126 stock-weeks with a 10x+ option in option_spikes (news looked up per week, research/spike_catalysts.csv) and whether 12 measures known beforehand (implied vol rank, implied vs realised vol, calm vs recent, skew, option/stock volume surges, call/put rush, trend, VIX level and term structure, earnings, Fed/election weeks) flagged weeks with big surprises.",
+   "parameters": {
+    "big_surprise": "|move| > 2 sd of the near-the-money implied move",
+    "pass_rule": "t >= 2 (clustered by week), more in both halves, the ticket profitable in both"
+   },
+   "status": "tested: explanation, not a strategy (research-only)",
+   "evidence_summary": "57% of the events came from news with no known date, 29% from a known date with an unknown outcome, 14% from scheduled events (priced in: earnings implied 9.9% vs 6.4% actual). 0 of 12 measures pass; heavy stock volume, VIX above VIX3M and Fed/election weeks have FEWER surprises (options already dear). Hindsight names; causes from news sites.",
+   "docs": [
+    "research/SPIKE_CAUSES.md",
+    "research/output/spike_causes.md",
+    "research/spike_catalysts.csv"
    ],
    "amendments": []
   },
