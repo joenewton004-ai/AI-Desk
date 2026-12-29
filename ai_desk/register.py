@@ -428,6 +428,17 @@ RESEARCH_METHODS = {
                    "cuts cyclicals' worst drop -86% -> -63% for ~4 pts/yr. Only 1 of 4 checks passed. Survivors-only.",
         "docs": ["research/GREEN_LINE_CYCLICAL.md", "research/output/green_line_cyclical.md"],
     },
+    "options_selling": {
+        "description": "Selling SPY options monthly, held to expiry: cash-secured puts (at the money, 5% below), covered "
+                       "calls (at the money, 2% above), 95/90 put spread. Prices 1996-2026 from the VIX, scaled by "
+                       "moneyness against real Alpaca option closes (2024-2026); real-price re-run 2024-2026.",
+        "parameters": {"adopt": "Sharpe above SPY in both halves (1996-2010, 2011-2026) at 6% of premium per leg costs"},
+        "status": "tested: no edge (research-only)",
+        "summary": "0 of 5 pass on calibrated prices. Best: 5%-below put Sharpe 0.36 vs SPY 0.50, worst drop -28% vs "
+                   "-50%, 4.6%/yr vs 9.6%. Real 2024-26 prices match the simulation. Only the raw VIX (overpricing "
+                   "2%-above calls ~30%) makes the covered call pass.",
+        "docs": ["research/OPTIONS_SELLING.md", "research/output/options_selling.md"],
+    },
     "spy_short": {
         "description": "Shorting SPY: short-side swing rules (RSI(2) > 90, 10-day highs, three up days, tweezer top; "
                        "with/without the 200-day filter), long-above/short-below the 200-day, and an SPY hedge on the "

@@ -150,6 +150,10 @@ changes plainly and be honest about whether a strategy has a real edge.
   Tested on 63 new names grouped in advance (`python research/green_line_cyclical.py` -> `research/GREEN_LINE_CYCLICAL.md`):
   NOT repeatable (1 of 4 checks) - the line hurts cyclicals less than steady stocks but doesn't beat holding them; it is
   crash insurance (cyclical worst drop -86% -> -63%, ~4 pts/yr). Survivors-only.
+- Selling SPY options monthly (cash-secured puts, covered calls, put spread; VIX-priced 1996-2026, calibrated to real
+  Alpaca option closes 2024-26, cached in data/backtest/spy_options_alpaca.json): `python research/options_selling.py` ->
+  `research/OPTIONS_SELLING.md`. 0 of 5 beat SPY's Sharpe in both halves; 5%-below puts halve the worst drop for ~5 pts/yr.
+  Research-only (`options_selling`). Alpaca paper is approved for options level 3; its option history starts Feb 2024.
 - Candle patterns on 10 years of Alpaca minute bars (SPY, NVDA; engulfing, hammer/star, inside bar, opening-range breakout,
   intraday momentum): `python research/candles.py` -> `research/CANDLES.md`. No edge; NVDA's ORB (t 3.2) fails on QQQ + the
   10 largest companies of 2016 (hindsight). Research-only. Minute bars: `python research/alpaca_bars.py SYM ...` (Alpaca SIP
