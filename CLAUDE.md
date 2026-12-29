@@ -154,6 +154,10 @@ changes plainly and be honest about whether a strategy has a real edge.
   Alpaca option closes 2024-26, cached in data/backtest/spy_options_alpaca.json): `python research/options_selling.py` ->
   `research/OPTIONS_SELLING.md`. 0 of 5 beat SPY's Sharpe in both halves; 5%-below puts halve the worst drop for ~5 pts/yr.
   Research-only (`options_selling`). Alpaca paper is approved for options level 3; its option history starts Feb 2024.
+- Why options spike (8,802 real expired weekly options on 10 Reddit-favourite names, Alpaca 2024-26, cached in
+  data/backtest/option_spikes.pkl): `python research/option_spikes.py` -> `research/OPTION_SPIKES.md`. 82% expire worthless,
+  2.2% end 10x+; 10x = a 2-4 sd surprise move, rarely earnings; buying them loses (-11%/ticket, -80% under $0.10).
+  Bad prints filtered (same price across unrelated contracts, e.g. 2024-06-07). Hindsight names. Research-only.
 - Candle patterns on 10 years of Alpaca minute bars (SPY, NVDA; engulfing, hammer/star, inside bar, opening-range breakout,
   intraday momentum): `python research/candles.py` -> `research/CANDLES.md`. No edge; NVDA's ORB (t 3.2) fails on QQQ + the
   10 largest companies of 2016 (hindsight). Research-only. Minute bars: `python research/alpaca_bars.py SYM ...` (Alpaca SIP

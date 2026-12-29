@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-29T08:59:27+00:00",
+ "generated_utc": "2026-12-29T09:17:49+00:00",
  "live_preset": "desk",
  "live_allocation": {
   "overnight_drift": 0.95,
@@ -765,6 +765,22 @@
    "docs": [
     "research/OPTIONS_SELLING.md",
     "research/output/options_selling.md"
+   ],
+   "amendments": []
+  },
+  {
+   "name": "option_spikes",
+   "in_live_mix": false,
+   "allocation": 0.0,
+   "description": "What makes options spike: 8,802 real expired weekly options (Alpaca, 2024-2026) on SPY QQQ NVDA TSLA AAPL AMD META AMZN PLTR COIN, bought 2/5/10% out of the money at the previous expiry's close.",
+   "parameters": {
+    "question": "base rates of 5x/10x, average return, what the 10x+ winners had in common"
+   },
+   "status": "tested: explanation, not a strategy (research-only)",
+   "evidence_summary": "82% expire worthless, 2.2% end 10x+; average -11% per ticket after spread, -80% under $0.10. 10x winners = a 2-4 standard deviation surprise move (median +13.6%), rarely earnings (4%). Hindsight names in a bull market flatter the calls.",
+   "docs": [
+    "research/OPTION_SPIKES.md",
+    "research/output/option_spikes.md"
    ],
    "amendments": []
   },

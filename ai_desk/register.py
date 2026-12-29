@@ -439,6 +439,16 @@ RESEARCH_METHODS = {
                    "2%-above calls ~30%) makes the covered call pass.",
         "docs": ["research/OPTIONS_SELLING.md", "research/output/options_selling.md"],
     },
+    "option_spikes": {
+        "description": "What makes options spike: 8,802 real expired weekly options (Alpaca, 2024-2026) on SPY QQQ NVDA "
+                       "TSLA AAPL AMD META AMZN PLTR COIN, bought 2/5/10% out of the money at the previous expiry's close.",
+        "parameters": {"question": "base rates of 5x/10x, average return, what the 10x+ winners had in common"},
+        "status": "tested: explanation, not a strategy (research-only)",
+        "summary": "82% expire worthless, 2.2% end 10x+; average -11% per ticket after spread, -80% under $0.10. "
+                   "10x winners = a 2-4 standard deviation surprise move (median +13.6%), rarely earnings (4%). "
+                   "Hindsight names in a bull market flatter the calls.",
+        "docs": ["research/OPTION_SPIKES.md", "research/output/option_spikes.md"],
+    },
     "spy_short": {
         "description": "Shorting SPY: short-side swing rules (RSI(2) > 90, 10-day highs, three up days, tweezer top; "
                        "with/without the 200-day filter), long-above/short-below the 200-day, and an SPY hedge on the "
