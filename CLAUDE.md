@@ -184,6 +184,9 @@ changes plainly and be honest about whether a strategy has a real edge.
   write-up in `research/THESIS.md` - update its numbers if the backtest changes
 
 ## Non-negotiables
+- DESK PAUSED 2026-12-29 by the owner (focus moved to options research): the five AI-Desk scheduled tasks (morning fills,
+  overnight buy, intraday prices, evening run, daily scorecard) are disabled, not deleted. Don't trade or re-enable them
+  unless the owner asks. Account in cash after the 2026-12-29 open. Methods, locks and amendments are unchanged.
 - No lookahead: a strategy's exposure at day t may use data up to t's close
   only. The backtest fills at t+1's open. Every strategy in the registry is
   covered by `tests/test_backtest.py::test_no_lookahead`. Keep it passing.
