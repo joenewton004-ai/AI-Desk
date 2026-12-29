@@ -66,7 +66,7 @@ ITEMS = {"1.01": "material agreement", "1.02": "agreement ended", "2.01": "acqui
 
 
 # ---------------- data ----------------
-def _bars(s, symbols, adjustment="split") -> dict[str, pd.DataFrame]:
+def _bars(s, symbols, adjustment="split", cols=("o", "h", "l", "c", "v")) -> dict[str, pd.DataFrame]:
     out = {}
     for u in symbols:
         rows, tok = [], None
@@ -82,7 +82,7 @@ def _bars(s, symbols, adjustment="split") -> dict[str, pd.DataFrame]:
                 break
         df = pd.DataFrame(rows)
         df.index = pd.to_datetime(df.t).dt.tz_convert("America/New_York").dt.tz_localize(None).dt.normalize()
-        out[u] = df[["o", "h", "l", "c", "v"]].astype(float)
+        out[u] = df[list(cols)].astype(float)
     return out
 
 

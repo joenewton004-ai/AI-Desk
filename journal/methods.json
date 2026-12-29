@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-29T10:45:13+00:00",
+ "generated_utc": "2026-12-29T13:08:51+00:00",
  "live_preset": "desk",
  "live_allocation": {
   "overnight_drift": 0.95,
@@ -799,6 +799,25 @@
     "research/SPIKE_CAUSES.md",
     "research/output/spike_causes.md",
     "research/spike_catalysts.csv"
+   ],
+   "amendments": []
+  },
+  {
+   "name": "option_drops",
+   "in_live_mix": false,
+   "allocation": 0.0,
+   "description": "Buying (bounce) or selling (keeps falling) an option after its own price fell 50%+ in a day: weekly options picked 4 weeks out (2/5/10% OTM calls and puts) on the 10 spike-study names, Alpaca daily VWAPs Feb 2024 - Dec 2026, next-day VWAP fills +- $0.02, 3-day hold, vs similar options (stock, type, moneyness, days left, half).",
+   "parameters": {
+    "drop": "VWAP -50% vs the day before",
+    "filters": "prior VWAP >= $0.20, 100+ contracts both days, 5+ trading days left",
+    "hold_days": 3,
+    "pass_rule": "excess t >= 2 (or <= -2), both halves, profitable after costs in both halves"
+   },
+   "status": "tested: no edge either way (research-only)",
+   "evidence_summary": "5,276 falls: buying -25% over 3 days (median -66%; 90% expire worthless, 16% regain the pre-fall price), -9% vs similar options (t -1.7); selling wins 72% but 1.5% of 5x+ rebounds and costs make it -12%. 85% of the fall is the stock's move. Hindsight names, no quotes (flat spread).",
+   "docs": [
+    "research/OPTION_DROPS.md",
+    "research/output/option_drops.md"
    ],
    "amendments": []
   },

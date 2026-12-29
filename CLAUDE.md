@@ -168,6 +168,11 @@ changes plainly and be honest about whether a strategy has a real edge.
   `python research/spike_flow.py` -> `research/SPIKE_FLOW.md`. 0 of 10 pass; whale direction is a coin flip. Short
   interest is usable only 8 trading days after its settlement date; FINRA daily files only from the next day.
   Alpaca has no historical option quotes (side = tick test) or open-interest history. Research-only (`spike_flow`).
+- Trading an option after its own price fell 50%+ in a day (weekly options picked 4 weeks out, 2/5/10% OTM, same 10
+  names; Alpaca daily VWAPs, cached in data/backtest/option_drops.pkl): `python research/option_drops.py --download`
+  then `python research/option_drops.py` -> `research/OPTION_DROPS.md`. Neither bounce nor continuation passes:
+  buying -25% over 3 days (90% expire worthless), -9% vs similar options (t -1.7); selling wins 72% but rare 5x+
+  rebounds and costs make it lose too. Splits found from raw vs split-adjusted closes. Research-only (`option_drops`).
 - Candle patterns on 10 years of Alpaca minute bars (SPY, NVDA; engulfing, hammer/star, inside bar, opening-range breakout,
   intraday momentum): `python research/candles.py` -> `research/CANDLES.md`. No edge; NVDA's ORB (t 3.2) fails on QQQ + the
   10 largest companies of 2016 (hindsight). Research-only. Minute bars: `python research/alpaca_bars.py SYM ...` (Alpaca SIP

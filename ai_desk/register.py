@@ -463,6 +463,20 @@ RESEARCH_METHODS = {
                    "already dear). Hindsight names; causes from news sites.",
         "docs": ["research/SPIKE_CAUSES.md", "research/output/spike_causes.md", "research/spike_catalysts.csv"],
     },
+    "option_drops": {
+        "description": "Buying (bounce) or selling (keeps falling) an option after its own price fell 50%+ in a day: "
+                       "weekly options picked 4 weeks out (2/5/10% OTM calls and puts) on the 10 spike-study names, "
+                       "Alpaca daily VWAPs Feb 2024 - Dec 2026, next-day VWAP fills +- $0.02, 3-day hold, vs similar "
+                       "options (stock, type, moneyness, days left, half).",
+        "parameters": {"drop": "VWAP -50% vs the day before", "filters": "prior VWAP >= $0.20, 100+ contracts both days, "
+                       "5+ trading days left", "hold_days": 3, "pass_rule": "excess t >= 2 (or <= -2), both halves, "
+                       "profitable after costs in both halves"},
+        "status": "tested: no edge either way (research-only)",
+        "summary": "5,276 falls: buying -25% over 3 days (median -66%; 90% expire worthless, 16% regain the pre-fall "
+                   "price), -9% vs similar options (t -1.7); selling wins 72% but 1.5% of 5x+ rebounds and costs make "
+                   "it -12%. 85% of the fall is the stock's move. Hindsight names, no quotes (flat spread).",
+        "docs": ["research/OPTION_DROPS.md", "research/output/option_drops.md"],
+    },
     "spike_flow": {
         "description": "Free short-selling, volume and whale-option data vs the big option weeks (same 1,507 name-weeks as "
                        "spike_causes): FINRA short interest (used 8 trading days after settlement), daily short volume "
