@@ -15,6 +15,11 @@ UNIVERSE at the last close of year Y (Y = 2010 ... 2025), fixed before running:
     ETF-style names) and partnerships (names ending L.P./LP) are left out, as the index leaves them out.
   - SURVIVORS ONLY: prices come from Yahoo under today's tickers, so companies bought out or bankrupt since then are
     missing (counted per year in the report).
+  DATA CHECKS (added after the first run, which picked companies with SEC reporting errors - e.g. MGT Capital's 2017
+    float tagged as $47.6 billion instead of ~$47.6 million - and a bankruptcy price splice; the pass rule is unchanged):
+    a year's dollar volume must be at least 10% of the estimated size (S&P asks 75% of new members; a float inflated
+    1,000x fails by far), and the price may not have risen more than 10-fold from the float date to the year-end (the
+    float can't size it - e.g. Oasis/Chord Energy's old and new shares joined across its 2020 bankruptcy).
   CHECK universe (S&P's profit rule for new members): the same, only companies whose last fiscal year reported by then
     (SEC frames CY{Y-1}: NetIncomeLoss, else ProfitLoss) made money; unknown counts as profitable.
 RULE: rank by total return over year Y (last close of Y-1 -> last close of Y, dividends included); buy the #1 at the
@@ -55,6 +60,8 @@ TOP = 500
 MIN_FLOAT = 1e9                             # candidates: a $1B+ public float at some point (the 500th is far bigger)
 COST, COST_HI = 0.0005, 0.0020
 HALF = 2019                                 # hold years 2011-2018 | 2019-2026
+LIQ_MIN = 0.10                              # a year's dollar volume / estimated size (data check)
+MAX_RISE = 10.0                             # price change from the float date to the year-end (data check)
 FUND_SIC = {6221, 6189, 6722, 6726}
 FUND_NAME = re.compile(r"\b(ETF|SPDR|iShares|ProShares|Grayscale)\b|\b(Gold|Silver|Bitcoin|Ether|Oil|Commodity)\b.*"
                        r"\b(Trust|Fund)\b", re.I)
@@ -108,6 +115,50 @@ def _yahoo_daily(tickers: list[str], batch: int = 100, start: str = "2009-12-01"
         empty = pd.DataFrame(index=pd.DatetimeIndex([]), dtype="float32")
         return {k: empty.copy() for k in out}
     return {k: pd.concat(v, axis=1).loc[:, lambda f: ~f.columns.duplicated()] for k, v in out.items()}
+
+
+def _yahoo_dollar_volume(tickers: list[str], batch: int = 100, start: str = "2009-12-01", end: str = END
+                         ) -> pd.DataFrame:
+    """Monthly dollar volume: the sum of daily close x volume (both split-adjusted, so the product is in dollars)."""
+    import yfinance as yf
+
+    out = []
+    for i in range(0, len(tickers), batch):
+        chunk = tickers[i:i + batch]
+        data = with_retry(lambda chunk=chunk: yf.download(chunk, start=start, end=end, interval="1d",
+                                                          auto_adjust=False, actions=False, progress=False,
+                                                          threads=True))
+        if data is None or data.empty or "Volume" not in data:
+            continue
+        c, v = data["Close"], data["Volume"]
+        if isinstance(c, pd.Series):
+            c, v = c.to_frame(chunk[0]), v.to_frame(chunk[0])
+        dv = c.astype("float64") * v.astype("float64")
+        out.append(dv.groupby(dv.index.to_period("M")).sum(min_count=1))
+        print(f"  Yahoo volume: {min(i + batch, len(tickers))}/{len(tickers)} tickers")
+    if not out:
+        return pd.DataFrame()
+    f = pd.concat(out, axis=1)
+    f.index = f.index.to_timestamp("M")
+    return f.loc[:, ~f.columns.duplicated()]
+
+
+def add_liquidity(data: dict) -> dict:
+    """Monthly dollar volume for every ticker in some year's top 900 by size (the data check needs it; saved back)."""
+    if "dollar_vol" in data:
+        return data
+    syms = sorted(set().union(*(universe(data, y, top=900, checks=False).ticker
+                                for y in range(FIRST_RANK, LAST_RANK + 1))))
+    print(f"Yahoo daily volume for {len(syms):,} tickers ...")
+    dv = _yahoo_dollar_volume(syms)
+    empty = [t for t in syms if t not in dv.columns or dv[t].isna().all()]
+    if empty:
+        print(f"  no volume for {len(empty)}; asking again ...")
+        again = _yahoo_dollar_volume(empty, batch=20)
+        dv = pd.concat([dv.drop(columns=[t for t in again.columns if t in dv.columns]), again], axis=1)
+    data["dollar_vol"] = dv
+    CACHE.write_bytes(pickle.dumps(data))
+    return data
 
 
 def monthly(daily: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
@@ -164,22 +215,22 @@ def extend_history(data: dict, start: str = "2008-06-01", end: str = "2009-12-01
 
 
 def refetch_empty(data: dict) -> dict:
-    """Yahoo drops tickers silently, or returns only recent days, when it throttles: ask once more, in small batches,
-    for any with no prices from December 2009 to December 2025 (each ticker once; saved back). Tickers that are
-    really gone stay empty."""
+    """Yahoo drops tickers silently, or returns only recent days, in batch downloads: ask once more, ONE TICKER AT A
+    TIME (batches of 20 recovered none; MarketAxess came back whole on its own), for any with no prices from December
+    2009 to December 2025 (each ticker once; saved back). Tickers that are really gone stay empty."""
     m = data["monthly"]
-    tried = set(data.get("refetch_tried", []))
+    tried = set(data.get("refetch_single", []))
     empty = [t for t in m["adj"].columns if not t.startswith("^") and t not in tried
              and m["adj"][t].loc["2009-12-31":"2025-12-31"].isna().all()]
     if not empty:
         return data
     print(f"Yahoo returned no 2009-2025 prices for {len(empty)} tickers; asking again ...")
-    again = monthly(_yahoo_daily(empty, batch=20, start="2008-06-01"))
+    again = monthly(_yahoo_daily(empty, batch=1, start="2008-06-01"))
     got = [t for t in again["adj"].columns
            if t in m["adj"].columns and again["adj"][t].count() > m["adj"][t].count()]
     for k in m:
         m[k] = pd.concat([m[k].drop(columns=got), again[k][got]], axis=1).sort_index()
-    data["refetch_tried"] = sorted(tried | set(empty))
+    data["refetch_single"] = sorted(tried | set(empty))
     print(f"  more history for {len(got)} of {len(empty)}: {', '.join(got)}")
     CACHE.write_bytes(pickle.dumps(data))
     return data
@@ -209,9 +260,12 @@ def latest_float(floats: pd.DataFrame, y: int) -> pd.DataFrame:
     return f.sort_values("end").groupby("cik").tail(1).set_index("cik")
 
 
-def universe(data: dict, y: int, top: int = TOP, profitable_only: bool = False) -> pd.DataFrame:
-    """The year-end stand-in for the S&P 500: size, the year's total return and last year's profit per company."""
+def universe(data: dict, y: int, top: int = TOP, profitable_only: bool = False, checks: bool = True) -> pd.DataFrame:
+    """The year-end stand-in for the S&P 500: size, the year's total return and last year's profit per company.
+    With checks, companies failing the data checks (trading below LIQ_MIN of size, a price rise above MAX_RISE since
+    the float date) are left out; an unknown dollar volume is kept."""
     close, adj = data["monthly"]["close"], data["monthly"]["adj"]
+    dv = data.get("dollar_vol")
     ye, prev = year_end(y), year_end(y - 1)
     if ye not in close.index or prev not in close.index:
         raise ValueError(f"no prices for {y}")
@@ -225,10 +279,15 @@ def universe(data: dict, y: int, top: int = TOP, profitable_only: bool = False) 
         p_float = close[t].get(r.end.to_period("M").to_timestamp("M"), np.nan)
         if not all(np.isfinite(x) and x > 0 for x in (p_end, a0, a1, p_float)):
             continue
-        rows.append({"cik": int(cik), "ticker": t, "name": data["headers"][int(cik)]["name"],
-                     "size": float(r.val * p_end / p_float), "ret": float(a1 / a0 - 1),
-                     "profit": float(profit.get(cik, np.nan))})
+        size = float(r.val * p_end / p_float)
+        traded = dv[t].loc[f"{y}-01-01":f"{y}-12-31"].sum(min_count=1) if dv is not None and t in dv.columns \
+            else np.nan
+        rows.append({"cik": int(cik), "ticker": t, "name": data["headers"][int(cik)]["name"], "size": size,
+                     "ret": float(a1 / a0 - 1), "profit": float(profit.get(cik, np.nan)),
+                     "rise": float(p_end / p_float), "turnover": float(traded / size)})
     df = pd.DataFrame(rows).sort_values("size", ascending=False).drop_duplicates("ticker")
+    if checks:
+        df = df[(df.rise <= MAX_RISE) & ~(df.turnover < LIQ_MIN)]
     if profitable_only:
         df = df[~(df.profit <= 0)]                      # unknown counts as profitable
     return df.head(top).reset_index(drop=True)
@@ -360,6 +419,7 @@ def main() -> None:
     data = refetch_empty(extend_history(data))
     press = pd.read_csv(PRESS)
     data = add_press_prices(data, list(press.ticker) + list(ALTERNATIVES.values()))
+    data = add_liquidity(data)
     years = range(FIRST_RANK, LAST_RANK + 1)
     uni = {y: universe(data, y) for y in years}
     chk = {y: universe(data, y, profitable_only=True) for y in years}
@@ -406,11 +466,20 @@ def main() -> None:
                 for hy, r in b.iterrows())
     L += ["", f"The stand-in's #1 matches the press-reported #1 in {agree} of {len(b)} years.", "",
           "## Press list: the reported best S&P 500 stock, bought the next January", "",
-          "| Year | Reported best | Reported gain | Yahoo calendar-year return | Held | Held return | Equal-weight | SPY |",
-          "|---|---|---|---|---|---|---|---|"]
+          "| Year | Reported best | Reported gain | Yahoo calendar-year return | Held | Held return | Equal-weight | SPY | "
+          "Rank next year (100% = best) |", "|---|---|---|---|---|---|---|---|---|"]
+    m = data["monthly"]
+    press_rank = {}
     for hy, r in pb.iterrows():
+        vals = np.array([hold_return(m, t, hy - 1) for t in uni[hy - 1].ticker])
+        vals = vals[np.isfinite(vals)]
+        x = r.hold + 2 * COST
+        press_rank[hy] = float((vals < x).mean()) if np.isfinite(x) and len(vals) else np.nan
         L.append(f"| {hy - 1} | {r.ticker} ({r.company}) | {pct(r.reported)} | {pct(r.yahoo_cal)} | {hy} | "
-                 f"{pct(r.hold)} | {pct(b.ew.get(hy))} | {pct(b.spy.get(hy))} |")
+                 f"{pct(r.hold)} | {pct(b.ew.get(hy))} | {pct(b.spy.get(hy))} | {pct(press_rank[hy], False)} |")
+    pr_ = pd.Series(press_rank).dropna()
+    L += ["", f"The reported winner ranked on average at the {pr_.mean():.0%} mark of the 500 the next year (median "
+          f"{pr_.median():.0%}); it beat the median stock in {int((pr_ > 0.5).sum())} of {len(pr_)} years."]
     alt = ", ".join(f"{t} for {y}" for y, t in ALTERNATIVES.items())
     L += ["", f"Alternatives named in the notes ({alt}): held return per year "
           + ", ".join(f"{hy}: {pct(v)}" for hy, v in pa.hold.items() if hy - 1 in ALTERNATIVES) + ".", "",
@@ -425,7 +494,22 @@ def main() -> None:
             t = d.mean() / (d.std() / np.sqrt(len(d)))
             row += f" {pct(d.mean())} ({tval(t)}) | {int((d > 0).sum())}/{len(d)} |"
         L.append(row)
-    L += ["", "## Survivors-only check", "",
+    L += ["", "## Data checks (added after the first run)", "",
+          "Left out of the top 500 by the checks: trading under 10% of the estimated size in the year (mostly SEC "
+          "floats tagged 1,000x too big) or a 10-fold+ price rise since the float date (broken or spliced prices). "
+          "Biggest three by the (wrong) estimated size:", "",
+          "| Year | Trading check | Splice check | Biggest removed |", "|---|---|---|---|"]
+    for y in years:
+        raw = universe(data, y, top=TOP + 200, checks=False)
+        cut = raw[(raw["size"] >= uni[y]["size"].min())]
+        liq = cut[cut.turnover < LIQ_MIN]
+        rise = cut[cut.rise > MAX_RISE]
+        big = pd.concat([liq, rise]).drop_duplicates("ticker").nlargest(3, "size")
+        L.append(f"| {y} | {len(liq)} | {len(rise)} | "
+                 + ", ".join(f"{r.ticker} (${r['size'] / 1e9:,.0f}B, {r.ret:+.0%})" for _, r in big.iterrows()) + " |")
+    unknown = sum(int(uni[y].turnover.isna().sum()) for y in years)
+    L += ["", f"Members with no volume data (kept unchecked): {unknown} across the 16 years.", "",
+          "## Survivors-only check", "",
           "Of each year's 500 largest US 10-K filers by public float (before pricing), how many have no Yahoo price at "
           "that year-end (bought out, merged, bankrupt or re-registered under a new SEC number since):", "",
           "| Year | Missing |", "|---|---|"]
