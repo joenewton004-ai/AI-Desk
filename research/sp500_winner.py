@@ -164,19 +164,23 @@ def extend_history(data: dict, start: str = "2008-06-01", end: str = "2009-12-01
 
 
 def refetch_empty(data: dict) -> dict:
-    """Yahoo drops tickers silently when it throttles: ask once more, in small batches, for any that came back with no
-    prices at all (saved back). Tickers that are really gone stay empty."""
+    """Yahoo drops tickers silently, or returns only recent days, when it throttles: ask once more, in small batches,
+    for any with no prices from December 2009 to December 2025 (each ticker once; saved back). Tickers that are
+    really gone stay empty."""
     m = data["monthly"]
-    empty = [t for t in m["adj"].columns if not t.startswith("^") and m["adj"][t].loc["2009-12-31":].isna().all()]
-    if not empty or data.get("refetched"):
+    tried = set(data.get("refetch_tried", []))
+    empty = [t for t in m["adj"].columns if not t.startswith("^") and t not in tried
+             and m["adj"][t].loc["2009-12-31":"2025-12-31"].isna().all()]
+    if not empty:
         return data
-    print(f"Yahoo returned nothing for {len(empty)} tickers; asking again ...")
+    print(f"Yahoo returned no 2009-2025 prices for {len(empty)} tickers; asking again ...")
     again = monthly(_yahoo_daily(empty, batch=20, start="2008-06-01"))
-    got = [t for t in again["adj"].columns if again["adj"][t].notna().any()]
+    got = [t for t in again["adj"].columns
+           if t in m["adj"].columns and again["adj"][t].count() > m["adj"][t].count()]
     for k in m:
         m[k] = pd.concat([m[k].drop(columns=got), again[k][got]], axis=1).sort_index()
-    data["refetched"] = got
-    print(f"  got {len(got)} of {len(empty)}")
+    data["refetch_tried"] = sorted(tried | set(empty))
+    print(f"  more history for {len(got)} of {len(empty)}: {', '.join(got)}")
     CACHE.write_bytes(pickle.dumps(data))
     return data
 
@@ -277,6 +281,8 @@ def books(data: dict, years=range(FIRST_RANK, LAST_RANK + 1), months: int = 12, 
 
 
 def stats(r: pd.Series, spy: pd.Series, ew: pd.Series, rf: pd.Series) -> dict:
+    ok = r.notna() & spy.reindex(r.index).notna() & ew.reindex(r.index).notna()
+    r, spy, ew, rf = r[ok], spy.reindex(r.index)[ok], ew.reindex(r.index)[ok], rf.reindex(r.index)[ok]
     n = len(r)
     d = r - ew
     out = {"n": n, "mean": r.mean(), "median": r.median(), "cagr": float(np.prod(1 + r) ** (1 / n) - 1),
