@@ -1,6 +1,6 @@
 year,ticker,company,reported_return,source,source_date,url,note
 2010,NFLX,Netflix,2.27,CNBC,2010-12-30,https://www.cnbc.com/2010/12/30/The-Best-Investments-of-2010.html?slide=3,F5 Networks second (+152%)
-2011,CTRA,Cabot Oil & Gas (COG; Coterra since its 2021 merger with Cimarex),1.01,AP via Salon,2011-12-30,https://www.salon.com/2011/12/30/a_look_at_stock_market_highs_and_lows_in_2011,Yahoo keeps Cabot's history under CTRA
+2011,CTRA,Cabot Oil & Gas (COG; Coterra since its 2021 merger with Cimarex),1.01,AP via Salon,2011-12-30,https://www.salon.com/2011/12/30/a_look_at_stock_market_highs_and_lows_in_2011,Coterra merged into Devon on 2026-05-07 (0.70 DVN a share); Yahoo no longer has CTRA or COG prices and Alpaca's start in 2016; so its 2012 return can't be measured
 2012,PHM,PulteGroup,1.88,ThinkAdvisor,2012-12-14,https://thinkadvisor.com/2012/12/14/sp-500s-biggest-winners-in-2012,measured to 2012-12-10; no full-year source found
 2013,NFLX,Netflix,2.98,Motley Fool,2014-01-21,https://www.fool.com/investing/general/2014/01/21/the-best-stock-of-2013-still-has-room-to-run.aspx,
 2014,LUV,Southwest Airlines,1.25,Reuters via Fortune,2014-12-31,https://fortune.com/2014/12/31/stocks-another-solid-year,

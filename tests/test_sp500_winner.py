@@ -63,14 +63,19 @@ def test_universe_sizes_ranks_and_profit_rule():
     assert sw.missing_count(d, 2010, top=5) == 1
 
 
-def test_data_checks_drop_wrong_floats_and_splices():
+def test_data_checks_rescale_wrong_floats_and_drop_splices():
     d = _data()
-    # a year's trading: AAA $12B vs an estimated $20B, BBB $1B vs $15B (under 10%: a float tagged too big), CCC $12B
+    # a year's trading: AAA $12B vs an estimated $20B, BBB $1B vs $15B (under 10%: a float tagged 1,000x too big),
+    # CCC $12B vs $7.5B
     d["dollar_vol"] = pd.DataFrame({"AAA": 1e9, "BBB": 1e9 / 12, "CCC": 1e9}, index=ME)
-    assert list(sw.universe(d, 2010, top=3).ticker) == ["AAA", "CCC"]
+    u = sw.universe(d, 2010, top=3)
+    assert list(u.ticker) == ["AAA", "CCC", "BBB"]
+    assert np.isclose(u.set_index("ticker").at["BBB", "size"], 15e6) and u.set_index("ticker").at["BBB", "rescaled"] == 1
     assert list(sw.universe(d, 2010, top=3, checks=False).ticker) == ["AAA", "BBB", "CCC"]
+    d["dollar_vol"]["BBB"] = 1e9 / 12e3                         # 1,000,000x too big: divided twice
+    assert np.isclose(sw.universe(d, 2010, top=3).set_index("ticker").at["BBB", "size"], 15e3)
     d["monthly"]["close"].loc["2010-06-30", "CCC"] = 1.0       # 15-fold since the float date: a spliced series
-    assert list(sw.universe(d, 2010, top=3).ticker) == ["AAA"]
+    assert list(sw.universe(d, 2010, top=3).ticker) == ["AAA", "BBB"]
 
 
 def test_hold_return_buys_the_january_open():

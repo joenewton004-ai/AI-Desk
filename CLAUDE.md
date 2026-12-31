@@ -179,6 +179,13 @@ changes plainly and be honest about whether a strategy has a real edge.
   a POINT-IN-TIME baseline (`clean_base(pit=True)`): dropping whole event days drops the comparison trades that were
   about to crash (hindsight; it showed a false slide, t -6.3). Sales need >= $0.01 premium after costs
   (`option_drops.MIN_PREM`). Research-only (`option_drops_intraday`).
+- Buying last year's best S&P 500 stock each January (press-reported winners with dated sources in
+  research/sp500_winners.csv + a stand-in index = the 500 largest US companies by SEC public float; data in
+  data/backtest/sp500_winner.pkl): `python research/sp500_winner.py` -> `research/SP500_WINNER.md`. The pre-set #1
+  pick fails (-2.3%/yr vs SPY +13.3%); the real winners +39.8%/yr but -3.1%/yr in 2011-18 and +93% in 2019-26.
+  SEC floats are sometimes tagged 1,000x too big: sized by trading volume (`LIQ_MIN`); Yahoo gaps filled from Alpaca
+  (2016+). No historical S&P 500 membership list here (adding fja05680/sp500 was refused - don't fetch it another
+  way). Survivors-only: say so. Research-only (`sp500_winner`).
 - Candle patterns on 10 years of Alpaca minute bars (SPY, NVDA; engulfing, hammer/star, inside bar, opening-range breakout,
   intraday momentum): `python research/candles.py` -> `research/CANDLES.md`. No edge; NVDA's ORB (t 3.2) fails on QQQ + the
   10 largest companies of 2016 (hindsight). Research-only. Minute bars: `python research/alpaca_bars.py SYM ...` (Alpaca SIP

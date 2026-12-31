@@ -463,6 +463,25 @@ RESEARCH_METHODS = {
                    "already dear). Hindsight names; causes from news sites.",
         "docs": ["research/SPIKE_CAUSES.md", "research/output/spike_causes.md", "research/spike_catalysts.csv"],
     },
+    "sp500_winner": {
+        "description": "Each January, buy last calendar year's best-performing S&P 500 stock (first January open, held "
+                       "12 months, 0.05% costs each way): the press-reported winner per year (research/sp500_winners.csv, "
+                       "one dated source each) and a stand-in index (the 500 largest US companies by SEC public float, "
+                       "priced to each December), vs SPY and the equal-weight 500.",
+        "parameters": {"rank": "total return over the calendar year", "hold_months": 12, "years": "ranked 2010-2025, "
+                       "held 2011-2026", "pass_rule": "pre-registered on the stand-in #1: excess vs equal-weight > 0 "
+                       "with t >= 2, > 0 in both halves (2011-18 | 2019-26), compound return above SPY's",
+                       "data_checks": "added after the first run (pass rule unchanged): floats with trading < 10% of "
+                       "size divided by 1,000 (SEC tagging errors); 10x+ price rise since the float date dropped; Yahoo gaps "
+                       "filled from Alpaca daily bars (2016+)"},
+        "status": "tested: no edge for the #1 pick (research-only)",
+        "summary": "Stand-in #1: -2.3%/yr vs SPY +13.3% (t 0.2; AMC -85% in 2022), lost money in 7 of 16 years. "
+                   "Press-reported winners: +39.8%/yr, but -3.1%/yr in 2011-18 (beat SPY 2 of 7) and +93%/yr in "
+                   "2019-26 (AMD, Nvidia, Palantir, SanDisk) - fails both halves. Top 10 of the stand-in +24.3%/yr "
+                   "(t 2.0, both halves positive) is the momentum effect, not the pre-set test, and weak among "
+                   "profitable companies. Survivors-only; Cabot (2011's winner) has no prices.",
+        "docs": ["research/SP500_WINNER.md", "research/output/sp500_winner.md", "research/sp500_winners.csv"],
+    },
     "option_drops_intraday": {
         "description": "The same 8,921 weekly options on 1-minute Alpaca bars (~16M): buying (bounce) or selling (keeps "
                        "falling) the first minute 9:45am-3pm an option is 50%+ below yesterday's closing price (3:30-4pm "

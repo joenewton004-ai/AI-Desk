@@ -14,12 +14,15 @@ UNIVERSE at the last close of year Y (Y = 2010 ... 2025), fixed before running:
   - needs prices at the last close of Y-1 and of Y (a full year's return). Funds and trusts (SIC 6221/6189/6722/6726,
     ETF-style names) and partnerships (names ending L.P./LP) are left out, as the index leaves them out.
   - SURVIVORS ONLY: prices come from Yahoo under today's tickers, so companies bought out or bankrupt since then are
-    missing (counted per year in the report).
+    missing (counted per year in the report). Yahoo has also lost some listed companies' history (e.g. Roku):
+    Alpaca's daily bars fill those from 2016 (alpaca_fill, added after the first runs).
   DATA CHECKS (added after the first run, which picked companies with SEC reporting errors - e.g. MGT Capital's 2017
     float tagged as $47.6 billion instead of ~$47.6 million - and a bankruptcy price splice; the pass rule is unchanged):
-    a year's dollar volume must be at least 10% of the estimated size (S&P asks 75% of new members; a float inflated
-    1,000x fails by far), and the price may not have risen more than 10-fold from the float date to the year-end (the
-    float can't size it - e.g. Oasis/Chord Energy's old and new shares joined across its 2020 bankruptcy).
+    a year's dollar volume below 10% of the estimated size means the float was tagged 1,000x (or 1,000,000x - e.g.
+    Qualcomm, Newmont) too big: the size is divided by 1,000 (at most twice) until the trading fits (S&P asks 75% of
+    new members; real companies are far above 10%); and the price may not have risen more than 10-fold from the float
+    date to the year-end (the float can't size it - e.g. Oasis/Chord Energy's old and new shares joined across its 2020
+    bankruptcy).
   CHECK universe (S&P's profit rule for new members): the same, only companies whose last fiscal year reported by then
     (SEC frames CY{Y-1}: NetIncomeLoss, else ProfitLoss) made money; unknown counts as profitable.
 RULE: rank by total return over year Y (last close of Y-1 -> last close of Y, dividends included); buy the #1 at the
@@ -56,6 +59,7 @@ OUT = ROOT / "research" / "output" / "sp500_winner.md"
 PRESS = ROOT / "research" / "sp500_winners.csv"
 FIRST_RANK, LAST_RANK = 2010, 2025          # ranking years; held the year after
 END = "2026-12-31"                          # Yahoo's end is exclusive: the last bar is 2026-12-30
+ALPACA_END = "2026-12-30T21:00:00Z"         # the same last bar (Alpaca refuses recent SIP data on the free plan)
 TOP = 500
 MIN_FLOAT = 1e9                             # candidates: a $1B+ public float at some point (the 500th is far bigger)
 COST, COST_HI = 0.0005, 0.0020
@@ -236,6 +240,62 @@ def refetch_empty(data: dict) -> dict:
     return data
 
 
+def alpaca_fill(data: dict) -> dict:
+    """Tickers Yahoo still has no 2016-2025 history for (e.g. Roku, MarketAxess): Alpaca's daily bars (SIP, from 2016;
+    split-adjusted open/close/volume, split+dividend-adjusted close) fill the gaps only - Yahoo's numbers win where
+    both exist. Each ticker is asked once (saved back). Years before 2016 stay missing for them."""
+    m = data["monthly"]
+    tried = set(data.get("alpaca_filled", []))
+    todo = [t for t in m["adj"].columns if not t.startswith("^") and t not in tried
+            and m["adj"][t].loc["2016-01-31":"2025-12-31"].isna().all()]
+    if not todo:
+        return data
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import option_spikes as osp
+
+    s = osp._session()
+
+    def bars(t: str, adjustment: str) -> pd.DataFrame:
+        rows, tok = [], None
+        while True:
+            q = {"symbols": t, "timeframe": "1Day", "start": "2015-12-01", "end": ALPACA_END,
+                 "adjustment": adjustment, "feed": "sip", "limit": 10000}
+            if tok:
+                q["page_token"] = tok
+            j = osp._get(s, f"{osp.DATA}/v2/stocks/bars", q)
+            rows += (j.get("bars") or {}).get(t, [])
+            tok = j.get("next_page_token")
+            if not tok:
+                break
+        if not rows:
+            return pd.DataFrame()
+        df = pd.DataFrame(rows)
+        df.index = pd.to_datetime(df.t).dt.tz_convert("America/New_York").dt.tz_localize(None).dt.normalize()
+        return df[["o", "c", "v"]].astype(float)
+
+    print(f"Alpaca daily bars for {len(todo)} tickers Yahoo has no history for ...")
+    daily, dvol, got = {"open": {}, "close": {}, "adj": {}}, {}, []
+    for t in todo:
+        sp, al = bars(t, "split"), bars(t, "all")
+        if sp.empty or al.empty:
+            continue
+        daily["open"][t], daily["close"][t], daily["adj"][t] = sp.o, sp.c, al.c.reindex(sp.index)
+        dvol[t] = sp.c * sp.v
+        got.append(t)
+    if got:
+        mo = monthly({k: pd.DataFrame(v) for k, v in daily.items()})
+        for k in m:
+            m[k] = m[k].combine_first(mo[k]) if k in mo else m[k]
+        dv = pd.DataFrame(dvol)
+        dv = dv.groupby(dv.index.to_period("M")).sum(min_count=1)
+        dv.index = dv.index.to_timestamp("M")
+        data["dollar_vol"] = data["dollar_vol"].combine_first(dv) if "dollar_vol" in data else dv
+    data["alpaca_filled"] = sorted(tried | set(todo))
+    print(f"  Alpaca history for {len(got)} of {len(todo)}: {', '.join(got)}")
+    CACHE.write_bytes(pickle.dumps(data))
+    return data
+
+
 def add_press_prices(data: dict, symbols: list[str]) -> dict:
     """Prices for press-list tickers that aren't in the cache yet (saved back)."""
     have = set(data["monthly"]["adj"].columns)
@@ -262,8 +322,10 @@ def latest_float(floats: pd.DataFrame, y: int) -> pd.DataFrame:
 
 def universe(data: dict, y: int, top: int = TOP, profitable_only: bool = False, checks: bool = True) -> pd.DataFrame:
     """The year-end stand-in for the S&P 500: size, the year's total return and last year's profit per company.
-    With checks, companies failing the data checks (trading below LIQ_MIN of size, a price rise above MAX_RISE since
-    the float date) are left out; an unknown dollar volume is kept."""
+    With checks, a size whose year's trading is below LIQ_MIN of it is divided by 1,000 (at most twice: an SEC float
+    tagged in the wrong unit) and companies whose price rose more than MAX_RISE since the float date are left out; an
+    unknown dollar volume is kept. Floats tagged 1,000x too SMALL (e.g. GE 2011) aren't corrected: genuinely heavy
+    trading (Carvana 2022) looks the same, and none of them would have made a year's top 10."""
     close, adj = data["monthly"]["close"], data["monthly"]["adj"]
     dv = data.get("dollar_vol")
     ye, prev = year_end(y), year_end(y - 1)
@@ -285,9 +347,16 @@ def universe(data: dict, y: int, top: int = TOP, profitable_only: bool = False, 
         rows.append({"cik": int(cik), "ticker": t, "name": data["headers"][int(cik)]["name"], "size": size,
                      "ret": float(a1 / a0 - 1), "profit": float(profit.get(cik, np.nan)),
                      "rise": float(p_end / p_float), "turnover": float(traded / size)})
-    df = pd.DataFrame(rows).sort_values("size", ascending=False).drop_duplicates("ticker")
+    df = pd.DataFrame(rows)
+    df["rescaled"] = 0
     if checks:
+        for _ in range(2):                              # floats tagged 1,000x or 1,000,000x too big
+            bad = df.turnover < LIQ_MIN
+            df.loc[bad, "size"] /= 1000
+            df.loc[bad, "turnover"] *= 1000
+            df.loc[bad, "rescaled"] += 1
         df = df[(df.rise <= MAX_RISE) & ~(df.turnover < LIQ_MIN)]
+    df = df.sort_values("size", ascending=False).drop_duplicates("ticker")
     if profitable_only:
         df = df[~(df.profit <= 0)]                      # unknown counts as profitable
     return df.head(top).reset_index(drop=True)
@@ -419,7 +488,7 @@ def main() -> None:
     data = refetch_empty(extend_history(data))
     press = pd.read_csv(PRESS)
     data = add_press_prices(data, list(press.ticker) + list(ALTERNATIVES.values()))
-    data = add_liquidity(data)
+    data = alpaca_fill(add_liquidity(data))
     years = range(FIRST_RANK, LAST_RANK + 1)
     uni = {y: universe(data, y) for y in years}
     chk = {y: universe(data, y, profitable_only=True) for y in years}
@@ -431,6 +500,8 @@ def main() -> None:
           "Top 50 (context, not pre-registered)": stats(b.top50, b.spy, b.ew, b.rf),
           "#1 at 0.20% costs": stats(b.top1_hi, b.spy, b.ew, b.rf),
           "#1, profit-rule universe": stats(bc.top1, bc.spy, bc.ew, bc.rf),
+          "Top 5, profit-rule universe": stats(bc.top5, bc.spy, bc.ew, bc.rf),
+          "Top 10, profit-rule universe": stats(bc.top10, bc.spy, bc.ew, bc.rf),
           "Press list (reported #1)": stats(pb.hold, b.spy, b.ew, b.rf),
           "Press list, alternatives": stats(pa.hold, b.spy, b.ew, b.rf),
           "Equal-weight universe": stats(b.ew, b.spy, b.ew, b.rf), "SPY": stats(b.spy, b.spy, b.ew, b.rf)}
@@ -495,18 +566,17 @@ def main() -> None:
             row += f" {pct(d.mean())} ({tval(t)}) | {int((d > 0).sum())}/{len(d)} |"
         L.append(row)
     L += ["", "## Data checks (added after the first run)", "",
-          "Left out of the top 500 by the checks: trading under 10% of the estimated size in the year (mostly SEC "
-          "floats tagged 1,000x too big) or a 10-fold+ price rise since the float date (broken or spliced prices). "
-          "Biggest three by the (wrong) estimated size:", "",
-          "| Year | Trading check | Splice check | Biggest removed |", "|---|---|---|---|"]
+          "SEC floats tagged 1,000x or 1,000,000x too big (a year's trading under 10% of the estimated size) are divided "
+          "by 1,000 until the trading fits; a 10-fold+ price rise since the float date (broken or spliced prices) is "
+          "left out. Members of the final 500 that were rescaled, and what the splice check removed:", "",
+          "| Year | Rescaled members | Examples | Removed by the splice check |", "|---|---|---|---|"]
     for y in years:
-        raw = universe(data, y, top=TOP + 200, checks=False)
-        cut = raw[(raw["size"] >= uni[y]["size"].min())]
-        liq = cut[cut.turnover < LIQ_MIN]
-        rise = cut[cut.rise > MAX_RISE]
-        big = pd.concat([liq, rise]).drop_duplicates("ticker").nlargest(3, "size")
-        L.append(f"| {y} | {len(liq)} | {len(rise)} | "
-                 + ", ".join(f"{r.ticker} (${r['size'] / 1e9:,.0f}B, {r.ret:+.0%})" for _, r in big.iterrows()) + " |")
+        raw = universe(data, y, top=TOP + 300, checks=False)
+        resc = uni[y][uni[y].rescaled > 0]
+        spliced = raw[(raw.rise > MAX_RISE) & (raw["size"] >= uni[y]["size"].min())]
+        L.append(f"| {y} | {len(resc)} | " + ", ".join(f"{t} (x{1000 ** k:,})" for t, k in
+                                                       zip(resc.ticker[:4], resc.rescaled[:4])) + " | "
+                 + (", ".join(f"{r.ticker} ({r.ret:+.0%} that year)" for _, r in spliced.iterrows()) or "-") + " |")
     unknown = sum(int(uni[y].turnover.isna().sum()) for y in years)
     L += ["", f"Members with no volume data (kept unchecked): {unknown} across the 16 years.", "",
           "## Survivors-only check", "",
