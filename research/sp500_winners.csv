@@ -1,0 +1,17 @@
+year,ticker,company,reported_return,source,source_date,url,note
+2010,NFLX,Netflix,2.27,CNBC,2010-12-30,https://www.cnbc.com/2010/12/30/The-Best-Investments-of-2010.html?slide=3,F5 Networks second (+152%)
+2011,CTRA,Cabot Oil & Gas (COG; Coterra since its 2021 merger with Cimarex),1.01,AP via Salon,2011-12-30,https://www.salon.com/2011/12/30/a_look_at_stock_market_highs_and_lows_in_2011,Yahoo keeps Cabot's history under CTRA
+2012,PHM,PulteGroup,1.88,ThinkAdvisor,2012-12-14,https://thinkadvisor.com/2012/12/14/sp-500s-biggest-winners-in-2012,measured to 2012-12-10; no full-year source found
+2013,NFLX,Netflix,2.98,Motley Fool,2014-01-21,https://www.fool.com/investing/general/2014/01/21/the-best-stock-of-2013-still-has-room-to-run.aspx,
+2014,LUV,Southwest Airlines,1.25,Reuters via Fortune,2014-12-31,https://fortune.com/2014/12/31/stocks-another-solid-year,
+2015,NFLX,Netflix,1.34,Motley Fool,2016-01-14,https://www.fool.com/investing/general/2016/01/14/the-10-best-stocks-in-the-sp-500-in-2015.aspx,
+2016,NVDA,Nvidia,2.24,Reuters via Salon,2016-12-31,https://www.salon.com/2016/12/31/wall-street-in-2016-the-best-and-worst-sp-500-stock-performers-for-2016,
+2017,ALGN,Align Technology,1.31,Motley Fool,2017-12-28,https://www.fool.com/investing/2017/12/28/the-25-top-performing-sp-500-stocks-of-2017.aspx,near tie: NRG Energy (NRG) was named by other sources
+2018,AMD,Advanced Micro Devices,0.80,MarketWatch via Tom's Hardware,2019-01-02,"https://www.tomshardware.com/news/amd-best-stock-2018,38308.html",
+2019,AMD,Advanced Micro Devices,1.48,Business Insider via AOL,2019-12-30,https://www.aol.com/finance/2019-12-30-these-are-the-11-best-performing-sandp-500-stocks-of-2019-23890057.html,top of the list cut off in search results; Benzinga (Dec 20) also had AMD first
+2020,TSLA,Tesla,7.43,Kiplinger,2021-01,https://www.kiplinger.com/investing/stocks/602021/the-best-and-worst-sp-500-stocks-from-2020,joined the index on 2020-12-21; without it Etsy (ETSY) +302%
+2021,DVN,Devon Energy,1.78,Reuters via Investing.com,2021-12-30,https://www.investing.com/news/stock-market-news/energy-leads-sp-500s-2021-winners-gambling-gaming-and-payments-among-losers-2727865,
+2022,OXY,Occidental Petroleum,1.19,S&P Global Market Intelligence,2023-01,https://www.spglobal.com/market-intelligence/en/news-insights/articles/2023/1/s-p-500-logs-its-worst-annual-performance-since-2008-73687583,
+2023,NVDA,Nvidia,2.39,Motley Fool,2024-01-02,https://www.fool.com/investing/2024/01/02/its-official-these-2-best-performing-stocks-2023,
+2024,PLTR,Palantir,3.40,Barchart,2025-01,https://www.barchart.com/story/news/30514024/these-were-the-5-top-performing-stocks-in-the-sp-500-in-2024,joined the index in September 2024
+2025,SNDK,SanDisk,5.67,Motley Fool,2025-12-24,https://www.fool.com/investing/2025/12/24/whats-the-best-performing-sp-500-stock-in-2025,spun off from Western Digital in February 2025 (no full-year return) and added in November; best full-year: Western Digital (WDC) +282%
