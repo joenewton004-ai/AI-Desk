@@ -182,7 +182,9 @@ changes plainly and be honest about whether a strategy has a real edge.
 - Buying last year's best S&P 500 stock each January (press-reported winners with dated sources in
   research/sp500_winners.csv + a stand-in index = the 500 largest US companies by SEC public float; data in
   data/backtest/sp500_winner.pkl): `python research/sp500_winner.py` -> `research/SP500_WINNER.md`. The pre-set #1
-  pick fails (-2.3%/yr vs SPY +13.3%); the real winners +39.3%/yr but +0.7%/yr in 2011-18 and +93% in 2019-26.
+  pick fails (-2.3%/yr vs SPY +13.2%); the real winners +39.1%/yr but +0.7%/yr in 2011-18 and +92% in 2019-26.
+  Top 5/top 10 baskets +26.9%/+24.2% a year but Sharpe 0.75/0.78 vs SPY 0.89 (worst falls -53%/-40% in GBP); not
+  pre-set. The 2026 ranking's S&P 500 membership was checked by hand (`NOT_IN_SP500_2026`, `JOINED_SP500_2026`).
   SEC floats are sometimes tagged 1,000x too big: sized by trading volume (`LIQ_MIN`); Yahoo gaps filled from Alpaca
   (2016+). No historical S&P 500 membership list here (adding fja05680/sp500 was refused - don't fetch it another
   way). Survivors-only: say so. Research-only (`sp500_winner`).

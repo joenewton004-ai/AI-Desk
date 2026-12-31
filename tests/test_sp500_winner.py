@@ -139,3 +139,22 @@ def test_reported_hold_fills_only_missing_prices():
     d = _data()
     pb = sw.press_book(d)                                     # no CTRA prices in the synthetic data
     assert pb.loc[y + 1, "source"] == "10-K" and np.isclose(pb.loc[y + 1, "hold"], v - 2 * sw.COST)
+
+
+def test_basket_path_matches_the_yearly_books_and_marks_months():
+    d = _data()
+    p = sw.basket_path(d, {2011: ["AAA"]})                    # bought at 21.0 (January open), adj 22.8 in December
+    hold = sw.hold_return(d["monthly"], "AAA", 2010)
+    assert np.isclose(p[pd.Timestamp("2010-12-31")], 10_000)
+    assert np.isclose(p[pd.Timestamp("2011-12-31")], 10_000 * (1 + hold - 2 * sw.COST))   # = books()' year-end
+    # March: adj 21.0 x 0.95 vs 20.0 x 0.95 at the end of 2010, bought at the 21.0 open after the 20.0 close -> flat,
+    # less the buy's cost
+    assert np.isclose(p[pd.Timestamp("2011-03-31")], 10_000 * (21.0 * 0.95 / (20.0 * 0.95) * 20.0 / 21.0) * (1 - sw.COST))
+    two = sw.basket_path(d, {2011: ["AAA", "CCC", "MISSING"]})        # equal weight; a ticker without prices is skipped
+    h2 = (hold + sw.hold_return(d["monthly"], "CCC", 2010)) / 2
+    assert np.isclose(two[pd.Timestamp("2011-12-31")], 10_000 * (1 + h2 - 2 * sw.COST))
+    held = sw.basket_path(d, {2011: ["AAA"]}, cost=0.0)              # a benchmark that is simply held: no costs
+    assert np.isclose(held[pd.Timestamp("2011-12-31")], 10_000 * (1 + hold))
+    rep = sw.basket_path(d, {2011: ["GONE"]}, reported={2011: 0.30})  # known only from a filing: flat, then the return
+    assert np.isclose(rep[pd.Timestamp("2011-06-30")], 10_000 * (1 - sw.COST))
+    assert np.isclose(rep[pd.Timestamp("2011-12-31")], 10_000 * (1.30 - 2 * sw.COST))

@@ -26,7 +26,7 @@ UNIVERSE at the last close of year Y (Y = 2010 ... 2025), fixed before running:
   CHECK universe (S&P's profit rule for new members): the same, only companies whose last fiscal year reported by then
     (SEC frames CY{Y-1}: NetIncomeLoss, else ProfitLoss) made money; unknown counts as profitable.
 RULE: rank by total return over year Y (last close of Y-1 -> last close of Y, dividends included); buy the #1 at the
-  first open of January Y+1; hold to the last close of December Y+1 (2026: to 2026-12-30, the last full trading day);
+  first open of January Y+1; hold to the last close of December Y+1 (2026: to the 2026-12-31 close);
   repeat. Costs 0.05% each way (also 0.20%).
   Descriptive: top 5 and top 10 (equal weight); holding only January, 3 or 6 months; the check universe; the press list.
 BENCHMARKS: SPY (total return, same dates) and the equal-weight universe (same survivors bias - the fair comparison).
@@ -58,8 +58,13 @@ CACHE = ROOT / "data" / "backtest" / "sp500_winner.pkl"
 OUT = ROOT / "research" / "output" / "sp500_winner.md"
 PRESS = ROOT / "research" / "sp500_winners.csv"
 FIRST_RANK, LAST_RANK = 2010, 2025          # ranking years; held the year after
-END = "2026-12-31"                          # Yahoo's end is exclusive: the last bar is 2026-12-30
+END = "2026-12-31"                          # Yahoo's end is exclusive: the downloads' last bar is 2026-12-30
 ALPACA_END = "2026-12-30T21:00:00Z"         # the same last bar (Alpaca refuses recent SIP data on the free plan)
+LAST_BAR = "2026-12-31"                     # the year's final close, added afterwards by finish_year()
+# S&P 500 membership of the names near the top of the 2026 ranking, checked 2026-12-31 against S&P Dow Jones Indices
+# announcements (press.spglobal.com) - the stand-in isn't the index. Only these were checked.
+NOT_IN_SP500_2026 = {"GKOS": "moved up to the S&P MidCap 400, not the S&P 500 (S&P DJI, 2026-10-30)"}
+JOINED_SP500_2026 = {"BE": "2026-09-21", "OKTA": "2026-11-04", "SN": "2026-12-02"}
 TOP = 500
 MIN_FLOAT = 1e9                             # candidates: a $1B+ public float at some point (the 500th is far bigger)
 COST, COST_HI = 0.0005, 0.0020
@@ -309,6 +314,80 @@ def add_fx(data: dict) -> dict:
     return data
 
 
+def finish_year(data: dict) -> dict:
+    """The downloads end at the 2026-12-30 close (they ran while the market was open on the 31st). After the final
+    close, carry each ticker's December 2026 value to it with that day's own price ratio from one fresh download (so a
+    dividend or split adjustment made since can't leak in), add the day's dollar volume and the GBP/USD close
+    (saved back; runs once)."""
+    if data.get("last_bar") == LAST_BAR:
+        return data
+    import yfinance as yf
+
+    m, me = data["monthly"], pd.Timestamp("2026-12-31")
+    for k in ("close", "adj"):
+        m[k] = m[k].astype("float64")                   # Yahoo's float32 columns can't take the new values in place
+    d0, d1 = pd.Timestamp("2026-12-30"), pd.Timestamp(LAST_BAR)
+    todo = [t for t in m["close"].columns if not t.startswith("^") and np.isfinite(m["close"][t].get(me, np.nan))]
+    done = set()
+
+    def apply(t, c, a, v):
+        if not all(x in c.index and x in a.index for x in (d0, d1)):
+            return
+        rc, ra = c[d1] / c[d0], a[d1] / a[d0]
+        if not (np.isfinite(rc) and np.isfinite(ra) and rc > 0 and ra > 0):
+            return
+        m["close"].at[me, t] *= rc
+        m["adj"].at[me, t] *= ra
+        dv = data.get("dollar_vol")
+        if dv is not None and t in dv.columns and d1 in v.index and np.isfinite(v[d1]):
+            dv.at[me, t] = np.nansum([dv[t].get(me, np.nan), c[d1] * v[d1]])
+        done.add(t)
+
+    print(f"Final close {LAST_BAR} for {len(todo):,} tickers ...")
+    for i in range(0, len(todo), 100):
+        chunk = todo[i:i + 100]
+        df = with_retry(lambda chunk=chunk: yf.download(chunk, start="2026-12-29", end="2027-01-01", interval="1d",
+                                                         auto_adjust=False, actions=False, progress=False,
+                                                         threads=True))
+        if df is None or df.empty:
+            continue
+        c, a, v = df["Close"], df["Adj Close"], df["Volume"]
+        if isinstance(c, pd.Series):
+            c, a, v = c.to_frame(chunk[0]), a.to_frame(chunk[0]), v.to_frame(chunk[0])
+        for t in chunk:
+            if t in c.columns:
+                apply(t, c[t].dropna(), a[t].dropna(), v[t].dropna())
+    rest = [t for t in todo if t not in done and t in set(data.get("alpaca_filled", []))]
+    if rest:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import option_spikes as osp
+
+        sess = osp._session()
+        for t in rest:
+            got = {}
+            for adj in ("split", "all"):
+                j = osp._get(sess, f"{osp.DATA}/v2/stocks/bars", {"symbols": t, "timeframe": "1Day",
+                             "start": "2026-12-29", "end": "2026-12-31T21:30:00Z", "adjustment": adj, "feed": "sip"})
+                rows = (j.get("bars") or {}).get(t, [])
+                if rows:
+                    df = pd.DataFrame(rows)
+                    df.index = pd.to_datetime(df.t).dt.tz_convert("America/New_York").dt.tz_localize(None).dt.normalize()
+                    got[adj] = df
+            if len(got) == 2:
+                apply(t, got["split"].c.astype(float), got["all"].c.astype(float), got["split"].v.astype(float))
+    fx = with_retry(lambda: yf.download("GBPUSD=X", start="2026-12-28", end="2027-01-01", interval="1d",
+                                        auto_adjust=False, actions=False, progress=False))
+    if fx is not None and not fx.empty and "gbpusd" in data:
+        f = fx["Close"].squeeze().dropna().astype(float)
+        if d1 in f.index:
+            data["gbpusd"] = pd.concat([data["gbpusd"][data["gbpusd"].index < d1], f[f.index == d1]])
+    missed = [t for t in todo if t not in done]
+    print(f"  moved {len(done):,} to the final close; {len(missed)} without a {LAST_BAR} bar (kept at their last)")
+    data["last_bar"] = LAST_BAR
+    CACHE.write_bytes(pickle.dumps(data))
+    return data
+
+
 def gbp_path(hold: pd.Series, fx: pd.Series, start: float = 10_000.0) -> pd.Series:
     """Pounds at each year-end for a UK investor: changed into dollars at the last GBP/USD close before the first
     buy, kept in dollars, valued in pounds at each year-end's rate. A year with no return counts as 0% (cash)."""
@@ -319,6 +398,48 @@ def gbp_path(hold: pd.Series, fx: pd.Series, start: float = 10_000.0) -> pd.Seri
     for y, g in usd.items():
         out[int(y)] = start * float(g) * fx0 / float(fx.loc[:f"{int(y)}-12-31"].iloc[-1])
     return pd.Series(out)
+
+
+def basket_path(data: dict, picks: dict[int, list[str]], fx: pd.Series | None = None, start: float = 10_000.0,
+                reported: dict[int, float] | None = None, cost: float = COST) -> pd.Series:
+    """Month-end values of a basket re-picked each January: equal weight at the first January open, held (not
+    rebalanced) to the last December close, sold and re-bought. Year-ends match books() exactly: 1 + the picks'
+    average return - 2 x costs (the buy's cost shows during the year). A pick that stops trading keeps its last
+    price. `reported` = hold years known only from a filing (Cabot 2012): flat, then that return in December. With
+    fx, valued in pounds (changed into dollars once, before the first buy). cost=0 for a benchmark that is simply held
+    (SPY, the universe's average), as in books()."""
+    m = data["monthly"]
+    first = min(picks)
+    out, value = {pd.Timestamp(f"{first - 1}-12-31"): start}, start
+    for hy in sorted(picks):
+        y, months = hy - 1, pd.date_range(f"{hy}-01-31", f"{hy}-12-31", freq="ME")
+        paths = []
+        for t in picks[hy]:
+            if t not in m["adj"].columns:
+                continue
+            o, c0, a0 = (m["open"][t].get(pd.Timestamp(f"{hy}-01-31"), np.nan), m["close"][t].get(year_end(y), np.nan),
+                         m["adj"][t].get(year_end(y), np.nan))
+            p = m["adj"][t].reindex(months).ffill()
+            if not all(np.isfinite(x) and x > 0 for x in (o, c0, a0)) or p.isna().all():
+                continue
+            paths.append((p / a0 * c0 / o).fillna(1.0))
+        if paths:
+            g = pd.concat(paths, axis=1).mean(axis=1)
+        else:
+            g = pd.Series(1.0, index=months)
+            if reported and hy in reported:
+                g.iloc[-1] = 1 + reported[hy]
+        g = g * (1 - cost)
+        g.iloc[-1] = g.iloc[-1] / (1 - cost) - 2 * cost
+        for dt, x in g.items():
+            out[dt] = value * float(x)
+        value *= float(g.iloc[-1])
+    path = pd.Series(out)
+    if fx is not None:
+        fx0 = float(fx.loc[:f"{first - 1}-12-31"].iloc[-1])
+        rate = pd.Series({dt: float(fx.loc[:dt].iloc[-1]) for dt in path.index})
+        path = path * fx0 / rate
+    return path
 
 
 def worst_fall(path: pd.Series) -> float:
@@ -530,7 +651,7 @@ def main() -> None:
     data = refetch_empty(extend_history(data))
     press = pd.read_csv(PRESS)
     data = add_press_prices(data, list(press.ticker) + list(ALTERNATIVES.values()))
-    data = add_fx(alpaca_fill(add_liquidity(data)))
+    data = finish_year(add_fx(alpaca_fill(add_liquidity(data))))
     years = range(FIRST_RANK, LAST_RANK + 1)
     uni = {y: universe(data, y) for y in years}
     chk = {y: universe(data, y, profitable_only=True) for y in years}
@@ -552,7 +673,7 @@ def main() -> None:
 
     L = ["# Buying last year's best-performing S&P 500 stock each January", "",
          f"_Generated by `research/sp500_winner.py`. Ranking years {FIRST_RANK}-{LAST_RANK}, held "
-         f"{FIRST_RANK + 1}-{LAST_RANK + 1} (2026 to the 2026-12-30 close). Stand-in universe: the 500 largest US "
+         f"{FIRST_RANK + 1}-{LAST_RANK + 1} (2026 to the {LAST_BAR} close). Stand-in universe: the 500 largest US "
          "10-K filers by public float at each year-end (no membership list here). Survivors-only prices (Yahoo, "
          "today's tickers). Costs 0.05% each way unless stated. Returns include dividends._", "",
          f"**Pre-registered pass rule** (#1 pick vs the equal-weight universe: mean > 0 with t >= 2, > 0 in both "
@@ -628,13 +749,63 @@ def main() -> None:
           "|---|" + "---|" * len(paths)]
     for y in sorted(paths["SPY"].index):
         L.append(f"| {y} | " + " | ".join(f"{pth[y]:,.0f}" for pth in paths.values()) + " |")
+    def picks_of(unis: dict, k: int) -> dict:
+        return {y + 1: list(unis[y].sort_values("ret", ascending=False).ticker.head(k)) for y in years}
+
+    def per_year(r: pd.Series, lo: int, hi: int) -> float:
+        x = r[(r.index >= lo) & (r.index <= hi)].dropna()
+        return float(np.prod(1 + x) ** (1 / len(x)) - 1) if len(x) else np.nan
+
+    reported = {y + 1: v for (y, t), (v, _) in REPORTED_HOLDS.items()}
+    cmp_rows = []
+    for label, unis, bk in (("500 largest", uni, b), ("profitable only", chk, bc)):
+        for k in (1, 5, 10):
+            cmp_rows.append((f"Top {k} ({label})", bk[f"top{k}"], basket_path(data, picks_of(unis, k), fx)))
+    cmp_rows += [("Real winners (press #1)", pb.hold,
+                  basket_path(data, {hy: [r.ticker] for hy, r in pb.iterrows()}, fx, reported=reported)),
+                 ("Average of the 500", b.ew, basket_path(data, picks_of(uni, TOP), fx, cost=0.0)),
+                 ("SPY", b.spy, basket_path(data, {y + 1: ["SPY"] for y in years}, fx, cost=0.0))]
+    L += ["", "## Top 1 vs top 5 vs top 10", "",
+          "Each January, last year's 1, 5 or 10 best performers, equal weight, held all year. 'Worst fall' is the "
+          "deepest drop from a previous high at any month-end, in pounds (GBP 10,000 changed into dollars once).", "",
+          "| Basket | GBP 10,000 at end-2026 | Compound a year | 2011-18 a year | 2019-26 a year | Worst year | "
+          "Years lost money | Beat SPY | Worst fall (month-ends) | Sharpe |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for name, r, pth in cmp_rows:
+        beat = "-" if name == "SPY" else f"{int((r > b.spy).sum())}/{int(r.notna().sum())}"
+        L.append(f"| {name} | GBP {pth.iloc[-1]:,.0f} | {pct(per_year(r, 2011, 2026))} | {pct(per_year(r, 2011, 2018))} "
+                 f"| {pct(per_year(r, 2019, 2026))} | {pct(r.min())} | {int((r < 0).sum())} | {beat} | "
+                 f"{pct(worst_fall(pth))} | {stats(r, b.spy, b.ew, b.rf)['sharpe']:.2f} |")
+    L += ["", "Sharpe (from yearly returns above the T-bill rate) has a 95% range of roughly +-0.5 with 16 years. "
+          "Only the #1 was fixed in advance; top 5 and top 10 were in the same run but are comparisons, not the test."]
+    L += ["", "Year by year (return while held, after costs):", "",
+          "| Held | Top 1 | Top 5 | Top 10 | Top 1 (profitable) | Top 5 (profitable) | Top 10 (profitable) | SPY |",
+          "|---|---|---|---|---|---|---|---|"]
+    for hy in b.index:
+        L.append(f"| {hy} | {pct(b.top1[hy])} | {pct(b.top5[hy])} | {pct(b.top10[hy])} | {pct(bc.top1[hy])} | "
+                 f"{pct(bc.top5[hy])} | {pct(bc.top10[hy])} | {pct(b.spy[hy])} |")
+    agree_p = sum(bc.pick[hy] == pb.ticker[hy] for hy in bc.index if hy in pb.index)
+    L += ["", f"The profitable-only #1 matches the press-reported #1 in {agree_p} of {len(bc)} years (the 500-largest "
+          f"#1: {agree})."]
     nxt = universe(data, LAST_RANK + 1).sort_values("ret", ascending=False).head(10)
-    L += ["", f"## The pick for January {LAST_RANK + 2} (provisional: {LAST_RANK + 1} to the last close in the data)",
-          "", f"Stand-in universe ranked on {LAST_RANK + 1} so far (S&P 500 membership isn't known here; check it):", "",
+    L += ["", f"## The picks for January {LAST_RANK + 2} ({LAST_RANK + 1} to the {data.get('last_bar', '?')} close)",
+          "", f"Stand-in universe ranked on {LAST_RANK + 1} (S&P 500 membership isn't known here; check it):", "",
           "| Rank | Stock | Return so far | Made a profit last reported year |", "|---|---|---|---|"]
     for i, (_, r) in enumerate(nxt.iterrows(), 1):
         prof = "unknown" if not np.isfinite(r.profit) else ("yes" if r.profit > 0 else "no")
         L.append(f"| {i} | {r.ticker} ({r['name']}) | {pct(r.ret)} | {prof} |")
+    nxt_p = universe(data, LAST_RANK + 1, profitable_only=True).sort_values("ret", ascending=False).head(10)
+    L += ["", "Profitable companies only (unknown counts as profitable): "
+          + ", ".join(f"{i}. {r.ticker} {pct(r.ret)}" for i, (_, r) in enumerate(nxt_p.iterrows(), 1)) + "."]
+    full = universe(data, LAST_RANK + 1).sort_values("ret", ascending=False)
+    full_p = universe(data, LAST_RANK + 1, profitable_only=True).sort_values("ret", ascending=False)
+    members = full[~full.ticker.isin(NOT_IN_SP500_2026)]
+    members_p = full_p[~full_p.ticker.isin(NOT_IN_SP500_2026)]
+    L += ["", "S&P 500 check (2026-12-31, S&P Dow Jones Indices announcements; only the names near the top): "
+          + "; ".join(f"{t} {why}" for t, why in NOT_IN_SP500_2026.items()) + "; joined during 2026: "
+          + ", ".join(f"{t} {d}" for t, d in JOINED_SP500_2026.items()) + ".",
+          f"S&P 500 members only - top 5: {', '.join(members.ticker.head(5))}; top 10: {', '.join(members.ticker.head(10))}.",
+          f"Profitable members only - top 5: {', '.join(members_p.ticker.head(5))}; "
+          f"top 10: {', '.join(members_p.ticker.head(10))}."]
     L += ["", "## Data checks (added after the first run)", "",
           "SEC floats tagged 1,000x or 1,000,000x too big (a year's trading under 10% of the estimated size) are divided "
           "by 1,000 until the trading fits; a 10-fold+ price rise since the float date (broken or spliced prices) is "
