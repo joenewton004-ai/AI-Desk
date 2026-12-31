@@ -120,3 +120,22 @@ def test_press_list_has_one_sourced_row_per_year():
     p = pd.read_csv(sw.PRESS)
     assert list(p.year) == list(range(sw.FIRST_RANK, sw.LAST_RANK + 1))
     assert p.ticker.notna().all() and p.url.str.startswith("http").all() and (p.reported_return > 0).all()
+
+
+def test_gbp_path_converts_once_and_values_at_each_year_end():
+    fx = pd.Series([1.50, 1.25, 1.20], index=pd.to_datetime(["2010-12-31", "2011-12-30", "2012-12-31"]))
+    hold = pd.Series({2011: 0.10, 2012: np.nan})              # a missing year counts as 0% (cash)
+    p = sw.gbp_path(hold, fx)
+    assert list(p.index) == [2010, 2011, 2012]
+    assert np.isclose(p[2010], 10_000)
+    assert np.isclose(p[2011], 10_000 * 1.10 * 1.50 / 1.25)   # the dollar's rise adds to the pound value
+    assert np.isclose(p[2012], 10_000 * 1.10 * 1.50 / 1.20)
+    assert np.isclose(sw.worst_fall(pd.Series([100.0, 50.0, 120.0, 90.0])), -0.5)
+
+
+def test_reported_hold_fills_only_missing_prices():
+    (y, t), (v, src) = next(iter(sw.REPORTED_HOLDS.items()))
+    assert (y, t) == (2011, "CTRA") and np.isclose(v, 249.96 / 190.32 - 1) and "10-K" in src
+    d = _data()
+    pb = sw.press_book(d)                                     # no CTRA prices in the synthetic data
+    assert pb.loc[y + 1, "source"] == "10-K" and np.isclose(pb.loc[y + 1, "hold"], v - 2 * sw.COST)

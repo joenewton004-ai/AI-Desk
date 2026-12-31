@@ -296,6 +296,36 @@ def alpaca_fill(data: dict) -> dict:
     return data
 
 
+def add_fx(data: dict) -> dict:
+    """Daily GBP/USD closes (Yahoo GBPUSD=X, dollars per pound) for the UK investor's view (saved back)."""
+    if "gbpusd" in data:
+        return data
+    import yfinance as yf
+
+    fx = with_retry(lambda: yf.download("GBPUSD=X", start="2010-12-01", end=END, interval="1d", auto_adjust=False,
+                                        actions=False, progress=False))
+    data["gbpusd"] = fx["Close"].squeeze().dropna().astype(float)
+    CACHE.write_bytes(pickle.dumps(data))
+    return data
+
+
+def gbp_path(hold: pd.Series, fx: pd.Series, start: float = 10_000.0) -> pd.Series:
+    """Pounds at each year-end for a UK investor: changed into dollars at the last GBP/USD close before the first
+    buy, kept in dollars, valued in pounds at each year-end's rate. A year with no return counts as 0% (cash)."""
+    first = int(hold.index.min())
+    fx0 = float(fx.loc[:f"{first - 1}-12-31"].iloc[-1])
+    usd = (1 + hold.sort_index().fillna(0.0)).cumprod()
+    out = {first - 1: start}
+    for y, g in usd.items():
+        out[int(y)] = start * float(g) * fx0 / float(fx.loc[:f"{int(y)}-12-31"].iloc[-1])
+    return pd.Series(out)
+
+
+def worst_fall(path: pd.Series) -> float:
+    """The deepest fall from a previous high, on year-end values."""
+    return float((path / path.cummax() - 1).min())
+
+
 def add_press_prices(data: dict, symbols: list[str]) -> dict:
     """Prices for press-list tickers that aren't in the cache yet (saved back)."""
     have = set(data["monthly"]["adj"].columns)
@@ -443,7 +473,16 @@ def missing_count(data: dict, y: int, top: int = TOP) -> int:
 
 
 # ---------------- report ----------------
-ALTERNATIVES = {2017: "NRG", 2020: "ETSY", 2025: "WDC"}   # named in the press list's notes
+ALTERNATIVES = {2017: "NRG", 2020: "ETSY", 2025: "WDC"}
+# Hold returns prices can't give (no Yahoo or Alpaca history), from the company's own filing; used only when the
+# price-based return is missing. Year-end to year-end with dividends reinvested (the buy is at the first January open
+# elsewhere, so this is a close approximation, not the same fill).
+REPORTED_HOLDS = {
+    (2011, "CTRA"): (249.96 / 190.32 - 1,
+                     "Cabot's FY2012 10-K stock performance graph ($100 on 2007-12-31, dividends reinvested): "
+                     "$190.32 at 2011-12-31, $249.96 at 2012-12-31 - https://www.sec.gov/Archives/edgar/data/"
+                     "0000858470/000104746913001948/a2212957z10-k.htm"),
+}   # named in the press list's notes
 
 
 def calendar_return(m: dict, t: str, y: int) -> float:
@@ -462,8 +501,11 @@ def press_book(data: dict, alternatives: dict | None = None) -> pd.DataFrame:
         y, t = int(p.year), str(p.ticker)
         if alternatives and y in alternatives:
             t = alternatives[y]
+        h, src = hold_return(m, t, y), "prices"
+        if not np.isfinite(h) and (y, t) in REPORTED_HOLDS:
+            h, src = REPORTED_HOLDS[(y, t)][0], "10-K"
         rows.append({"year": y + 1, "ticker": t, "company": p.company, "reported": float(p.reported_return),
-                     "yahoo_cal": calendar_return(m, t, y), "hold": hold_return(m, t, y) - 2 * COST})
+                     "yahoo_cal": calendar_return(m, t, y), "hold": h - 2 * COST, "source": src})
     return pd.DataFrame(rows).set_index("year")
 
 
@@ -488,7 +530,7 @@ def main() -> None:
     data = refetch_empty(extend_history(data))
     press = pd.read_csv(PRESS)
     data = add_press_prices(data, list(press.ticker) + list(ALTERNATIVES.values()))
-    data = alpaca_fill(add_liquidity(data))
+    data = add_fx(alpaca_fill(add_liquidity(data)))
     years = range(FIRST_RANK, LAST_RANK + 1)
     uni = {y: universe(data, y) for y in years}
     chk = {y: universe(data, y, profitable_only=True) for y in years}
@@ -547,10 +589,14 @@ def main() -> None:
         x = r.hold + 2 * COST
         press_rank[hy] = float((vals < x).mean()) if np.isfinite(x) and len(vals) else np.nan
         L.append(f"| {hy - 1} | {r.ticker} ({r.company}) | {pct(r.reported)} | {pct(r.yahoo_cal)} | {hy} | "
-                 f"{pct(r.hold)} | {pct(b.ew.get(hy))} | {pct(b.spy.get(hy))} | {pct(press_rank[hy], False)} |")
+                 f"{pct(r.hold)}{' (10-K)' if r.source == '10-K' else ''} | {pct(b.ew.get(hy))} | "
+                 f"{pct(b.spy.get(hy))} | {pct(press_rank[hy], False)} |")
     pr_ = pd.Series(press_rank).dropna()
     L += ["", f"The reported winner ranked on average at the {pr_.mean():.0%} mark of the 500 the next year (median "
           f"{pr_.median():.0%}); it beat the median stock in {int((pr_ > 0.5).sum())} of {len(pr_)} years."]
+    for (y, t), (v, src) in REPORTED_HOLDS.items():
+        if (pb.source == "10-K").any():
+            L += ["", f"(10-K) {t} has no prices here; its {y + 1} return ({pct(v)} before costs) is from {src}."]
     alt = ", ".join(f"{t} for {y}" for y, t in ALTERNATIVES.items())
     L += ["", f"Alternatives named in the notes ({alt}): held return per year "
           + ", ".join(f"{hy}: {pct(v)}" for hy, v in pa.hold.items() if hy - 1 in ALTERNATIVES) + ".", "",
@@ -565,6 +611,30 @@ def main() -> None:
             t = d.mean() / (d.std() / np.sqrt(len(d)))
             row += f" {pct(d.mean())} ({tval(t)}) | {int((d > 0).sum())}/{len(d)} |"
         L.append(row)
+    fx = data["gbpusd"]
+    paths = {"Press list (reported #1)": gbp_path(pb.hold, fx), "Press list, alternatives": gbp_path(pa.hold, fx),
+             "#1 of the stand-in (pre-registered)": gbp_path(b.top1, fx), "Top 10 of the stand-in": gbp_path(b.top10, fx),
+             "Equal-weight universe": gbp_path(b.ew, fx), "SPY": gbp_path(b.spy, fx)}
+    fx0, fx1 = float(fx.loc[:f"{FIRST_RANK}-12-31"].iloc[-1]), float(fx.iloc[-1])
+    L += ["", "## GBP 10,000 for a UK investor (changed into dollars once, before the first buy)", "",
+          f"GBP/USD {fx0:.4f} at {fx.loc[:f'{FIRST_RANK}-12-31'].index[-1].date()} and {fx1:.4f} at "
+          f"{fx.index[-1].date()}: the dollar gained {fx0 / fx1 - 1:.0%} on the pound, which adds that much to every "
+          "line. No currency-exchange fees or taxes; 0.05% trading costs each way as above.", "",
+          "| Version | End of 2011 | End of 2018 | End of 2026 | Worst fall (year-ends) |", "|---|---|---|---|---|"]
+    for k, pth in paths.items():
+        L.append(f"| {k} | GBP {pth[2011]:,.0f} | GBP {pth[2018]:,.0f} | GBP {pth[2026]:,.0f} | "
+                 f"{pct(worst_fall(pth))} |")
+    L += ["", "Year by year (GBP, year-end values):", "", "| End of | " + " | ".join(paths) + " |",
+          "|---|" + "---|" * len(paths)]
+    for y in sorted(paths["SPY"].index):
+        L.append(f"| {y} | " + " | ".join(f"{pth[y]:,.0f}" for pth in paths.values()) + " |")
+    nxt = universe(data, LAST_RANK + 1).sort_values("ret", ascending=False).head(10)
+    L += ["", f"## The pick for January {LAST_RANK + 2} (provisional: {LAST_RANK + 1} to the last close in the data)",
+          "", f"Stand-in universe ranked on {LAST_RANK + 1} so far (S&P 500 membership isn't known here; check it):", "",
+          "| Rank | Stock | Return so far | Made a profit last reported year |", "|---|---|---|---|"]
+    for i, (_, r) in enumerate(nxt.iterrows(), 1):
+        prof = "unknown" if not np.isfinite(r.profit) else ("yes" if r.profit > 0 else "no")
+        L.append(f"| {i} | {r.ticker} ({r['name']}) | {pct(r.ret)} | {prof} |")
     L += ["", "## Data checks (added after the first run)", "",
           "SEC floats tagged 1,000x or 1,000,000x too big (a year's trading under 10% of the estimated size) are divided "
           "by 1,000 until the trading fits; a 10-fold+ price rise since the float date (broken or spliced prices) is "

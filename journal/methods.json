@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-31T17:31:28+00:00",
+ "generated_utc": "2026-12-31T17:48:22+00:00",
  "live_preset": "desk",
  "live_allocation": {
   "overnight_drift": 0.95,
@@ -815,7 +815,7 @@
     "data_checks": "added after the first run (pass rule unchanged): floats with trading < 10% of size divided by 1,000 (SEC tagging errors); 10x+ price rise since the float date dropped; Yahoo gaps filled from Alpaca daily bars (2016+)"
    },
    "status": "tested: no edge for the #1 pick (research-only)",
-   "evidence_summary": "Stand-in #1: -2.3%/yr vs SPY +13.3% (t 0.2; AMC -85% in 2022), lost money in 7 of 16 years. Press-reported winners: +39.8%/yr, but -3.1%/yr in 2011-18 (beat SPY 2 of 7) and +93%/yr in 2019-26 (AMD, Nvidia, Palantir, SanDisk) - fails both halves. Top 10 of the stand-in +24.3%/yr (t 2.0, both halves positive) is the momentum effect, not the pre-set test, and weak among profitable companies. Survivors-only; Cabot (2011's winner) has no prices.",
+   "evidence_summary": "Stand-in #1: -2.3%/yr vs SPY +13.3% (t 0.2; AMC -85% in 2022), lost money in 7 of 16 years. Press-reported winners: +39.3%/yr, but +0.7%/yr in 2011-18 (beat SPY 3 of 8) and +93%/yr in 2019-26 (AMD, Nvidia, Palantir, SanDisk) - fails both halves (alternative picks pass on paper, thinly, via NRG 2018). GBP 10,000 -> GBP 2.4m vs SPY GBP 89k (dollar +21% on the pound). Top 10 of the stand-in +24.3%/yr (t 2.0, both halves positive) is the momentum effect, not the pre-set test, and weak among profitable companies. Survivors-only; Cabot's 2012 from its 10-K. January 2027 pick: Moderna (+781% in 2026 to 12-30).",
    "docs": [
     "research/SP500_WINNER.md",
     "research/output/sp500_winner.md",

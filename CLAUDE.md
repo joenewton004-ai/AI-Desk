@@ -182,7 +182,7 @@ changes plainly and be honest about whether a strategy has a real edge.
 - Buying last year's best S&P 500 stock each January (press-reported winners with dated sources in
   research/sp500_winners.csv + a stand-in index = the 500 largest US companies by SEC public float; data in
   data/backtest/sp500_winner.pkl): `python research/sp500_winner.py` -> `research/SP500_WINNER.md`. The pre-set #1
-  pick fails (-2.3%/yr vs SPY +13.3%); the real winners +39.8%/yr but -3.1%/yr in 2011-18 and +93% in 2019-26.
+  pick fails (-2.3%/yr vs SPY +13.3%); the real winners +39.3%/yr but +0.7%/yr in 2011-18 and +93% in 2019-26.
   SEC floats are sometimes tagged 1,000x too big: sized by trading volume (`LIQ_MIN`); Yahoo gaps filled from Alpaca
   (2016+). No historical S&P 500 membership list here (adding fja05680/sp500 was refused - don't fetch it another
   way). Survivors-only: say so. Research-only (`sp500_winner`).
